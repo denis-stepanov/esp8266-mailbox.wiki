@@ -5,11 +5,10 @@
 ## Hardware
 
 * [Schematics](Schematics)
-* ESP-01/ESP-01S
-* HC-12
-* Reed Sensor
-* Battery
-* Antennas
+* [ESP-01 / ESP-01S](ESP-01)
+* [HC-12](HC-12)
+* [Battery](Battery)
+* [Antennas](Antennas)
 
 ## Software
 
