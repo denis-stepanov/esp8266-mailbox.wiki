@@ -30,6 +30,18 @@ The whole circuit is powered with one LS12450 battery `BT1`, inserted in a batte
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-local.png)
 
+The receiver schema is extremely simple. Like for the remote module, the main components of the local module are ESP-01 controller `U3` and HC-12 controller `U1`, mounted on sockets `J4`, `J7`, `J9`. Here, HC-12 is used only to receive data, so its TX pin is connected to ESP's RX. Conversely, HC-12's RX and ESP's TX (GPIO1) are not connected. In ESP-01, TX controls a built-in blue LED; this is used for LED-based notifications.
+
+Similarly to the remote module, ESP's GPIO2 is used for a diagnostic serial line `J10`. In ESP-01 case, however, no specific boot problems have been observed, so no pull-up resistor was added.
+
+ESP's GPIO0 is connected to a push button `SW1`. An internal pull-up is used (`INPUT_PULLUP`), so no external resistor was needed. Button short press is used to acknowledge a mailbox event, and long press is used to enter Wi-Fi configuration mode. Since GPIO0 has a special role in ESP8266, the button shall not be pressed during power up, otherwise the controller will not boot.
+
+Since local module is constantly powered, sleep mode is not used; consequently, ESP's RST and HC-12's SET pins are not connected.
+
+Antenna `AE1` is a 435.8 MHz dipole with a very long coaxial feed connected via SMA connector to the case and, inside the case, with a SMA-to-IPX coaxial cable to the HC-12 antenna socket. See [Antennas](Antennas) for more details.
+
+The circuit is powered from a micro-USB connector `J1` using an AMS1117-based 5V to 3.3V converter. Some capacitors, probably, would not hurt in this schematic, but no particular issue with power was observed. The converter is also mounted on a socket, `J2`; however, it could have been soldered to PCB directly.
+
 ## Programming
 
 There are many ways of programming ESP-01 and HC-12 controllers, and, I am sure, this section will not teach you much. If you have got your own programming adapter for ESP01, it will surely do. I historically use Arduino Uno for such tasks, so the schematics are made for Arduino. Schematic for programming ESP-01 and ESP-01S is the same.
