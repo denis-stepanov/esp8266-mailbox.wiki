@@ -32,6 +32,7 @@
 
 ### Implementation Details
 
-* Communication Protocol
+* Communication protocol
 * Interface with Telegram
 * Interface with Google Assistant
+* Emulation mode
