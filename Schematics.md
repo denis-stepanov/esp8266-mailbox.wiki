@@ -62,8 +62,10 @@ This schematic is designed solely for programming, you cannot run a program in p
 
 ### HC-12
 
-HC-12 supports wide range of voltages, in mailbox schemas above it works with 3.3V; in programming schematic here it is connected to 5V, which is Arduino Uno's native voltage.
-
 ![HC-12 Programming Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-hc12-prog.png)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-hc12-prog.png)
+
+HC-12 supports wide range of voltages, in mailbox schemas above it works with 3.3V; in programming schematic here it is connected to 5V, which is Arduino Uno's native voltage.
+
+Unlike with ESP-01 programming, here Uno has to be preloaded with a HC-12 configuration sketch (see "rfconf" sketch in this project). Grounding HC-12's `SET` is needed to ensure communication speed of 9600 bod; otherwise HC-12 will respond with speed which was previously configured. Uno pins `D8`, `D9` are arbitrarily selected; you can use other pins and update the "rfconf" sketch. Since the configuration sketch does its job in `setup()` function, order of powering up matters. Make sure HC-12 is connected and powered by the time you load the sketch into Uno; if not, power up HC-12 and reset Uno to run the program again. If you are connecting HC-12 pins one by one, make sure VCC is connected the last.
