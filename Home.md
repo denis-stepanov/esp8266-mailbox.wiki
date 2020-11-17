@@ -14,7 +14,7 @@
 
 ### Setup
 
-* Dependencies
+* [Dependencies](Dependencies)
 * Compile-time configuration
 * Programming
 * Online configuration
