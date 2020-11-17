@@ -38,3 +38,5 @@ Further, there are two flavors of ESP-01: ESP-01 and ESP-01S. Even though they a
 For uniformity, perhaps, ESP-01S could also have been used for receiver module. This would require modification of schematic and of the program.
 
 ESP8266 by default sends diagnostic output to TX (GPIO1, UART0, `Serial` in ESP8266 Arduino Core). In this project, `Serial` is used to communicate with HC-12; consequently, diagnostic output is redirected to UART1 (`Serial1`). Since the communication is unidirectional, only a half of `Serial` is configured (RX on local and TX on remote module), leaving the other pin free for some other job.
+
+For ESP-01 programming recommendations see [Schematics](Schematics#esp-01--esp-01s).
