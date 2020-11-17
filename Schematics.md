@@ -52,6 +52,14 @@ There are many ways of programming ESP-01 and HC-12 controllers, and, I am sure,
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-esp01-prog.png)
 
+In this schematic, Uno serves just as a transparent USB-to-serial converter, so it is important that its own program does not intervene. To achieve this, first program Uno with a "BareMinimum" sketch (part of Arduino IDE distribution), then switch the board support to ESP8266 and program the ESP sketch. You can repeat ESP programming many times as long as you do not modify the Uno program.
+
+Because Uno acts as a repeater, its connection scheme is a bit counter-intuitive. Uno `TX` is connected to ESP `TX`; Uno `RX` is connected to ESP `RX`. Because Uno uses TTL (5V) signalling, and ESP runs on lower 3.3V voltage, a voltage divider `R1`, `R2` is needed on `RX` line. It will work without a divider too, but the chances of damaging the ESP are somewhat higher. In principle, a reverse conversion 3.3V to 5V would be needed on `TX` line, but Uno's `TX` is sensitive enough to work fine with 3.3V input. 
+
+There are many warnings in Internet that one should not power — not to say — program, ESP8266 from Arduino, because its 3.3V power line is too weak for that. In practice, I never observed an issue with my Uno and ESP-01, but if you run into a trouble, power ESP-01 from a separate 3.3V power supply.
+
+This schematic is designed solely for programming, you cannot run a program in place, because ESP's `GPIO0` is grounded. If this is needed, you have to add a push button or a switch onto the `GPIO0` line. In practice, I also have a switch on ESP's `VCC` line, in order to conveniently power cycle ESP without removing from the socket; however, this is not strictly required.
+
 ### HC-12
 
 HC-12 supports wide range of voltages, in mailbox schemas above it works with 3.3V; in programming schematic here it is connected to 5V, which is Arduino Uno's native voltage.
