@@ -2,9 +2,9 @@
 
 Follow this sequence:
 
-1. Install the dependencies
-2. Prepare setup to program ESP-01 and HC-12
-3. Program two HC-12 modules with "rfconf" sketch
+1. [Install the dependencies](#1-install-the-dependencies)
+2. [Prepare setup to program ESP-01 and HC-12](#2-prepare-setup-to-program-esp-01-and-hc-12)
+3. [Program two HC-12 modules with "rfconf" sketch](#3-program-two-hc-12-modules-with-rfconf-sketch)
 4. Program ESP-01S (remote module) with "no-wifi" sketch
 5. Program ESP-01S (remote module) with "mailbox" sketch
 6. Upload icon file to ESP-01 (local module)
@@ -14,7 +14,7 @@ Follow this sequence:
 
 ## 1. Install the Dependencies
 
-The "mailbox" sketch is a pretty complicated program, so several dependencies are needed:
+The [mailbox](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/mailbox) sketch is a pretty complex program, so several dependencies are needed:
 
 <table>
 <tr>
@@ -81,7 +81,33 @@ The "mailbox" sketch is a pretty complicated program, so several dependencies ar
 
 For Google Assistant support no specific Arduino library is needed, but you will need to install a separate relay in your network.
 
-2. Prepare Setup to Program ESP-01 and HC-12
+## 2. Prepare Setup to Program ESP-01 and HC-12
 
 See [Schematics](Schematics#programming) for sample connections using Arduino Uno.
 
+## 3. Program Two HC-12 Modules with "rfconf" Sketch
+
+The [rfconf](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/rfconf) sketch is made for Arduino Uno, so you need to select this board in Arduino IDE. If you are not using Arduino Uno, it could be equally run from some ESP8266 development board, like NodeMCU, but you will need to adapt wiring and `PIN_HC12_TX`, `PIN_HC12_RX` settings in the sketch.
+
+Note that serial console speed for diagnostic output of this sketch is 9600 bod, not 115200. Somehow, when I set it to 115200, it does not seem to work.
+
+The sketch sends several commands to HC-12, but only two of them are important:
+
+<table>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td>AT+FU4</td>
+<td>Set ultra long distance communication mode</td>
+</tr>
+<tr>
+<td>AT+C007</td>
+<td>Set communication channel #7 (435.8 MHz)</td>
+</tr>
+</table>
+
+If you want to change these defaults for whatever reason, I recommend you going through the HC-12 user manual for the options available (look for the latest 2.4 version). Changing communication mode from FU4 to something else will likely require changing various delays hardcoded into mailbox's [Transmitter.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/Transmitter.cpp) file. Changing communication channel from #7 to something else will need adaptations in antennas (see [Antennas](Antennas) for more details). The configuration must be identical for both HC-12 modules, otherwise they will not be able to communicate.
+
+The sketch, when run, displays commands sent and replies received (replies start with `OK+...`). If you do not see the commands sent, check your serial console settings. If you see the commands sent but not the replies, check your wiring and power on sequence, as specified in [Schematics](Schematics#hc-12).
