@@ -14,7 +14,7 @@
 
 ### Setup
 
-* [Getting Started](Getting Started)
+* [Getting Started](Getting-Started)
 
 ### Operation
 * Mailbox state machine
