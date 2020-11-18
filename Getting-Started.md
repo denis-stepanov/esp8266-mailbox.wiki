@@ -1,5 +1,3 @@
-# Getting Started
-
 Follow this sequence:
 
 1. [Install the dependencies](#1-install-the-dependencies)
