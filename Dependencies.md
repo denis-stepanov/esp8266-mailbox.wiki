@@ -5,7 +5,7 @@ Follow this sequence:
 1. [Install the dependencies](#1-install-the-dependencies)
 2. [Prepare setup to program ESP-01 and HC-12](#2-prepare-setup-to-program-esp-01-and-hc-12)
 3. [Program two HC-12 modules with "rfconf" sketch](#3-program-two-hc-12-modules-with-rfconf-sketch)
-4. [Program ESP-01S (remote module) with "nowifi" sketch](4-program-esp-01s-remote-module-with-nowifi-sketch)
+4. [Program ESP-01S (remote module) with "nowifi" sketch](#4-program-esp-01s-remote-module-with-nowifi-sketch)
 5. Program ESP-01S (remote module) with "mailbox" sketch
 6. Upload icon file to ESP-01 (local module)
 7. Program ESP-01 (local module) with "mailbox" sketch
@@ -114,6 +114,6 @@ The sketch, when run, displays commands sent and replies received (replies start
 
 ## 4. Program ESP-01S (Remote Module) with "nowifi" Sketch
 
-The [nowifi](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/nowifi) sketch is optional. This one-line program will turn Wi-Fi circuit on remote module off, because it is of no use there. Turning it off helps reducing battery power consumption of the remote module during cold start. Cold start is a rare event, happening in situations like when replacing a battery. On warm start (normal mode) the remote module wakes up with the RF module already turned off, so Wi-Fi settings do not matter. The setting is persistent, so this sketch needs to be loaded only once before uploading the actual remote module program. If, for whatever reason, you overwrite the entire flash of ESP-01S, you will need to reload this sketch again.
+The [nowifi](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/nowifi) sketch is optional. This one-line program will turn the Wi-Fi circuit on remote module off, because it is of no use there. Turning it off helps reducing battery power consumption of the remote module during cold start. Cold start is a rare event, happening in situations like when replacing a battery. On warm start (normal mode) the remote module wakes up with the RF module already turned off, so the Wi-Fi settings do not matter. The setting is persistent, so this sketch needs to be loaded only once before uploading the actual remote module program. If, for whatever reason, you overwrite the entire flash of ESP-01S, you will need to reload this sketch again.
 
 The reason this one-liner is made as a separate sketch is to avoid linking into remote module program the entire Wi-Fi support stack for the sole reason of turning it off on start.
