@@ -14,10 +14,7 @@
 
 ### Setup
 
-* [Dependencies](Dependencies)
-* Compile-time configuration
-* Programming
-* Online configuration
+* [Getting Started](Getting Started)
 
 ### Operation
 * Mailbox state machine
