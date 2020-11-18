@@ -1,3 +1,19 @@
+# Getting Started
+
+Follow this sequence:
+
+1. Install the dependencies
+2. Prepare setup to program ESP-01 and HC-12
+3. Program two HC-12 modules with "rfconf" sketch
+4. Program ESP-01S (remote module) with "no-wifi" sketch
+5. Program ESP-01S (remote module) with "mailbox" sketch
+6. Upload icon file to ESP-01 (local module)
+7. Program ESP-01 (local module) with "mailbox" sketch
+8. Power up and register the mailbox
+9. Setup Google Assistant Relay
+
+## 1. Install the Dependencies
+
 The "mailbox" sketch is a pretty complicated program, so several dependencies are needed:
 
 <table>
@@ -64,3 +80,8 @@ The "mailbox" sketch is a pretty complicated program, so several dependencies ar
 </table>
 
 For Google Assistant support no specific Arduino library is needed, but you will need to install a separate relay in your network.
+
+2. Prepare Setup to Program ESP-01 and HC-12
+
+See [Schematics](Schematics#programming) for sample connections using Arduino Uno.
+
