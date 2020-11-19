@@ -30,6 +30,6 @@
 ### Implementation Details
 
 * Communication protocol
-* Interface with Telegram
-* Interface with Google Assistant
+* Telegram interface
+* [Google Assistant interface](Google-Assistant)
 * Emulation mode
