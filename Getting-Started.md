@@ -7,7 +7,7 @@ Follow this sequence:
 5. [Program ESP-01S (remote module) with "mailbox" sketch](#5-program-esp-01s-remote-module-with-mailbox-sketch)
 6. [Upload icon file to ESP-01 (local module)](#6-upload-icon-file-to-esp-01-local-module)
 7. [Program ESP-01 (local module) with "mailbox" sketch](#7-program-esp-01-local-module-with-mailbox-sketch)
-8. Power up and register the mailbox
+8. [Power up and register the mailbox](#8-power-up-and-register-the-mailbox)
 9. Setup Google Assistant Relay
 
 ## 1. Install Dependencies
@@ -155,6 +155,8 @@ To activate compilation of local module code, go to `MySystem.h` and comment out
 
 If you want the local module to identify itself as the receiver other than default #1, go to `Transceiver.h` and change the `RECEIVER_ID` macro.
 
+Local module will present itself in the network via mDNS as `Mailbox.local`. If you would like a different host name, set it in `local.ino.h`.
+
 If you activated Telegram support, go to `Telegram.cpp` and provide bot token and chat ID. When working with emulator, it is recommended to open private chat with the bot in order to spare the main chat from test traffic. If you plan to use emulator, you can provide this private chat ID too.
 
 If you activated Google Assistant support, go to `GoogleAssistant.cpp` and provide URL of where Assistant Relay is deployed. If you use default settings of the Relay, only the IP address needs to be changed.
@@ -193,3 +195,13 @@ Once this is done, set the following settings in Arduino IDE, then compile and f
 <td>460800</td>
 </tr>
 </table>
+
+## 8. Power Up and Register the Mailbox
+
+The first thing to do is to power up the freshly baked local module and connect it to your Wi-Fi network. The module is equipped with Wi-Fi manager, which can be activated with a button long press (at least 5 seconds). This will bring online a new Wi-Fi network with SSID `Mailbox` and password `42Mailbo` (if you changed the host name in the previous step, the SSID and password will change too). Connect to this network, got to the captive portal (or any site if the portal does not pop up automatically). Follow the portal instructions to connect to your network. Once this is done, reconnect yourself to your network and go to the local module web interface `http://mailbox.local`.
+
+_Note:_ mDNS does not work on Android, so if you are connecting from Android, you need to use the IP address of the module instead of its symbolic name. The easiest way to learn the IP address is to follow-up the module boot via its diagnostic serial line. You can also check for new devices popped in your Wi-Fi access point interface, if you have access to it.
+
+Mailbox registration happens automatically as soon as the remote module (transmitter) sends any message. Power up the remote module. It should send a message about its boot; you should be able to see the new mailbox after refreshing the web page. If, for some reason, this did not happen, try to open and close mailbox door; this will send more messages.
+
+Mailbox label is not hardcoded in the program; you can set it via web interface by clicking on mailbox ID in the list.
