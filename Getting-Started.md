@@ -5,7 +5,7 @@ Follow this sequence:
 3. [Program two HC-12 modules with "rfconf" sketch](#3-program-two-hc-12-modules-with-rfconf-sketch)
 4. [Program ESP-01S (remote module) with "nowifi" sketch](#4-program-esp-01s-remote-module-with-nowifi-sketch)
 5. [Program ESP-01S (remote module) with "mailbox" sketch](#5-program-esp-01s-remote-module-with-mailbox-sketch)
-6. Upload icon file to ESP-01 (local module)
+6. [Upload icon file to ESP-01 (local module)](#6-upload-icon-file-to-esp-01-local-module)
 7. Program ESP-01 (local module) with "mailbox" sketch
 8. Power up and register the mailbox
 9. Setup Google Assistant Relay
@@ -140,3 +140,11 @@ Once this is done, set the following settings in Arduino IDE, then compile and f
 <td>QIO (fast)</td>
 </tr>
 </table>
+
+## 6. Upload Icon File to ESP-01 (Local Module)
+
+This is only needed if you plan to use web interface and would like to have a "favicon" for the web site. Favicons make navigation nicer when switching tabs, making bookmarks, etc. Not loading any icon will not affect any other functionality of the program.
+
+"mailbox" sketch contains a [data](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/data) folder with a default favicon in it. You can change the icon, but it must be called `favicon.png` and contain a PNG image of 192x192 px (multi-resolution icons are OK).
+
+To upload the icon to ESP, see the instructions on [LittleFS Uploader page](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin#usage). Note that this operation actually assembles the file system image from scratch, so any data stored on the existing file system will be lost.
