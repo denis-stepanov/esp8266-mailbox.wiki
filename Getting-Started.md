@@ -8,7 +8,7 @@ Follow this sequence:
 6. [Upload icon file to ESP-01 (local module)](#6-upload-icon-file-to-esp-01-local-module)
 7. [Program ESP-01 (local module) with "mailbox" sketch](#7-program-esp-01-local-module-with-mailbox-sketch)
 8. [Power up and register the mailbox](#8-power-up-and-register-the-mailbox)
-9. Setup Google Assistant Relay
+9. [Setup Google Assistant relay](#9-setup-google-assistant-relay)
 
 ## 1. Install Dependencies
 
@@ -75,9 +75,12 @@ The [mailbox](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/mailbo
 <td>1.1.0</td>
 <td>Only if you need Telegram interface. Install via Arduino Library Manager</td>
 </tr>
+<tr>
+<td><a href="https://greghesp.github.io/assistant-relay/">Assistant Relay</a></td>
+<td>3.2.0</td>
+<td>This is not Arduino software but NodeJS package to be installed on Linux or Windows host next to the Google Assistant</td>
+</tr>
 </table>
-
-For Google Assistant support no specific Arduino library is needed, but you will need to install a separate relay in your network.
 
 ## 2. Prepare Setup to Program ESP-01 and HC-12
 
@@ -205,3 +208,7 @@ _Note:_ mDNS does not work on Android, so if you are connecting from Android, yo
 Mailbox registration happens automatically as soon as the remote module (transmitter) sends any message. Power up the remote module. It should send a message about its boot; you should be able to see the new mailbox after refreshing the web page. If, for some reason, this did not happen, try to open and close mailbox door; this will send more messages.
 
 Mailbox label is not hardcoded in the program; you can set it via web interface by clicking on mailbox ID in the list.
+
+## 9. Setup Google Assistant Relay
+
+See a [dedicated section](Google-Assistant).
