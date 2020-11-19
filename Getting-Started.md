@@ -1,16 +1,16 @@
 Follow this sequence:
 
-1. [Install the dependencies](#1-install-the-dependencies)
+1. [Install dependencies](#1-install-dependencies)
 2. [Prepare setup to program ESP-01 and HC-12](#2-prepare-setup-to-program-esp-01-and-hc-12)
 3. [Program two HC-12 modules with "rfconf" sketch](#3-program-two-hc-12-modules-with-rfconf-sketch)
 4. [Program ESP-01S (remote module) with "nowifi" sketch](#4-program-esp-01s-remote-module-with-nowifi-sketch)
 5. [Program ESP-01S (remote module) with "mailbox" sketch](#5-program-esp-01s-remote-module-with-mailbox-sketch)
 6. [Upload icon file to ESP-01 (local module)](#6-upload-icon-file-to-esp-01-local-module)
-7. Program ESP-01 (local module) with "mailbox" sketch
+7. [Program ESP-01 (local module) with "mailbox" sketch](#7-program-esp-01-local-module-with-mailbox-sketch)
 8. Power up and register the mailbox
 9. Setup Google Assistant Relay
 
-## 1. Install the Dependencies
+## 1. Install Dependencies
 
 The [mailbox](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/mailbox) sketch is a pretty complex program, so several dependencies are needed:
 
@@ -118,7 +118,7 @@ The reason this one-liner is made as a separate sketch is to avoid linking into 
 
 ## 5. Program ESP-01S (Remote Module) with "mailbox" Sketch
 
-To activate compilation of remote module code, go to `MySystem.h` and uncomment the `DS_MAILBOX_REMOTE` macro. If you want the remote module to report to the receiver other than default #1, go to `Transceiver.h` and change the `RECEIVER_ID` macro. Normally, no other changes are needed.
+To activate compilation of remote module code, go to `MySystem.h` and uncomment the `DS_MAILBOX_REMOTE` macro. Normally, no other changes are needed. If you want to change the mailbox ID from the default #1, go to `remote.ino.h` and update the `MAILBOX_ID` macro. If you want the remote module to report to the receiver other than default #1, go to `Transceiver.h` and update the `RECEIVER_ID` macro. 
 
 Once this is done, set the following settings in Arduino IDE, then compile and flash the program:
 
@@ -148,3 +148,48 @@ This is only needed if you plan to use web interface and would like to have a "f
 "mailbox" sketch contains a [data](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/data) folder with a default favicon in it. You can change the icon, but it must be called `favicon.png` and contain a PNG image of 192x192 px (multi-resolution icons are OK).
 
 To upload the icon to ESP, see the instructions on [LittleFS Uploader page](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin#usage). Note that this operation actually assembles the file system image from scratch, so any data stored on the existing file system will be lost.
+
+## 7. Program ESP-01 (Local Module) with "mailbox" Sketch
+
+To activate compilation of local module code, go to `MySystem.h` and comment out the `DS_MAILBOX_REMOTE` macro. If you would like to run emulator of remote module instead of real communication, uncomment `DS_DEVBOARD` macro. Telegram and Google Assistant interfaces are turned off by default; to enable them, set macros `DS_SUPPORT_TELEGRAM` and `DS_SUPPORT_GOOGLE_ASSISTANT`. You might also want to update the time zone from default UTC to your time zone by setting `DS_TIMEZONE` macro. Refer to the list of available zones in the file [TZ.h](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h) in ESP8266 Arduino Core.
+
+If you want the local module to identify itself as the receiver other than default #1, go to `Transceiver.h` and change the `RECEIVER_ID` macro.
+
+If you activated Telegram support, go to `Telegram.cpp` and provide bot token and chat ID. When working with emulator, it is recommended to open private chat with the bot in order to spare the main chat from test traffic. If you plan to use emulator, you can provide this private chat ID too.
+
+If you activated Google Assistant support, go to `GoogleAssistant.cpp` and provide URL of where Assistant Relay is deployed. If you use default settings of the Relay, only the IP address needs to be changed.
+
+Once this is done, set the following settings in Arduino IDE, then compile and flash the program:
+
+<table>
+<tr>
+<th>Setting</th>
+<th>Value (Production)</th>
+<th>Value (Emulator)</th>
+</tr>
+<tr>
+<td>Board</td>
+<td>Generic ESP8266 Module</td>
+<td>Generic ESP8266 Module</td>
+</tr>
+<tr>
+<td>Flash Size</td>
+<td>1MB (FS:256kB)</td>
+<td>1MB (FS:256kB)</td>
+</tr>
+<tr>
+<td>Flash Mode</td>
+<td>DOUT (compatible)</td>
+<td>DOUT (compatible)</td>
+</tr>
+<tr>
+<td>Builtin LED</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Upload Speed</td>
+<td>115200</td>
+<td>460800</td>
+</tr>
+</table>
