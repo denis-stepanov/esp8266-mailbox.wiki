@@ -111,7 +111,41 @@ The sketch sends several commands to HC-12, but only two of them are important:
 
 If you want to change these defaults for whatever reason, I recommend you going through the HC-12 user manual for the options available (look for the latest 2.4 version). Changing communication mode from FU4 to something else will likely require changing various delays hardcoded into mailbox's [Transmitter.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/Transmitter.cpp) file, as well as adaptations in `RF_*` macros in [Transceiver.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/Transceiver.h). Changing communication channel from #7 to something else will need adaptations in antennas (see [Antennas](Antennas) for more details). The configuration must be identical for both HC-12 modules, otherwise they will not be able to communicate.
 
-The sketch, when run, displays commands sent and replies received (replies start with `OK+...`). If you do not see the commands sent, check your serial console settings. If you see the commands sent but not the replies, check your wiring and power on sequence, as specified in [Schematics](Schematics#hc-12).
+Program output should resemble to this:
+
+<pre>
++ Started.
+++ Entering configuration mode...
+++ Pinging...
+AT
+OK
+++ Requesting module ID...
+AT+V
+www.hc01.com  HC-12_V2.4
+++ Resetting to factory settings...
+AT+DEFAULT
+OK+DEFAULT
+++ Factory settings:
+AT+RX
+OK+B9600
+OK+RC001
+OK+RP:+20dBm
+OK+FU3
+++ Setting transmission mode...
+<b>AT+FU4</b>
+OK+FU4,B1200
+++ Setting communication channel...
+<b>AT+C007</b>
+OK+C007
+++ Finished. Configured settings:
+AT+RX
+OK+B1200
+OK+RC007
+OK+RP:+20dBm
+OK+FU4
+</pre>
+
+If you do not see the commands sent, check your serial console settings. If you see the commands sent but not the `OK+...` replies, check your wiring and power on sequence, as specified in [Schematics](Schematics#hc-12).
 
 ## 4. Program ESP-01S (Remote Module) with "nowifi" Sketch
 
