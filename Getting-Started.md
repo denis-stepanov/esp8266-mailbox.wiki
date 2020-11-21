@@ -245,4 +245,4 @@ Mailbox label is not hardcoded in the program; you can set it via web interface 
 
 ## 9. Setup Google Assistant Relay
 
-See a [dedicated section](Google-Assistant).
+See a [dedicated section](Google-Home).
