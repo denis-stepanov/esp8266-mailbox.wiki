@@ -31,5 +31,5 @@
 
 * Communication protocol
 * Telegram interface
-* [Google Assistant interface](Google-Assistant)
+* [Google Home interface](Google-Home)
 * Emulation mode
