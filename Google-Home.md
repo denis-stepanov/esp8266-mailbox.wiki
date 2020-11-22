@@ -10,4 +10,30 @@ Assistant Relay is a NodeJS package, meaning it has to run on some "real" comput
 const char *GoogleAssistant::url PROGMEM = "http://192.168.1.2:3000/assistant";
 ```
 
-That's it!
+One thing I did not find in the Assistant Relay package is an autostart feature, which is absolutely crucial to for this kind of application. So I made my own startup file `assistant-relay.service`:
+
+<pre><code>[Unit]
+Description=Google Assistant Relay Server
+After=network.target
+
+[Service]
+<b>WorkingDirectory=/usr/local/src/assistant-relay/latest</b>
+ExecStart=npm run start
+Restart=on-failure
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=assistant-relay
+User=root
+Group=root
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+
+You need to edit the `WorkingDirectory` line to point it to the location of you installation. This file is equally available in [assistant-relay](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/assistant-relay) folder of this project. Once the file is created, auto-start can be enabled as follows:
+
+```
+$ sudo cp assistant-relay.service /etc/systemd/system
+$ sudo systemctl enable assistant-relay
+```
