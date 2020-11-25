@@ -52,7 +52,7 @@ The [mailbox](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/mailbo
 </tr>
 <tr>
 <td><a href="https://github.com/bxparks/AceButton">AceButton</a></td>
-<td>1.6.1</td>
+<td>1.8.0</td>
 <td>Install via Arduino Library Manager</td>
 </tr>
 <tr>
@@ -67,12 +67,12 @@ The [mailbox](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/mailbo
 </tr>
 <tr>
 <td><a href="https://github.com/bblanchon/ArduinoJson">ArduinoJson</a></td>
-<td>5.13.5</td>
-<td>v6 will not work. Only if you need Telegram interface. Install via Arduino Library Manager</td>
+<td>6.17.2</td>
+<td>Only if you need Telegram interface. Install via Arduino Library Manager</td>
 </tr>
 <tr>
 <td><a href="https://github.com/witnessmenow/Universal-Arduino-Telegram-Bot">UniversalTelegramBot</a></td>
-<td>1.1.0</td>
+<td>1.3.0</td>
 <td>Only if you need Telegram interface. Install via Arduino Library Manager</td>
 </tr>
 <tr>
