@@ -30,6 +30,6 @@
 ### Implementation Details
 
 * Communication protocol
-* Telegram interface
+* [Telegram interface](Telegram)
 * [Google Home interface](Google-Home)
 * Emulation mode
