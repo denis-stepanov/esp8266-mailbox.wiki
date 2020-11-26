@@ -1,5 +1,25 @@
 ## Mailbox States
 
+Remote (mailbox) module stays in deep sleep mode most of the time; it wakes up when the door opens and goes back to sleep as soon as the door is closed. Each door opening is considered as an "event"; on each event two messages are sent — one on door opening and one on door closure. Sending two messages allows tracking of for how long the door has been opened, and also improves reliability in the case one of the messages gets lost.
+
+To avoid draining battery if the door stays open for a long time, the module goes to sleep 30 seconds after the door has been opened. In this case the user will be notified on timeout, and the door closure will not be separately reported.
+
+Local module maintains a state machine for each mailbox. A mailbox in any given moment can be in one of the following states:
+
+![Google Home Interface](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/state-chart.png)
+
+Any state other than `No Event` is considered as an "alarm" and signaled to a user. In absence of specific off-normal events mailbox follows the path `No Event` → `Door Open` → `Door Flipped` → `No Event`. If the door has not been closed in reasonable time, mailbox will stay in `Door Left Open` state instead of `Door Flipped`.
+
+As for the off-normal events, remote module reboot is marked with a dedicated `Booted` state. There is also a periodic (hourly) check of mailbox health condition, which can put it in `Low Battery` state in the case the battery level drops below 5%, or `Absent` state in the case the mailbox has not sent any message in the last three days. Three days interval is selected as a reasonable compromise for mailbox owner checking mailbox once a day, except weekends. Thresholds for these alarms can be changed by editing constants in the code.
+
+There is no automatic reset of an alarm; the user has to acknowledge the alarm in order to return to the `No Event` state ("rearm" the mailbox). Normally, the acknowledgement should coincide with some action taken (e.g., mailbox emptied). If the alarm was acknowledged with no action behind, it may be reinstated, e.g., by a periodic check.
+
+Each state is assigned an alarm priority level, with `No Event` being the lowest and `Door Open` being the highest. In a regular situation these priorities do not matter, as mailbox can be in a single alarm state at a time. However, they are taken into account when a second event arrives while the previous one has not been processed by the user. E.g., if mailbox was in `Low Battery` state, opening it will move it to a higher priority state `Door Open`. On the contrary, if a mailbox is latched to `Door Flipped` alarm, it will not go into `Low Battery` state by itself. There is an exception to priorities though, concerning the `Absent` state. If mailbox has not reported back for three days, its standing alarms are considered stale, and it will be force moved from any state into `Absent` state. These transitions are not shown on the diagram.
+
+Alarm priority also plays a role when calculating a synthetic alarm state across multiple mailboxes. An alarm with the highest rank is picked up as a group alarm.
+
 ## Notifications
+Under construction
 
 ## Web Interface
+Under construction
