@@ -24,10 +24,10 @@ Alarm priority also plays a role when calculating a synthetic alarm state across
 
 There are several levels of notifications about a mailbox event:
 
-1. LED notification
-2. Local web site updates
-3. Telegram notification
-4. Google Home notification
+1. [LED notification](#led-notification)
+2. [Local web site updates](#local-web-site-updates)
+3. [Telegram notification](#telegram-notification)
+4. [Google Home notification](#google-home-notification)
 
 ### LED Notification
 LED notification on the local module side is the most reliable one, as it does not require any network to function. A built-in ESP-01 blue LED is used for a purpose: it is very bright and well visible, but requires a transparent module case, and that the module itself is placed in sight. This is not always possible due to receiver [antenna](Antennas) configuration.
@@ -63,9 +63,29 @@ Signalling is done according to alarm severity, as follows:
 </tr>
 </table>
 
-LED is also used for some service tasks. It is glowing when initial Wi-Fi connection is being established and is steadily lit when Wi-Fi manager is active.
+LED is also used for some service tasks. It is glowing when initial Wi-Fi connection is being established, and is steadily lit when Wi-Fi manager is active.
 
-Smooth blinking and breathing require that the main controller loop runs uninterrupted. When [Telegram polling](Telegram) happens (every 10 seconds), you can observe LED freezing for a moment. This is a minor issue difficult to avoid this because ESP8266 has no threading support.
+Smooth blinking and breathing require that the main controller loop runs uninterrupted. When [Telegram polling](Telegram) happens (every 10 seconds), you can observe LED freezing for a moment. This is a minor issue difficult to avoid because ESP8266 has no threading support.
+
+### Local Web Site Updates
+
+This is not a true notification per se, but local web site `http://mailbox.local` is updated with mailbox status, so if you refresh the web page, you will see the event. There are ways to make notifications out of this, either but adding more code on web page, or making browser-side parsing, but this was not explored in detail. Web site access requires that Wi-Fi connection is functional in the house, and both local mailbox module and user are connected to it.
+
+See [web interface](#web-interface) section below for more details on web site updates.
+
+### Telegram Notification
+
+![Telegram notification](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/telegram.jpg)
+
+For each event two Telegram messages are sent into a designated chat, indicating opening and closure event's. Off-normal events, like lost messages, or reboots, are equally signaled. Telegram notifications, naturally, require that Wi-Fi access in the house functions and provides working Internet access.
+
+See dedicated [Telegram page](Telegram) for more information on Telegram notifications.
+
+### Google Home Notification
+
+Each mailbox event is announced on Google Home. This is done via broadcasting, so if you have got several Google speakers in the house, all of them will speak — but not necessarily synchronously. The announcement will be in the form "Broadcast message from Denis: mailbox one opened". If you have defined a mailbox label, it will try to pronounce it as well, so do not make too complex labels. Only one announcement per event is made; door opening or closure are not reported separately. Off-normal events, such as reboots, are equally not announced. Like in Telegram case, for these notifications to work, you need to have a functioning Wi-Fi in the house with working Internet access, even though broadcast is made from a local source to a local speaker.
+
+See dedicated [Google Home page](Google-Home) page for more information on Google Home notifications.
 
 ## Web Interface
 Under construction
