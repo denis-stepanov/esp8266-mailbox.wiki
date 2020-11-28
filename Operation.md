@@ -69,7 +69,7 @@ Smooth blinking and breathing require that the main controller loop runs uninter
 
 ### Local Web Site Updates
 
-This is not a true notification per se, but local web site `http://mailbox.local` is updated with mailbox status, so if you refresh the web page, you will see the event. There are ways to make notifications out of this, either but adding more code on web page, or making browser-side parsing, but this was not explored in detail. Web site access requires that Wi-Fi connection is functional in the house, and both local mailbox module and user are connected to it.
+This is not a true notification per se, but local web site `http://mailbox.local` is updated with mailbox status, so if you refresh the web page, you will see the event. There are ways to make true notifications out of this, either but adding more code on the web page, or by making browser-side polling, but this was not pursued. Web site access requires that Wi-Fi connection is functional in the house, and both the local mailbox module and user are connected to it.
 
 See [web interface](#web-interface) section below for more details on web site updates.
 
@@ -77,19 +77,19 @@ See [web interface](#web-interface) section below for more details on web site u
 
 ![Telegram notification](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/telegram.jpg)
 
-For each event two Telegram messages are sent into a designated chat, indicating opening and closure event's. Off-normal events, like lost messages, or reboots, are equally signaled. Telegram notifications, naturally, require that Wi-Fi access in the house functions and provides working Internet access.
+For each event two Telegram messages are sent into designated chat, indicating opening and closure events. Off-normal events, like lost messages, or reboots, are equally signaled. Telegram notifications, naturally, require that Wi-Fi access in the house functions, and provides working Internet access.
 
 See dedicated [Telegram page](Telegram) for more information on Telegram notifications.
 
 ### Google Home Notification
 
-Each mailbox event is announced on Google Home. This is done via broadcasting, so if you have got several Google speakers in the house, all of them will speak — but not necessarily synchronously. The announcement will be in the form "Broadcast message from Denis: mailbox one opened". If you have defined a mailbox label, it will try to pronounce it as well, so do not make too complex labels. Only one announcement per event is made; door opening or closure are not reported separately. Off-normal events, such as reboots, are equally not announced. Like in Telegram case, for these notifications to work, you need to have a functioning Wi-Fi in the house with working Internet access, even though broadcast is made from a local source to a local speaker.
+Each mailbox event is announced on Google Home. This is done via broadcasting, so if you have got several Google speakers in the house, all of them will speak — but not necessarily synchronously. The announcement will be in the form "Broadcast message from Denis: mailbox one opened". If you have [defined a mailbox label](#mailbox-page), Google will try to pronounce it as well, so do not make too complex labels. Only one announcement per event is made; door opening or closure are not reported separately. Off-normal events, such as reboots, are equally not announced. Like in Telegram case, for these notifications to work, you'll need to have a functioning Wi-Fi in the house with working Internet access, even though broadcast is made from a local source to a local speaker.
 
 See dedicated [Google Home page](Google-Home) page for more information on Google Home notifications.
 
 ## Web Interface
 
-Local module provides a web interface which allows quickly checking what's up and to do some service tasks. It is available via mDNS link `http://mailbox.local`. The site is only available in the internal Wi-Fi network; if you want to make it visible from anywhere, this is outside of scope of this project, and there are many tutorials in the Internet explaining how to do this.
+Local module provides a web interface which allows quickly checking what's up, and to do some service tasks. It is available via mDNS link `http://mailbox.local`. The site is only available in the internal Wi-Fi network. If you want to make it visible from anywhere, this is outside of scope of this project; there are many tutorials in the Internet explaining how to do this.
 
 _Note:_ mDNS does not work on Android, so if you are connecting from Android, you need to use the IP address of the module instead of its symbolic name. The easiest way to learn the IP address is to follow-up the module boot via its diagnostic serial line. You can also check for new devices popped in your Wi-Fi access point interface, if you have access to it.
 
@@ -99,7 +99,7 @@ The web site provides several pages, explained below.
 
 ![Front page](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web.jpg)
 
-The front page shows the summary alarm state with a large icon and provides a button to acknowledge (reset) it. It also shows a table of all mailboxes connected. For each mailbox the following information is displayed:
+The front page shows the summary alarm state with a large icon, and provides a button to acknowledge (reset) it. It also shows a table of all mailboxes connected. For each mailbox the following information is displayed:
 
 <table>
 <tr>
@@ -114,12 +114,12 @@ The front page shows the summary alarm state with a large icon and provides a bu
 </tr>
 <tr>
 <td>Label</td>
-<td>Mailbox label (empty by default, configurable, [see below](#mailbox-page))</td>
+<td>Mailbox label (empty by default, configurable, <a href="#mailbox-page">see below</a>)</td>
 <td>Yes</td>
 </tr>
 <tr>
 <td>Status</td>
-<td>Mailbox current state, as explained in [mailbox states](#mailbox-states)</td>
+<td>Mailbox current state, as explained in <a href="#mailbox-states">mailbox states</a></td>
 <td>No</td>
 </tr>
 <tr>
@@ -139,8 +139,20 @@ The front page shows the summary alarm state with a large icon and provides a bu
 </tr>
 </table>
 
-Remote module enumerates all messages, which allows local module to recognize holes in communication. The quality of a radio link is the calculated as `100%` * (`1` - `number of received messages` / `number of sent messages`). If your [antenna setup](Antennas) is good, this number should be close to 100%.
+Remote module enumerates all messages, allowing local module to recognize holes in communication. The quality of a radio link is then calculated as:
+
+```
+Radio Reliability = 100% * (1 - <number of received messages> / <number of sent messages>)
+```
+
+If your [antenna setup](Antennas) is good, this number should be close to 100%.
 
 Properties marked as persistent are saved on ESP-01 flash, so they survive restarts or power-offs of local module. Non-persistent settings are initialized as soon as remote module sends some info.
 
 ### Mailbox Page
+
+![Mailbox Configuration](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web-mailbox.jpg)
+
+This page only becomes available once mailbox have sent at least one message, and is known to local module. To open it, click on mailbox ID in the front page table. There are not many things to configure online — you can just set a mailbox label.
+
+This page also lets you "forget" (unregister) mailbox. This is useful if you know that a given remote module is gone for good. There is no much point in trying to unregister an active mailbox — it will register itself back on the next event.
