@@ -6,29 +6,20 @@
 
 * [Schematics](Schematics)
 * [ESP-01 / ESP-01S](ESP-01)
-* [HC-12](HC-12)
-* [Battery](Battery)
-* [Antennas](Antennas)
+* HC-12
+* Battery
+* Antennas
 
 ## Software
 
-### Setup
+### For Users
 
 * [Getting Started](Getting-Started)
+* [Operation](Operation)
 
-### Operation
-* Mailbox state machine
-* Notifications
-* Web access
+### For Programmers
 
-### Sketches
-
-* nowifi
-* rfconf
-* mailbox
-
-### Implementation Details
-
+* Mailbox dual sketch
 * Communication protocol
 * [Telegram interface](Telegram)
 * [Google Home interface](Google-Home)
