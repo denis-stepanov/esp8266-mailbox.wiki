@@ -88,4 +88,59 @@ Each mailbox event is announced on Google Home. This is done via broadcasting, s
 See dedicated [Google Home page](Google-Home) page for more information on Google Home notifications.
 
 ## Web Interface
-Under construction
+
+Local module provides a web interface which allows quickly checking what's up and to do some service tasks. It is available via mDNS link `http://mailbox.local`. The site is only available in the internal Wi-Fi network; if you want to make it visible from anywhere, this is outside of scope of this project, and there are many tutorials in the Internet explaining how to do this.
+
+_Note:_ mDNS does not work on Android, so if you are connecting from Android, you need to use the IP address of the module instead of its symbolic name. The easiest way to learn the IP address is to follow-up the module boot via its diagnostic serial line. You can also check for new devices popped in your Wi-Fi access point interface, if you have access to it.
+
+The web site provides several pages, explained below.
+
+### Front Page
+
+![Front page](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web.jpg)
+
+The front page shows the summary alarm state with a large icon and provides a button to acknowledge (reset) it. It also shows a table of all mailboxes connected. For each mailbox the following information is displayed:
+
+<table>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Persistent</th>
+</tr>
+<tr>
+<td>ID</td>
+<td>Mailbox ID (hardcoded on remote module side)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Mailbox label (empty by default, configurable, [see below](#mailbox-page))</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Mailbox current state, as explained in [mailbox states](#mailbox-states)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Battery</td>
+<td>Remote module battery level</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Radio Reliability</td>
+<td>Radio link quality</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Last Contact</td>
+<td>Time the mailbox was last seen (i.e.,sent a message)</td>
+<td>Yes</td>
+</tr>
+</table>
+
+Remote module enumerates all messages, which allows local module to recognize holes in communication. The quality of a radio link is the calculated as `100%` * (`1` - `number of received messages` / `number of sent messages`). If your [antenna setup](Antennas) is good, this number should be close to 100%.
+
+Properties marked as persistent are saved on ESP-01 flash, so they survive restarts or power-offs of local module. Non-persistent settings are initialized as soon as remote module sends some info.
+
+### Mailbox Page
