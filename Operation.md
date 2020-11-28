@@ -156,3 +156,19 @@ Properties marked as persistent are saved on ESP-01 flash, so they survive resta
 This page only becomes available once mailbox have sent at least one message, and is known to local module. To open it, click on mailbox ID in the front page table. There are not many things to configure online — you can just set a mailbox label.
 
 This page also lets you "forget" (unregister) mailbox. This is useful if you know that a given remote module is gone for good. There is no much point in trying to unregister an active mailbox — it will register itself back on the next event.
+
+### Event Log Page
+
+![Event Log](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web-log.jpg)
+
+This page will let you browsing an event log recording all events, messages received and acknowledgements issued. The log is stored on ESP-01 flash, so it survives reboots. There is a log rotation mechanism in place which trims the log as needed.
+
+This page is courtesy of an external library [ESP-DS-System](https://github.com/denis-stepanov/esp-ds-system); mailbox application just sends records to the log. See the library documentation if you want to adjust log parameters.
+
+### About Page
+
+![About](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web-about.jpg)
+
+This page will show you various system-level parameters. It is not mailbox application-specific.
+
+Similarly, this page comes for free with the [ESP-DS-System](https://github.com/denis-stepanov/esp-ds-system) library.
