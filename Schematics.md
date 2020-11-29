@@ -24,7 +24,7 @@ Antenna `AE1` is a 435.8 MHz monopole with a short coaxial feed connected via SM
 
 The whole circuit is powered with one LS12450 battery `BT1`, inserted in a battery holder `J10`, `J13`. A large capacitor `C3` is used to stabilize battery voltage during consumption peaks (on boot and during HC-12 data transmission). See [Battery](Battery) section for more details.
 
-PCB layout using 4x6 cm perfboard (facing parts; blue — backplane connections, orange — jumper wires, hexagons — nylon supports for elevated parts):
+PCB layout using 4x6 cm perfboard (facing parts; blue — backplane connections; orange — jumper wires; solid black — soldered parts; dashed black — removable parts' footprints; hexagons — nylon supports for elevated parts):
 
 ![Remote Module PCB](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/pcb-remote.png)
 
@@ -48,7 +48,7 @@ Antenna `AE1` is a 435.8 MHz dipole with a very long coaxial feed connected via 
 
 The circuit is powered from a micro-USB connector `J1` using an AMS1117-based 5V to 3.3V converter. Some capacitors, probably, would not hurt in this schematic, but no particular issue with power was observed. The converter is also mounted on a socket, `J2`; however, it could have been soldered to PCB directly.
 
-PCB layout using 3x7 cm perfboard (facing parts; blue — backplane connections, orange — jumper wires, hexagons — nylon supports for elevated parts):
+PCB layout using 3x7 cm perfboard (facing parts; blue — backplane connections; orange — jumper wires; solid black — soldered parts; dashed black — removable parts' footprints; hexagons — nylon supports for elevated parts):
 
 ![Local Module PCB](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/pcb-local.png)
 
