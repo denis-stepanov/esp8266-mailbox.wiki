@@ -30,6 +30,30 @@ PCB layout using 4x6 cm perfboard (facing parts; blue — backplane connections;
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/pcb-remote.png)
 
+Soldered backplane:
+
+![Remote Module Backplane](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-backplane.jpg)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-backplane.jpg)
+
+Front view:
+
+![Remote Module Front](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-without-components.jpg)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-without-components.jpg)
+
+Same with controllers and peripherals inserted:
+
+![Remote Module Front with Components](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-with-components.jpg)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-with-components.jpg)
+
+Fully assembled:
+
+![Remote Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-assembled.jpg)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-assembled.jpg)
+
 ### Local Module (Receiver, House)
 
 ![Local Module Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-local.png)
@@ -53,6 +77,24 @@ PCB layout using 3x7 cm perfboard (facing parts; blue — backplane connections;
 ![Local Module PCB](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/pcb-local.png)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/pcb-local.png)
+
+Soldered backplane:
+
+![Local Module Backplane](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-backplane.jpg)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-backplane.jpg)
+
+Front view with controllers and peripherals inserted:
+
+![Local Module Front with Components](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-with-components.jpg)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-with-components.jpg)
+
+Fully assembled:
+
+![Local Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-assembled.jpg)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-assembled.jpg)
 
 ## Programming
 
@@ -81,3 +123,9 @@ This schematic is designed solely for programming, you cannot run a program in p
 HC-12 supports wide range of voltages, in mailbox schemas above it works with 3.3V; in programming schematic here it is connected to 5V, which is Arduino Uno's native voltage.
 
 Unlike with ESP-01 programming, here Uno has to be preloaded with a HC-12 configuration sketch (see "rfconf" sketch in this project). Grounding HC-12's `SET` is needed to ensure communication speed of 9600 bod; otherwise HC-12 will respond with speed which was previously configured. Uno pins `D8`, `D9` are arbitrarily selected; you can use other pins and update the "rfconf" sketch. Since the configuration sketch does its job in `setup()` function, order of powering up matters. Make sure HC-12 is connected and powered by the time you load the sketch into Uno; if not, power up HC-12 and reset Uno to run the program again. If you are connecting HC-12 pins one by one, make sure VCC is connected the last.
+
+Development setup with breadboards:
+
+![Development Setup](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/modules-breadboard.jpg)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/modules-breadboard.jpg)
