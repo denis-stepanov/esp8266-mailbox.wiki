@@ -1,6 +1,4 @@
-## Mailbox
-
-Original desire was to include programming circuitry and a service port. This was done and tested on breadboard, but, in the end, I chose to mount all controllers on sockets and dropped extra circuits.
+## Mailbox Schematics
 
 ### Remote Module (Transmitter, Mailbox)
 
@@ -16,7 +14,7 @@ ESP's GPIO2 is configured as a secondary serial line, and serves to transmit dia
 
 ESP's GPIO0 is connected to the HC-12 SET line, and is used to send a wake up LOW pulse to HC-12 when coming out from deep sleep. Resistor `R2` is recommended by HC-12 data sheet in order to protect controller pin from over-current. If this is not a concern, `R2` can be removed (i.e., short-circuited).
 
-Capacitor `C2` serves to form a LOW impulse on ESP's reset line (RST). RST in ESP8266 is internally pulled up with a 12k resistor. When mailbox door is closed (switch `SW1` is open), both poles of `C2` stay pulled up, so no current flows, and nothing happens. When mailbox door opens (switch closes), the negative pole of `C2` gets grounded, which, for a short moment, makes ESP's RST grounded too. As the capacitor charges, it stops conducting, and LOW potential on RST disappears. This forms a dirty, but reliable enough pulse to wake up ESP from deep sleep when mailbox door is opened.
+Capacitor `C2` serves to form a LOW impulse on ESP's reset line (RST). RST in ESP8266 is internally pulled up with a 12k resistor. When mailbox door is closed (switch `SW1` is open), both poles of `C2` stay pulled up, so no current flows, and nothing happens. When mailbox door opens (switch closes), the negative pole of `C2` gets grounded, which, for a short moment, makes ESP's RST grounded too. As the capacitor charges, it stops conducting, and LOW potential on RST disappears. This forms a dirty, but reliable enough pulse to wake up ESP from deep sleep when mailbox door is opened. It is important to note that no latching for RST line has been implemented. With generous transmission and sleep preparation delays it takes about two seconds from door closure for the module to go to sleep. If the door gets opened again in less than two seconds, the controller will execute a cold restart instead of waking up from sleep. The event would be still delivered to the user, but along with a "reboot" message. This situation has been rarely observed in practice, so it is considered a minor issue.
 
 A small capacitor `C1` is used to protect HC-12 SET line from parasite noise. It was observed that when ESP goes to sleep, it causes some unwanted change of GPIO0 level (what it is, exactly, is difficult to tell without an oscilloscope). This noise causes HC-12 to wake up from its own deep sleep prematurely. The capacitor `C1` "eats up" this noise.
 
@@ -36,7 +34,7 @@ Soldered backplane:
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-backplane.jpg)
 
-Front view:
+Front view is show below. The photo is taken from an earlier version, which does not include the resistor `R3`.
 
 ![Remote Module Front](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-without-components.jpg)
 
@@ -48,11 +46,13 @@ Same with controllers and peripherals inserted:
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-with-components.jpg)
 
-Fully assembled:
+Fully assembled (with a simple piece of foam rubber used to hold the board in place):
 
 ![Remote Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-assembled.jpg)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-assembled.jpg)
+
+In the latest version of enclosure a soldered whip antenna is replaced with an SMA connector and an external antenna. See [Antennas](Antennas) for more details.
 
 ### Local Module (Receiver, House)
 
@@ -84,17 +84,23 @@ Soldered backplane:
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-backplane.jpg)
 
+Because inserting a micro-USB cable exerts quite a strong force on the board, the latter is fixed to the enclosure with four nylon bolts.
+
 Front view with controllers and peripherals inserted:
 
 ![Local Module Front with Components](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-with-components.jpg)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-with-components.jpg)
 
+Thin micro-USB connections are quite difficult to solder, so I opted for a pre-soldered connector with connection holes compatible with a perfboard. To make the button stand out of the enclosure, a model with a tall lever is used, and the button itself is further elevated with the help of a nylon support. Voltage converter is inserted into a header with long legs, bent at 90 degrees.
+
 Fully assembled:
 
 ![Local Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-assembled.jpg)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-assembled.jpg)
+
+Again, in the final version an external hand-made antenna is used instead of the industrial helical antenna shown. See [Antennas](Antennas) for more details.
 
 ## Programming
 
@@ -129,3 +135,5 @@ Development setup with breadboards:
 ![Development Setup](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/modules-breadboard.jpg)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/modules-breadboard.jpg)
+
+Here the third board (connected to the laptop) is Arduino Uno R3 with an ESP8266 programming shield on top. Remote module breadboard is fit with a 18650 rechargeable battery (different from what is used in final setup). Breadboard wiring also includes some auxiliary circuitry allowing reprogramming the controllers without taking them out from their sockets.
