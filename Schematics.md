@@ -34,7 +34,7 @@ Soldered backplane:
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-backplane.jpg)
 
-Front view is show below. The photo is taken from an earlier version, which does not include the resistor `R3`.
+Front view is shown below. The photo is taken from an earlier version, which does not include the resistor `R3`.
 
 ![Remote Module Front](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-without-components.jpg)
 
