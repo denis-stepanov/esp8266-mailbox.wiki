@@ -1,6 +1,14 @@
-This page discusses powering options for the remote (mailbox) module.
+This page discusses powering options for the remote (mailbox) module, and means of reporting the battery state.
 
-## Power Consumption
+## Battery Reporting
+
+Since [ESP-01S is used](ESP-01), the only way to report battery voltage is to use an internal ADC connected to the power line (`ADC_VCC`). ESP-01 data sheets are not very clear on the returned value, but seem to suggest that 1000 is returned per 1 V measured (e.g., 3.3 V would return 3300). Some people in Internet reported this to be the case. I did not observe this on a simple test; so, the first thing was to calibrate the ADC. The graph below shows internal ADC reading as function of power supply voltage:
+
+![ADC Calibration](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/adc-calibration.png)
+
+In this test the power was provided by a lab DC regulated power supply (i.e., good steady power source without battery specifics). The result shows that the returned values are quite distant from datasheet values. Nevertheless, the curve is confirmed to be linear, which allows using just two coefficients for voltage calculation in program. These coefficients are recorded in [PhysicalMailBox.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/PhysicalMailBox.cpp).
+
+## Remote Module Power Consumption
 
 [Remote module](Schematics#remote-module-transmitter-mailbox) power consumption has been measured and found to be as follows:
 
