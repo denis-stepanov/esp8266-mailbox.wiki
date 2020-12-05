@@ -2,7 +2,7 @@ This page discusses powering options for the remote (mailbox) module.
 
 ## Power Consumption
 
-Remote module (see [Schematics](Schematics#remote-module-transmitter-mailbox)) power consumption has been measured and found to be as follows:
+[Remote module](Schematics#remote-module-transmitter-mailbox) power consumption has been measured and found to be as follows:
 
 <table>
 <tr>
@@ -31,14 +31,21 @@ Remote module (see [Schematics](Schematics#remote-module-transmitter-mailbox)) p
 </tr>
 </table> 
 
-Assuming an average scenario of activating mailbox twice a day (one delivery from postman and one check from owner), and taking into account that:
+Assuming an average scenario of two events per day (one delivery from postman and one check from owner), and taking into account that:
 - there are two transmissions per event,
 - a single transmission in [slow FU4 mode](Getting-Started#3-program-two-hc-12-modules-with-rfconf-sketch) takes ~1 s,
-- max "on" time is 30 s, and average could be generously taken as 10 s, of which 2 s will be transmission,
+- average event duration, from experience, could be generously taken as 10 s, of which 2 s will be transmission,
 
-we can estimate that 1000 mAh will be exhausted after:
+we can estimate that daily consumption would be:
 
-TBD
+```
+daily consumption =
+    2 events per day * 33 mA warm start consumption
+      * (8 s active + 2 s transmitting * 2 with double consumption) / (60 * 60 seconds per hour)
+    + 35 µA sleep consumption * 24 hours
+    ≈ 1 mAh
+```
+which, for a high-capacity 18560 battery with 3400 mAh would amount to ≈ 9 years of service. In practice, it is unlikely to last for that long, because of off-normal events eating up battery, self-discharge currents and impossibility to extract the whole battery capacity with relatively high peak currents.
 
 ## Battery Selection
 
