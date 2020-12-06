@@ -17,8 +17,8 @@ Vadc = A * ADC + B     (1)
 where:
 
 ```
-A = (V[3.7] - V[2.9]) / (ADC[3.7] - ADC[2.9]) =  (3.7 - 2.9) / (4120 - 3280) ≈ 0,000952     (2)
-B = V[2.9] - A * ADC[2.9] ≈ -0,22381                                                        (3)
+A = (V[3.7] - V[2.9]) / (ADC[3.7] - ADC[2.9]) =  (3.7 - 2.9) / (4120 - 3280) ≈ 0.000952     (2)
+B = V[2.9] - A * ADC[2.9] = 2.9 - 0.000952 * 3280 ≈ -0.223                                  (3)
 ```
 In practice, in this application it is not required to go to voltage calculation and operate with floating point numbers. The only important takeaway from this exercise is linearity. It is then enough to say that one ADC integer reading (higher) corresponds to battery 100% and another ADC reading (lower) corresponds to battery 0%. What these readings are depends on the actual power source selected, and has to be determined experimentally.
 
@@ -30,8 +30,8 @@ Another observed issue was reading instability. The same measurement done severa
 
 Here the power source was a 18560 rechargeable battery, charged to 75% capacity. Coefficients to calculate the voltage were taken from the previous graph. We can see that the readings are indeed very unstable. There are also some additional effects:
 
-1. there is an constant offset of about 0.08 V of measured vs real voltage. Since it accounts for no more than 2% of absolute voltage value, it was not specifically addressed;
-2. drop rates (angles of the approximation straights on the graph) are not exactly the same for measured and real voltage. It is difficult to see it on the graphs, but it can be inferred from calculation. This was not specifically explored either, but is suspected to be attributed to a loss of linearity beyond 3.7 V (area not explored on the first graph).
+1. there is an constant offset of about 0.08 V of measured vs real voltage. Since it accounts for no more than 2% of absolute voltage value, it was not specifically studied further;
+2. drop rates (angles of the approximation straights on the graph) are not exactly the same for measured and real voltage. It is difficult to see it on the graph, but it can be inferred from calculation. This was not specifically explored either, but is suspected to be attributed to a loss of linearity beyond 3.7 V (area not explored on the first graph).
 
 To counter the measurement instability, software averaging is used. Each newly measured value is averaged with the previous value with a weight of 10%. Thus, several consistent readings are required to move significantly the value. To work across sleep cycles, current value is saved in a specific area of memory (["RTC Memory"](https://github.com/denis-stepanov/esp-ds-system/wiki/DS_CAP_SYS_RTCMEM)) surviving deep sleep. Also, to avoid large jumps, readings from off-normal regimes, such as cold start, are discarded. The averaging algorithm can be found in [`PhysicalMailBox::updateBattery()`](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/PhysicalMailBox.cpp) function.
 
@@ -39,7 +39,7 @@ To counter the measurement instability, software averaging is used. Each newly m
 
 ### Power Consumption
 
-[Remote module](Schematics#remote-module-transmitter-mailbox) power consumption was measured and found to be as follows:
+[Remote module](Schematics#remote-module-transmitter-mailbox) power consumption is, essentially, a sum of ESP-01S and HC-12 consumptions. ESP-01S consumes significantly less when its RF module is turned off. HC-12 does not consume much except for the periods when it transmits. These various consumptions were measured and found to be as follows:
 
 <table>
 <tr>
@@ -68,6 +68,8 @@ To counter the measurement instability, software averaging is used. Each newly m
 </tr>
 </table> 
 
+Higher consumption at cold start is expected, since on cold start ESP8266 boots with RF module on, while warm start (wake up from deep sleep) is configured to keep the RF module off.
+
 Assuming an average scenario of two events per day (one delivery from postman and one check from owner), and taking into account that:
 - there are two transmissions per event,
 - a single transmission in [slow FU4 mode](Getting-Started#3-program-two-hc-12-modules-with-rfconf-sketch) takes ~1 s,
@@ -86,13 +88,13 @@ which, for a high-capacity 18560 battery with 3400 mAh would amount to ≈ 9 yea
 
 ### Battery Selection
 
-The first candidate was a 18560 element, potentially coupled with a solar panel if daily consumption turns out to be significant (this has not materialized). 18560 has an inconvenience of being quite large (especially when battery holder is used) and having a full charge voltage of 4.2 V, which is too high for ESP8266 without a voltage converter. Taking into account very optimistic battery life estimations from the previous section, I decided to look for smaller and less powerful solutions. This is how a 14250 battery came into design. It offers small size (1/2 AA) and nominal voltage of 3.6V, which can power ESP8266 directly.
+The first candidate was a 18560 element, potentially coupled with a solar panel if daily consumption would have turned out to be significant (it did not materialize). 18560 has an inconvenience of being quite large (especially when a battery holder is used) and having a full charge voltage of 4.2 V, which is too high for ESP8266 without a voltage converter. I wanted to avoid voltage converters because they complicate schematic quite a lot. Taking into account very optimistic battery life estimations from the previous section, I decided to look for smaller and less powerful solutions. This is how a 14250 battery came into design. It offers small size (1/2 AA) and nominal voltage of 3.6V, which can power ESP8266 directly.
 
 Currently, the remote module is powered with one Saft LS14250 battery:
 
 ![Saft LS14250 powering remote module](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-with-components.jpg)
 
-Taking into account the battery nominal voltage 3.6 V and ESP8266 nominal voltage 3.3 V, and looking up the [calibration graph](#adc-calibration), reasonable envelope looks like:
+Taking into account the battery nominal voltage 3.6 V and ESP8266 nominal voltage 3.3 V, and looking up the [calibration graph](#adc-calibration), the first naive thought for a reasonable envelope looks like:
 
 <table>
 <tr>
@@ -112,7 +114,7 @@ Taking into account the battery nominal voltage 3.6 V and ESP8266 nominal voltag
 </tr>
 </table>
 
-These constants are recorded in [PhysicalMailBox.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/PhysicalMailBox.cpp).
+These constants were recorded in [PhysicalMailBox.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/PhysicalMailBox.cpp) and submitted to field test.
 
 ### Battery Test
 
@@ -123,6 +125,8 @@ This setup was deployed in the field, where the battery lasted for three months,
 Remarks on the graph:
 * apparently, the 3.0V — 3.6V range is too wide for battery reporting, and more narrow range should be selected;
 * cold restart was not linked to battery performance;
-* sleep failure occurred for no apparent reason (battery was still good enough); investigation is ongoing.
+* sleep failure occurred earlier than expected (battery was seemingly still good enough).
+
+### Schematic Behavior on Power Failure
 
 [Remote module schematic](Schematics#remote-module-transmitter-mailbox) is inherently battery-unstable. What it means is that the circuit sleeps and consumes low power only if power itself is correctly provided. As soon as a power glitch happens, ESP-01S or HC-12 would not go to sleep correctly, hence, consume more power, and, ultimately, drain battery until the whole circuit fails. ESP has some protection from this, as it sends itself into sleep after 30 s, but there is nothing comparable done for HC-12. The only option here would be to use a transistor to power off HC-12 when ESP-12 goes to sleep — an option I consider somewhat barbaric.
