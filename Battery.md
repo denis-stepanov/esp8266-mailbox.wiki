@@ -2,11 +2,37 @@ This page discusses powering options for the remote (mailbox) module, and means 
 
 ## Battery Reporting
 
+### ADC Calibration
+
 Since [ESP-01S is used](ESP-01), the only way to report battery voltage is to use an internal ADC connected to the power line (`ADC_VCC`). ESP-01 data sheets are not very clear on the returned value, but seem to suggest that 1000 is returned per 1 V measured (e.g., 3.3 V would return 3300). Some people in Internet reported this to be the case. I did not observe this on a simple test; so, the first thing was to calibrate the ADC. The graph below shows internal ADC reading as function of power supply voltage:
 
 ![ADC Calibration](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/adc-calibration.png)
 
-In this test the power was provided by a lab DC regulated power supply (i.e., good steady power source without battery specifics). The result shows that the returned values are quite distant from datasheet values. Nevertheless, the curve is confirmed to be linear, which allows using just two coefficients for voltage calculation in program. These coefficients are recorded in [PhysicalMailBox.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/PhysicalMailBox.cpp).
+In this test the power was provided by a lab DC regulated power supply (i.e., good steady power source without battery specifics). The result shows that the returned values are quite distant from datasheet values. Nevertheless, the curve is confirmed to be linear, which allows using just two coefficients for voltage calculation in program. Conversion to voltage could then be done as follows:
+
+```
+Vadc = A * ADC + B     (1)
+```
+
+where:
+
+```
+A = (V[3.7] - V[2.9]) / (ADC[3.7] - ADC[2.9]) =  (3.7 - 2.9) / (4120 - 3280) ≈ 0,000952     (2)
+B = V[2.9] - A * ADC[2.9] ≈ -0,22381                                                        (3)
+```
+
+### ADC Instability
+
+Another observed issue was reading instability. The same measurement done several times would often yield very different values. To track this, a nearly two-month measurement was made, taking an ADC reading (orange) every day and comparing it with the real voltage (blue) measured with a multimeter:
+
+![ADC Test](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/adc-test.png)
+
+Here the power source was a 18560 rechargeable battery, charged to 75% capacity. Coefficients to calculate the voltage were taken from the previous graph. We can see that the readings are indeed very unstable. There are also some additional effects:
+
+1. there is an constant offset of about 0.08 V of measured vs real voltage. Since it accounts for no more than 2% of absolute voltage value, it was not specifically addressed;
+2. drop rates (angles of approximations straights on the graph) are not exactly the same for measured and real voltage. It is difficult to see it on the graphs, but it can be inferred from calculation. This was not specifically explored either, but is suspected to be attributed to a loss of linearity beyond 3.7 V (area not explored on the first graph).
+
+To counter the measurement instability, software averaging is used. Each newly measured value is averaged with the previous value with a weight of 10%. Thus, several consistent readings are required to move significantly the value. To work across sleep cycles, current value is saved in a specific area of memory (["RTC Memory"](https://github.com/denis-stepanov/esp-ds-system/wiki/DS_CAP_SYS_RTCMEM)) surviving deep sleep. Also, to avoid large jumps, readings from off-normal regimes, such as cold start, are discarded. The averaging algorithm can be found in [`PhysicalMailBox::updateBattery()`](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/PhysicalMailBox.cpp) function.
 
 ## Remote Module Power Consumption
 
@@ -60,6 +86,13 @@ which, for a high-capacity 18560 battery with 3400 mAh would amount to ≈ 9 yea
 The remote module is powered with one Saft LS14250 battery:
 
 ![Remote Module Front with Components](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-with-components.jpg)
+
+For calculation in ESP it is more convenient to stay with integer numbers. Taking into account the battery nominal voltage 3.6 V and ESP8266 nominal voltage 3.3 V, reasonable envelope looks like:
+
+TBD
+
+ [PhysicalMailBox.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/PhysicalMailBox.cpp).
+
 
 ... to be continued ...
 
