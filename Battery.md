@@ -125,3 +125,4 @@ Remarks on the graph:
 * cold restart was not linked to battery performance;
 * sleep failure occurred for no apparent reason (battery was still good enough); investigation is ongoing.
 
+[Remote module schematic](Schematics#remote-module-transmitter-mailbox) is inherently battery-unstable. What it means is that the circuit sleeps and consumes low power only if power itself is correctly provided. As soon as a power glitch happens, ESP-01S or HC-12 would not go to sleep correctly, hence, consume more power, and, ultimately, drain battery until the whole circuit fails. ESP has some protection from this, as it sends itself into sleep after 30 s, but there is nothing comparable done for HC-12. The only option here would be to use a transistor to power off HC-12 when ESP-12 goes to sleep — an option I consider somewhat barbaric.
