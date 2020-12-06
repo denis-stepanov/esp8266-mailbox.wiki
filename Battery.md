@@ -92,7 +92,7 @@ Currently, the remote module is powered with one Saft LS14250 battery:
 
 ![Saft LS14250 powering remote module](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-with-components.jpg)
 
-Taking into account the battery nominal voltage 3.6 V and ESP8266 nominal voltage 3.3 V, and looking up the [calibration graph](#ADC_Calibration), reasonable envelope looks like:
+Taking into account the battery nominal voltage 3.6 V and ESP8266 nominal voltage 3.3 V, and looking up the [calibration graph](#adc-calibration), reasonable envelope looks like:
 
 <table>
 <tr>
