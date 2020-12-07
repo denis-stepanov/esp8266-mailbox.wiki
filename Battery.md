@@ -1,4 +1,4 @@
-The remote (mailbox) must be autonomously powered. This page discusses powering options for the remote module, and means of reporting the battery state.
+The remote (mailbox) module must be autonomously powered. This page discusses powering options for the remote module, and means of reporting the battery state.
 
 ## Battery Reporting
 
@@ -135,7 +135,7 @@ If we turn to the battery capacity, here again, at warm temperatures with high c
 
 ![LS14250 current-capacity characteristic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/ls14250-capacity-vs-current.png)
 
-The conclusion here is that LS14250 at summer temperatures already seems to work already close to the limit, and temperature decrease seems to knock it down. If your mailbox stays at room temperature, this element works fine, but in colder climate, perhaps, other type of battery should be used.
+The conclusion here is that LS14250 at summer temperatures already works close to the limit, and temperature decrease seems to knock it down. If your mailbox stays at room temperature, this element works fine, but in colder climate, perhaps, other type of battery should be used.
 
 ### Schematic Behavior on Power Failure
 
