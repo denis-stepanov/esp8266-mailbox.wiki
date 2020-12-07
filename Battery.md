@@ -125,7 +125,17 @@ This setup was deployed in the field, where the battery lasted for three months,
 Remarks on the graph:
 * apparently, the 3.0V — 3.6V range is too wide for battery reporting, and more narrow range should be selected;
 * cold restart was not linked to battery performance;
-* sleep failure occurred earlier than expected (battery was seemingly still good enough).
+* sleep failure occurred earlier than expected.
+
+One particularity to consider here is that the reported period was August — November, and in November in my region the ambient (and, hence, mailbox module) temperatures drop to around 0 ℃. This could lead to decreased battery capacity. To analyze the last point further, we can take a look at Saft's LS14250 datasheet. The datasheet says that consumption peaks of up to 100 mA are tolerated, but seems to suggest that peaks are expected to be in the order of 0.1 s. In our case we have 33 mA steady consumption for a few seconds, plus a couple more seconds with consumption approaching 70 mA. It means that we should rather look for quasi steady-state consumption; let's stick to 35 mA as a reference. If we look at the current-voltage graph of LS14250, we can observe that in these conditions battery voltage could drop well below 3 V, which could lead to instability:
+
+![LS14250 current-voltage characteristic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/ls14250-voltage-vs-current.png)
+
+If we turn to the battery capacity, here again, at warm temperatures with high consumption it could be already far less than the declared 1200 mAh. If we go to lower temperatures, it could drop well below 500 mAh:
+
+![LS14250 current-capacity characteristic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/ls14250-capacity-vs-current.png)
+
+The conclusion here is that LS14250 at summer temperatures already seems to work already close to the limit, and temperature decrease seems to knock it down. If your mailbox stays at room temperature, this element works fine, but in colder climate, perhaps, other type of battery should be used.
 
 ### Schematic Behavior on Power Failure
 
