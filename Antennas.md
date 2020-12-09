@@ -2,24 +2,83 @@
 
 ![Surroundings](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/town.png)
 
-The main difficulties with the antenna setup was:
+The main difficulties with the antenna setup were:
 
 1. quite considerable distance (150 m) with some light obstacles;
 2. the mailbox is uphill; because of hill curb there is no direct light of sight for receiver antenna if placed on a ground floor;
 3. I wanted a dissimulated mailbox antenna, which puts some limits on its size.
 
-I spent a few months tinkering with antennas trying to get decent reception close to the ground (1-2 m). The best I have got was about 50% transmission loss. Elevating the antenna to the house roof level (5-6m) solved the issue. So, while some obstacles might not be as problematic, having some earth hump in the middle is a communication killer.
+I spent a few months tinkering with antennas trying to get decent reception close to the ground (1-2 m). The best I have got was about 50% transmission loss. Elevating the antenna to the house roof level (5-6m) solved the issue. So, while some obstacles might not be as problematic, having an earth hump in the middle is a communication killer.
 
 ## Frequency and Transmission Power
 
 HC-12 allows for quite wide range of frequencies, circa 433 — 484 MHz, with a step of 0.4 MHz. I wanted to step a bit away from the default (channel #1, 433.4 MHz), so I opted for the channel #7, 435.8 MHz.
 
-HC-12 supports different transmission modes, dubbed FU1 to FU4. Refer to the datasheet for explanation of modes. Because I had a distance problem and small packet to transmit (8 bytes), I opted for FU4 "ultra long distance" mode.
+HC-12 supports four different transmission modes, dubbed FU1 to FU4. Refer to the datasheet for explanation of modes. Because I had a distance problem and a small packet to transmit (8 bytes), I opted for FU4 "ultra long distance" mode.
 
 One can also vary the transmission power, but the max power (20 dBm) is the default, and I did not change it for the same sake of getting the max communication distance. Note that in some countries transmitting at 20 dBm might be illegal.
 
 For more information on HC-12 programming, see the corresponding [Getting Started](Getting-Started#3-program-two-hc-12-modules-with-rfconf-sketch) section.
 
 ## Antenna Types
+
+### Helical Antenna
+
+I have tested several antenna types. The simplest one is a helical antenna, which is sold with HC-12 (you need to solder it to the `ANT2` hole).
+
+![Helical Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-helical.jpg)
+
+This antenna is ideal for prototyping, but you will not get much range with it.
+
+### Simple Whip Antenna
+
+More advanced is "whip" antenna, which is just a piece of straight wire soldered to HC-12 (same `ANT2` hole).
+
+![Whip Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip.jpg)
+
+If you get the wire length right (approx. 1/4 of the wavelength, see the next section), this antenna works very well. It can also be bent to some extent, and costs almost nothing. The problem in my case was that I was mounting the module in the false floor of the mailbox, which forced the module, and hence, the antenna, in horizontal position. The distance to the mailbox wall did not allow for any useful vertical tip, and the antenna in horizontal position is not effective.
+
+### Industrial Folding Whip Antenna
+
+One can buy a ready 433 MHz antenna on the market, and there are may varieties available, usually made with SMA connector. To connect them, you will need to equip the module with a short internal coaxial cable SMA-to-IPX (both are easy to buy). IPX small round connector is then connected to the `ANT1` socket of HC-12.
+
+I made tests with a foldable whip antenna (on this photo attached to the receiver):
+
+![Folding Whip Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip-folding.jpg)
+
+This antenna works as good as the wire whip antenna, but, unfortunately, is not at all discrete, and it was difficult to find a good place for it in mailbox either. But it could be a good option for the receiver.
+
+Note that industrial antennas are designed for 433 MHz. They will work for 435.8 MHz too, but a bit less effectively.
+
+### Whip Antenna with a Feeder
+
+This is a custom-built whip antenna providing a short flexible coax feeder: 
+
+![Whip Antenna with a Feeder](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip-feeder.jpg)
+
+It solves the problem of the original simple whip antenna by allowing vertical antenna positioning along the mailbox wall while connecting to the horizontally-placed module. This was the final variant adopted for transmitter. The parts are:
+
+1. isolated copper install wire 2.5 mm² (this is the antenna itself)
+2. RG316 coaxial cable (feeder)
+3. shrink tube to join antenna to the feeder
+4. SMA female connector
+
+A thick install wire is used to make a rigid antenna. This wire is soldered to the coax cable center wire (you would need a strong soldering iron to heat up the install wire end); the shield wire of the coax cable is trimmed and left unconnected on the antenna side. A shrink tube protects the connection. SMA connector is mounted as usual (there are many guides on the Internet) and is protected with another shrink tube.
+
+### Dipole Antenna
+
+All the antennas described so far were monopole antennas. On the receiver side there is no limitation on antenna size, so we can opt for a dipole antenna, which is known to give better results than monopole. This was the final variant adopted for the receiver.
+
+(photo coming soon)
+
+Dipole antenna uses the same parts as for monopole, but you have two antenna wires (dipole halves) instead of one. The coax cable center is soldered to the dipole half pointing up; the cable shield is soldered to the dipole half pointing down.
+
+The casing is made from PVC cable trunking. Cable exit provides some cable strain reliefs made from a plastic bottle cap.
+
+## Antenna Calculation
+
+### Transmitter
+
+### Receiver
 
 ## References
