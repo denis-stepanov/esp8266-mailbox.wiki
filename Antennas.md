@@ -82,3 +82,10 @@ The casing is made from PVC cable trunking. Cable exit provides some cable strai
 ### Receiver
 
 ## References
+
+Even though antennas physics is well established science, building good antennas still stays more like an art. Some sources among many I have read that were particularly useful in making this device:
+
+* [SparkFun Tutorial](https://learn.sparkfun.com/tutorials/rfm69hcw-hookup-guide/the-antenna) — if you know nothing about antennas, this will get you going in 10 mins. The tutorial is for a different radio module, but the antenna descriptions are all just right;
+* [LowPowerLab Article on Velocity Factor](https://lowpowerlab.com/guide/rf-best-practices/velocity-factor/) — I did quite a few calculations using speed of light in vacuum until I realized that in antenna case the speed is lower. This is something often omitted or poorly explained in tutorials, and this article just gets it right. There are also some useful suggestions on feedline length;
+* [ULRS Antennas](http://www.itluxembourg.lu/site/yagi-antennas/) — the site for drone builders, but it has got a simple dipole calculator and many crazy ideas for high-performance antennas. If you miss inspiration, check it out;
+* [Antenna Theory](http://www.antenna-theory.com/) — if you want to find a way in myriad of parameters and understand how the things work, this is the right place.
