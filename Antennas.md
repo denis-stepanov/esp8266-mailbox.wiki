@@ -79,13 +79,34 @@ The casing is made from PVC cable trunking. Cable exit provides some cable strai
 
 ### Transmitter
 
+As per [[1]](#References), monopole antenna length is ¼λ, where wave length λ is:
+
+```
+λ ＝ speed of light 299792458 m/s ÷ 435.8 MHz ≈ 687.9 mm
+```
+
+Consequently,
+
+```
+monopole length ＝ λ ÷ 4 quarter wave length
+    × copper velocity factor 0.95 × insulation velocity factor 0.95 ≈ 155 mm
+``` 
+
+See [[2]](#References) for explanation of velocity factor. The same source suggests that, in order to avoid losses in the feeder, its length should be multiple of ½λ. 1λ should be enough for our case. In our case feeder consists of two parts — an internal SMA-to-IPX coaxial cable (I have got a pre-assembled 215 mm cable) and external coaxial cable. The length of the external cable would be then:
+
+```
+external cable length ＝ (λ − 215 mm) × 0.95 × 0.95 ≈ 427 mm
+```
+
+I also shove off about 16 mm for SMA connector pair, which gives the final cable length of 411 mm. It is not necessary to be very precise here; centimeter-like tolerances are just fine.
+
 ### Receiver
 
 ## References
 
 Even though antennas physics is well established science, building good antennas still stays more like an art. Some sources among many I have read that were particularly useful in making this device:
 
-* [SparkFun Tutorial](https://learn.sparkfun.com/tutorials/rfm69hcw-hookup-guide/the-antenna) — if you know nothing about antennas, this will get you going in 10 mins. The tutorial is for a different radio module, but the antenna descriptions are all just right;
-* [LowPowerLab Article on Velocity Factor](https://lowpowerlab.com/guide/rf-best-practices/velocity-factor/) — I did quite a few calculations using speed of light in vacuum until I realized that in antenna case the speed is lower. This is something often omitted or poorly explained in tutorials, and this article just gets it right. There are also some useful suggestions on feedline length;
-* [ULRS Antennas](http://www.itluxembourg.lu/site/yagi-antennas/) — the site for drone builders, but it has got a simple dipole calculator and many crazy ideas for high-performance antennas. If you miss inspiration, check it out;
-* [Antenna Theory](http://www.antenna-theory.com/) — if you want to find a way in myriad of parameters and understand how the things work, this is the right place.
+[1] [SparkFun Tutorial](https://learn.sparkfun.com/tutorials/rfm69hcw-hookup-guide/the-antenna) — if you know nothing about antennas, this will get you going in 10 mins. The tutorial is for a different radio module, but the antenna descriptions are all just right;
+[2] [LowPowerLab Article on Velocity Factor](https://lowpowerlab.com/guide/rf-best-practices/velocity-factor/) — I did quite a few calculations using speed of light in vacuum until I realized that in antenna case the speed is lower. This is something often omitted or poorly explained in tutorials, and this article just gets it right. There are also some useful suggestions on feedline length;
+[3] [ULRS Antennas](http://www.itluxembourg.lu/site/yagi-antennas/) — the site for drone builders, but it has got a simple dipole calculator and many crazy ideas for high-performance antennas. If you miss inspiration, check it out;
+[4] [Antenna Theory](http://www.antenna-theory.com/) — if you want to find a way in myriad of parameters and understand how the things work, this is the right place.
