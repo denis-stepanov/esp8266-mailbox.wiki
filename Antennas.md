@@ -8,7 +8,7 @@ The main difficulties with the antenna setup were:
 2. the mailbox is uphill; because of hill curb there is no direct light of sight for receiver antenna if placed on a ground floor;
 3. I wanted a dissimulated mailbox antenna, which puts some limits on its size.
 
-I spent a few months tinkering with antennas trying to get decent reception close to the ground (1-2 m). The best I have got was about 50% transmission loss. Elevating the antenna to the house roof level (5-6m) solved the issue. So, while some obstacles might not be as problematic, having an earth hump in the middle is a communication killer.
+I spent a few months tinkering with antennas trying to get decent reception close to the ground (1-2 m). The best I have got was about 50% transmission loss. Elevating the antenna to the house roof level (5-6 m) solved the issue. So, while some obstacles might not be as problematic, having an earth hump in the middle is a communication killer.
 
 ## Frequency and Transmission Power
 
@@ -36,7 +36,7 @@ More advanced is "whip" antenna, which is just a piece of straight wire soldered
 
 ![Whip Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip.jpg)
 
-If you get the wire length right (approx. 1/4 of the wavelength, see the next section), this antenna works very well. It can also be bent to some extent, and costs almost nothing. The problem in my case was that I was mounting the module in the false floor of the mailbox, which forced the module, and hence, the antenna, in horizontal position. The distance to the mailbox wall did not allow for any useful vertical tip, and the antenna in horizontal position is not effective.
+If you get the wire length right (approx. ¼ of the wavelength, see the next section), this antenna works very well. It can also be bent to some extent, and costs almost nothing. The problem in my case was that I was mounting the module in the false floor of the mailbox, which forced the module, and hence, the antenna, in horizontal position. The distance to the mailbox wall did not allow for any useful vertical tip, and the antenna in horizontal position is not effective.
 
 ### Industrial Folding Whip Antenna
 
@@ -107,6 +107,9 @@ I also shove off about 16 mm for SMA connector pair, which gives the final cable
 Even though antennas physics is well established science, building good antennas still stays more like an art. Some sources among many I have read that were particularly useful in making this device:
 
 [1] [SparkFun Tutorial](https://learn.sparkfun.com/tutorials/rfm69hcw-hookup-guide/the-antenna) — if you know nothing about antennas, this will get you going in 10 mins. The tutorial is for a different radio module, but the antenna descriptions are all just right;
+
 [2] [LowPowerLab Article on Velocity Factor](https://lowpowerlab.com/guide/rf-best-practices/velocity-factor/) — I did quite a few calculations using speed of light in vacuum until I realized that in antenna case the speed is lower. This is something often omitted or poorly explained in tutorials, and this article just gets it right. There are also some useful suggestions on feedline length;
+
 [3] [ULRS Antennas](http://www.itluxembourg.lu/site/yagi-antennas/) — the site for drone builders, but it has got a simple dipole calculator and many crazy ideas for high-performance antennas. If you miss inspiration, check it out;
+
 [4] [Antenna Theory](http://www.antenna-theory.com/) — if you want to find a way in myriad of parameters and understand how the things work, this is the right place.
