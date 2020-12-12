@@ -77,6 +77,8 @@ Antenna casing is made from PVC cable trunking. Cable exit provides some cable s
 
 ## Antenna Calculation
 
+![Antennas](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antennas.png)
+
 As per [[1]](#References), monopole antenna length is ¼λ, where wave length λ is:
 
 ```
