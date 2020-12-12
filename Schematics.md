@@ -94,13 +94,17 @@ Front view with controllers and peripherals inserted:
 
 Thin micro-USB connections are quite difficult to solder, so I opted for a pre-soldered connector with connection holes compatible with a perfboard. To make the button stand out of the enclosure, a model with a tall lever is used, and the button itself is further elevated with the help of a nylon support. Voltage converter is inserted into a header with long legs, bent at 90 degrees.
 
-Fully assembled:
+Fully assembled (with a test antenna):
 
 ![Local Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-assembled.jpg)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-assembled.jpg)
 
-Again, in the final version an external hand-made antenna is used instead of the industrial helical antenna shown. See [Antennas](Antennas) for more details.
+Installed (for Raspberry Pi addon see [Google Home](Google-Home)):
+
+![Local Module Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-installed.png)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-installed.png)
 
 ## Programming
 
