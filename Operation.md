@@ -32,6 +32,8 @@ There are several levels of notifications about a mailbox event:
 ### LED Notification
 LED notification on the local module side is the most reliable one, as it does not require any network to function. A built-in ESP-01 blue LED is used for a purpose: it is very bright and well visible, but requires a transparent module case, and that the module itself is placed in sight. This is not always possible due to receiver [antenna](Antennas) configuration.
 
+![LED Notification](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/led.jpg)
+
 Signalling is done according to alarm severity, as follows:
 
 <table>
