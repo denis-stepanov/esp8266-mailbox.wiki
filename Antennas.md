@@ -28,7 +28,7 @@ I have tested several antenna types. The simplest one is a helical ("spring") an
 
 ![Helical Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-helical.jpg)
 
-This antenna is ideal for prototyping, but you will not get much range with it.
+This antenna is ideal for prototyping, but you will not get long range with it.
 
 ### Simple Whip Antenna
 
@@ -40,13 +40,13 @@ If you get the wire length right (approx. ¼ of the wavelength, see below), this
 
 ### Industrial Folding Whip Antenna
 
-One can buy a ready 433 MHz antenna on the market, and there are many varieties available, usually made with SMA connector. To connect them, you will need to equip the module with a short internal coaxial cable SMA-to-IPX (both are easy to buy). IPX small round connector is then connected to the `ANT1` socket of HC-12.
+One can buy a ready 433 MHz antenna, and there are many varieties available, usually fit with SMA connector. To connect them, you will need to equip the module with a short internal coaxial cable SMA-to-IPX (both are easy to buy). IPX small round connector is then connected to the `ANT1` socket of HC-12.
 
 I made tests with a foldable whip antenna (on this photo attached to the receiver):
 
 ![Folding Whip Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip-folding.jpg)
 
-This antenna works a bit better than the wire whip antenna, but, unfortunately, is not at all discrete, and it was difficult to find a good place for it in mailbox either. But it could be a good option for the receiver.
+I believe, this antenna internally combines a whip section and a helical section (hence the thick diameter). This antenna works a bit better than the wire whip antenna, but, unfortunately, is not at all discrete, and it was difficult to find a good place for it in mailbox either. But it could be a good option for the receiver.
 
 Note that industrial antennas are designed for 433 MHz. They will work for 435.8 MHz too, but a bit less effectively.
 
@@ -67,11 +67,11 @@ A thick install wire is used to make a rigid antenna. This wire is soldered to t
 
 ### Dipole Antenna
 
-All the antennas described so far were monopole antennas. On the receiver side there is no limitation on antenna size, so we can opt for a dipole antenna, which is known to give better results than monopole. This was the final variant adopted for the receiver.
+All the antennas described so far were monopole antennas. On the receiver side space is not a problem, so we can opt for a dipole antenna, which is known to give better results than monopole. This was the final variant adopted for the receiver.
 
-(photo coming soon)
+![Dipole Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole.png)
 
-Dipole antenna uses the same parts as for monopole, but you have two aligned 155 mm antenna wires (dipole legs) instead of one. The coax cable center is soldered to the dipole half pointing up; the cable shield is soldered to the dipole half pointing down. The gap between the two legs should be made as small as possible without sacrificing convenience of soldering. The cable in this case can be made arbitrarily long. I needed about 5–6 m to reach the roof; I used a longer 9 m cable piece that I had.
+Dipole antenna uses the same parts as for monopole, but you have two aligned 155 mm antenna wires (dipole legs) instead of one. The coax cable center is soldered to the dipole half pointing up; the cable shield is soldered to the dipole half pointing down. The gap between the two legs should be made as small as possible, but without sacrificing convenience of soldering. The cable in this case can be made arbitrarily long. I needed about 5–6 m to reach the roof; I used a longer 9 m cable piece that I had.
 
 Antenna casing is made from PVC cable trunking. Cable exit provides some cable strain reliefs made from a plastic bottle cap.
 
