@@ -144,7 +144,7 @@ The front page shows the summary alarm state with a large icon, and provides a b
 Remote module enumerates all messages, allowing local module to recognize holes in communication. The quality of a radio link is then calculated as:
 
 ```
-Radio Reliability = 100% * (1 - <number of received messages> / <number of sent messages>)
+Radio Reliability = 100% * <number of received messages> / <number of sent messages>
 ```
 
 If your [antenna setup](Antennas) is good, this number should be close to 100%.
