@@ -19,7 +19,7 @@
 
 ### For Programmers
 
-* [Mailbox Dual Sketch](Mailbox-Dual-Sketch)
+* [Mailbox Sketch](Mailbox-Sketch)
 * [Communication Protocol](Communication-Protocol)
 * [Telegram interface](Telegram)
 * [Google Home interface](Google-Home)
