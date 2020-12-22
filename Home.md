@@ -20,7 +20,7 @@
 ### For Programmers
 
 * [Mailbox Dual Sketch](Mailbox-Dual-Sketch)
-* Communication protocol
+* [Communication Protocol](Communication-Protocol)
 * [Telegram interface](Telegram)
 * [Google Home interface](Google-Home)
 * Emulation mode
