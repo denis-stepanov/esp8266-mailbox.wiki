@@ -112,6 +112,8 @@ Door status is reported as measured. In a normal operation flow the first messag
 
 Through message number is counted by transmitter starting from `1` from its cold boot. For this to work correctly, transmitter must save the counter into some persistent memory (RTC or flash) during deep sleep cycles. Receiver, if it wishes so, may count received messages on its own. If the two counters do not match, this means a message loss has happened. Note that message number `0` is reserved to indicate an "unknown" message number in software, and, as such, should never be transmitted. Also, to keep the odd/even symmetry, upon message counter overflow (65535 + 1) the next message number assigned is `2`, not `0` or `1`.
 
+Timestamp is typically measured with the help of `millis()` function. Two bytes are allocated in the message; this provides for ≈ 65 seconds of online time before overflow happens. Because sleeping circuits tend to stay online for the shortest time possible, this should be sufficient for the most applications. Also, on such small time scales drift of `millis()` is not an issue. Timestamping is particularly useful when communication channel gets unreliable. For instance, one is typically able to tell from the door closing message for how long the mailbox door stayed open, even if the door opening message has never arrived.
+
 Battery status is reported as percentage from full charge. The protocol file provides some handy constants for important levels "full" (100%), "dead" (0%), "low" (5%). Value `127` is reserved to signal unknown battery status.
 
 Checksum is counted by making XOR (bitwise exclusive OR) of the first seven bytes of the message, using `0` as a seed.
