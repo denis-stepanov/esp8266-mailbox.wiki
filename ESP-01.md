@@ -1,11 +1,13 @@
 # ESP-01 / ESP-01S
 
-Among all ESP8266 flavors, I decided to use ESP-01 for this project, because it had small footprint and seemed just enough for the job. I needed one pin for door sensor, one pin to talk to [HC-12](HC-12) radio module, one pin to wake it up from deep sleep, and one pin to send diagnostic output. ESP-01 has got just four usable pins, meaning that extensions — like adding one more sensor (say, back door) or serving one more mailbox — would not be easy. Among other inconveniences:
+Among all ESP8266 flavors, I decided to use ESP-01 for this project, because it had small footprint and seemed just barely enough for the job (and because I like challenges). I needed one pin for door sensor, one pin to talk to [HC-12](HC-12) radio module, one pin to wake it up from deep sleep, and one pin to send diagnostic output. ESP-01, conveniently, has got just four usable pins, meaning that extensions — like adding one more sensor (say, back door) or serving one more mailbox — would not be easy. Among other inconveniences:
 
 * battery level had to be measured using internal `ADC_VCC` mechanism, which proved to be very imprecise (see more in the [Battery](Battery) section);
 * because of missing circuitry, ESP-01 cannot wake itself up, meaning that functionality like "report presence once a day" would not be possible.
 
-Further, there are two flavors of ESP-01: ESP-01 and ESP-01S. Even though they are highly compatible, there is a number of differences. I usually tend to use ESP-01 (without "S") because is has a nice red power indicator. This very feature, however, is a killer for "deep sleep" projects, since the power LED stays active and consumes battery rather quickly. In this case, ESP-01S is better, because it does not have the power LED. Other differences important for this project are summarized below:
+![ESP-01 Flavors](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/esp01.jpg)
+
+Further, there are two flavors of ESP-01: ESP-01 (left on the photo) and ESP-01S (right on the photo). Even though they are highly compatible, there is a number of differences. I usually tend to use ESP-01 (without "S") because is has a nice red power indicator. This very feature, however, is a killer for "deep sleep" projects, because the power LED stays active and consumes battery rather quickly. In this case, ESP-01S is better, because it does not have the power LED. Other differences important for this project are summarized below:
 
 <table>
 <tr>
