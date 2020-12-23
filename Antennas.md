@@ -10,7 +10,7 @@ The main difficulties with the antenna setup were:
 
 I spent a few months tinkering with antennas trying to get decent reception downhill close to the ground (1–2 m). The best I have got was about 50% transmission loss. Elevating the antenna to the house roof level (5–6 m) solved the issue. So, while some obstacles might not be as problematic, having an earth hump in the middle is a communication killer.
 
-## Frequency and Transmission Power
+## Communication Frequency
 
 HC-12 allows for quite wide range of frequencies, circa 433–484 MHz, with a step of 0.4 MHz. I wanted to step a bit away from the default (channel #1, 433.4 MHz), so I opted for the channel #7, 435.8 MHz.
 
