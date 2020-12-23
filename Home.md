@@ -21,6 +21,6 @@
 
 * [Mailbox Sketch](Mailbox-Sketch)
 * [Communication Protocol](Communication-Protocol)
-* [Telegram interface](Telegram)
+* [Telegram Interface](Telegram)
 * [Google Home interface](Google-Home)
 * [Emulation Mode](Emulation-Mode)
