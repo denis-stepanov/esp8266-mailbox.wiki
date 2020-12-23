@@ -14,11 +14,7 @@ I spent a few months tinkering with antennas trying to get decent reception down
 
 HC-12 allows for quite wide range of frequencies, circa 433–484 MHz, with a step of 0.4 MHz. I wanted to step a bit away from the default (channel #1, 433.4 MHz), so I opted for the channel #7, 435.8 MHz.
 
-HC-12 supports four different transmission modes, dubbed FU1 to FU4. Refer to the datasheet for explanation of modes. Because I had a distance problem and a small packet to transmit (8 bytes), I opted for FU4 "ultra long distance" mode.
-
-One can also vary the transmission power, but the max power (20 dBm) is the default, and I did not change it for the same sake of getting the max communication distance. Note that in some countries transmitting at 20 dBm might be illegal.
-
-For more information on HC-12 programming, see the corresponding [Getting Started](Getting-Started#3-program-two-hc-12-modules-with-rfconf-sketch) section.
+More information on HC-12 configuration can be found on a [dedicated page][HC-12].
 
 ## Antenna Types
 
