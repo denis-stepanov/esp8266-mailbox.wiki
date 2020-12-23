@@ -23,4 +23,4 @@
 * [Communication Protocol](Communication-Protocol)
 * [Telegram interface](Telegram)
 * [Google Home interface](Google-Home)
-* Emulation mode
+* [Emulation Mode](Emulation-Mode)
