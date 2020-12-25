@@ -1,7 +1,5 @@
 # ESP8266 Mailbox
 
-* Motivation
-
 ## Hardware
 
 * [Schematics](Schematics)
