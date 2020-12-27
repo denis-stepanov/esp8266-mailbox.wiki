@@ -64,6 +64,14 @@ Fully assembled (with a simple piece of foam rubber used to hold the board in pl
 
 In the latest version of enclosure a soldered whip antenna is replaced with an SMA connector and an external antenna. See [Antennas](Antennas) for more details.
 
+Installed:
+
+![Remote Module Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-installed.png)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-installed.png)
+
+I have got a collective mailbox with double walls. This allows fitting most of the parts below the floor, or behind the walls; the only visible part is a reed switch.
+
 ### Local Module (Receiver, House)
 
 ![Local Module Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-local.png)
