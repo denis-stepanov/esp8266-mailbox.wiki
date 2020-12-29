@@ -535,6 +535,52 @@ Installed (for Raspberry Pi addon see [Google Home](Google-Home)):
 <td colspan="3"><u>Subtotal Local</u></td>
 <td>16.11</td>
 </tr>
+<tr>
+<td colspan="4"><b>Google Home Support</b></td>
+</tr>
+<tr>
+<td></td>
+<td>Raspberry Pi 4B 4 MB</td>
+<td>1</td>
+<td>56.06</td>
+</tr>
+<tr>
+<td></td>
+<td>USB A Male to USB C Male Cable</td>
+<td>1</td>
+<td>1.50</td>
+</tr>
+<tr>
+<td></td>
+<td>230 V USB A Power Supply 3 A</td>
+<td>1</td>
+<td>2.82</td>
+</tr>
+<tr>
+<td colspan="3">Subtotal Google Home Support</td>
+<td>60.38</td>
+</tr>
+<tr>
+<td colspan="4"><b>Google Home Support Installation</b></td>
+</tr>
+<tr>
+<td></td>
+<td>Screw</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td colspan="3">Subtotal Google Home Support Installation</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td colspan="3"><u>Subtotal Google</u></td>
+<td>60.44</td>
+</tr>
+<tr>
+<td colspan="3"><b>TOTAL</b></td>
+<td>88.68</td>
+</tr>
 </table>
 
 ## Programming
