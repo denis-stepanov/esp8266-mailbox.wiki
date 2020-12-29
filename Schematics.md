@@ -352,8 +352,169 @@ Installed (for Raspberry Pi addon see [Google Home](Google-Home)):
 <td>0.22</td>
 </tr>
 <tr>
-<td colspan="3"><b>Subtotal Remote</b></td>
+<td colspan="3"><u>Subtotal Remote</u></td>
 <td>12.13</td>
+</tr>
+<tr>
+<td colspan="4"><b>Local Module</b></td>
+</tr>
+<tr>
+<td>L:U1</td>
+<td>HC-12 SI4463 MCU</td>
+<td>1</td>
+<td>2.13</td>
+</tr>
+<tr>
+<td>L:J4</td>
+<td>HC-12 Socket (2.5 mm Header Male-Female)</td>
+<td>5 pins</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>L:U3</td>
+<td>ESP-01 MCU</td>
+<td>1</td>
+<td>1.30</td>
+</tr>
+<tr>
+<td>L:J7+J9</td>
+<td>ESP-01 Socket 2x4p</td>
+<td>1</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>L:U2</td>
+<td>AMS1117 5 V to 3.3 V Converter</td>
+<td>1</td>
+<td>0.17</td>
+</tr>
+<tr>
+<td>L:J2</td>
+<td>Converter Socket (2.5mm Header Male-Female Long Needle)</td>
+<td>3 pins</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>L:AE1</td>
+<td>435.8 MHz Dipole Antenna: Copper Install Wire 2.5 mm²</td>
+<td>310 mm</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td>L:AE1</td>
+<td>435.8 MHz Dipole Antenna: RG316 Coaxial Cable</td>
+<td>6 m</td>
+<td>4.37</td>
+</tr>
+<tr>
+<td>L:AE1</td>
+<td>435.8 MHz Dipole Antenna: RP-SMA Male Connector</td>
+<td>1</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>L:AE1</td>
+<td>435.8 MHz Dipole Antenna: 5 mm Heat Shrink Tube</td>
+<td>2 cm</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>L:AE1</td>
+<td>435.8 MHz Dipole Antenna: Cable Trunking</td>
+<td>50 cm</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>L:AE1</td>
+<td>435.8 MHz Dipole Antenna: Cable Trunking Cap</td>
+<td>1</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td></td>
+<td>U.FL IPX Female to RP-SMA Female Cable 215 mm</td>
+<td>1</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>L:SW1</td>
+<td>Push Button</td>
+<td>1</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>L:J1</td>
+<td>MicroUSB B Female to DIP Adapter</td>
+<td>1</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>L:J10</td>
+<td>Diagnostic Port Connector (2.5 mm Header Male-Male)</td>
+<td>2 pins</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td></td>
+<td>3x7 cm Prototype PCB</td>
+<td>1</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td></td>
+<td>Nylon Hex Spacer M2.5</td>
+<td>3</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td></td>
+<td>Nylon Bolt M2.5</td>
+<td>4</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td></td>
+<td>Nylon Nut M2.5</td>
+<td>7</td>
+<td>0.21</td>
+</tr>
+<tr>
+<td></td>
+<td>24AWG Wire</td>
+<td>20 cm</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td></td>
+<td>Tictac Case</td>
+<td>1</td>
+<td>2.40</td>
+</tr>
+<tr>
+<td></td>
+<td>USB A Male to microUSB Male Cable</td>
+<td>1</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td></td>
+<td>230 V USB A Power Supply 0.5 A</td>
+<td>1</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td></td>
+<td>Solder & Flux</td>
+<td></td>
+<td>~0</td>
+</tr>
+<tr>
+<td colspan="3">Subtotal Local Module</td>
+<td>15.87</td>
+</tr>
+<tr>
+<td colspan="3"><u>Subtotal Local</u></td>
+<td>0.00</td>
 </tr>
 </table>
 
