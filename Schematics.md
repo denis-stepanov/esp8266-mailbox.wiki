@@ -314,6 +314,47 @@ Installed (for Raspberry Pi addon see [Google Home](Google-Home)):
 <td colspan="3">Subtotal Remote Module</td>
 <td>11.91</td>
 </tr>
+<tr>
+<td colspan="4"><b>Remote Installation</b></td>
+</tr>
+<tr>
+<td></td>
+<td>Screw</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td></td>
+<td>Bolt M2.5</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td></td>
+<td>Nut M2.5</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td></td>
+<td>Cable Tie</td>
+<td>1</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td></td>
+<td>Hot Glue</td>
+<td>⅒ stick</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td colspan="3">Subtotal Remote Installation</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td colspan="3"><b>Subtotal Remote</b></td>
+<td>12.13</td>
+</tr>
 </table>
 
 ## Programming
