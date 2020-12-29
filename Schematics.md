@@ -18,7 +18,7 @@ Capacitor `C2` serves to form a LOW impulse on ESP's reset line (RST). RST in ES
 
 A small capacitor `C1` is used to protect HC-12 SET line from parasite noise. It was observed that when ESP goes to sleep, it causes some unwanted change of GPIO0 level (what it is, exactly, is difficult to tell without an oscilloscope). This noise causes HC-12 to wake up from its own deep sleep prematurely. The capacitor `C1` "eats up" this noise.
 
-Antenna `AE1` is a 435.8 MHz monopole with a short coaxial feed connected via SMA connector to the case and, inside the case, with a SMA-to-IPX coaxial cable to the HC-12 antenna socket. See [Antennas](Antennas) for more details.
+Antenna `AE1` is a 435.8 MHz monopole with a short coaxial feed connected via RP-SMA connector to the case and, inside the case, with a RP-SMA-to-IPX coaxial cable to the HC-12 antenna socket. See [Antennas](Antennas) for more details.
 
 The whole circuit is powered with one LS12450 battery `BT1`, inserted in a battery holder `J10`, `J13`. A large capacitor `C3` is used to stabilize battery voltage during consumption peaks (on boot and during HC-12 data transmission). See [Battery](Battery) section for more details.
 
@@ -62,7 +62,7 @@ Fully assembled (with a simple piece of foam rubber used to hold the board in pl
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-assembled.jpg)
 
-In the latest version of enclosure a soldered whip antenna is replaced with an SMA connector and an external antenna. See [Antennas](Antennas) for more details.
+In the latest version of enclosure a soldered whip antenna is replaced with an RP-SMA connector and an external antenna. See [Antennas](Antennas) for more details.
 
 Installed:
 
@@ -86,7 +86,7 @@ ESP's GPIO0 is connected to a push button `SW1`. An internal pull-up is used (`I
 
 Since local module is constantly powered, sleep mode is not used; consequently, ESP's RST and HC-12's SET pins are not connected.
 
-Antenna `AE1` is a 435.8 MHz dipole with a very long coaxial feed connected via SMA connector to the case and, inside the case, with a SMA-to-IPX coaxial cable to the HC-12 antenna socket. See [Antennas](Antennas) for more details.
+Antenna `AE1` is a 435.8 MHz dipole with a very long coaxial feed connected via RP-SMA connector to the case and, inside the case, with a RP-SMA-to-IPX coaxial cable to the HC-12 antenna socket. See [Antennas](Antennas) for more details.
 
 The circuit is powered from a micro-USB connector `J1` using an AMS1117-based 5V to 3.3V converter. Some capacitors, probably, would not hurt in this schematic, but no particular issue with power was observed. The converter is also mounted on a socket, `J2`; however, it could have been soldered to PCB directly.
 
@@ -589,7 +589,8 @@ Prices are VAT included, without delivery cost (delivery may easily double the p
 
 * if this is not your first DIY project, it is very likely that half of the parts you would already have;
 * if you chase the prices (I was not), you can easily get 30–40% off the listed price. Also, buying from the same shop and grouping deliveries can help saving on delivery;
-* you might already have a Raspberry Pi running around (−56 €); it can also be replaced by any existing computer running during mail service hours (or dropped altogether if you do not need Google Home notifications);
+* you might already have a Raspberry Pi running around (−60 €); it can also be replaced by any existing computer running during mail service hours (or dropped altogether if you do not need Google Home notifications);
+* if Raspberry Pi sits next to the receiver module (like in my case), one could probably power the receiver module from Pi and save one power supply;
 * your setup might be quite different; e.g., no need for a 6 m coax cable (−4 €), less expensive cases (−5 €), etc.
 
 ## Programming
