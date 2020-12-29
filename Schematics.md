@@ -513,8 +513,27 @@ Installed (for Raspberry Pi addon see [Google Home](Google-Home)):
 <td>15.87</td>
 </tr>
 <tr>
+<td colspan="4"><b>Local Installation</b></td>
+</tr>
+<tr>
+<td></td>
+<td>Screw</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td></td>
+<td>Cable Tie</td>
+<td>6</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td colspan="3">Subtotal Local Installation</td>
+<td>0.24</td>
+</tr>
+<tr>
 <td colspan="3"><u>Subtotal Local</u></td>
-<td>0.00</td>
+<td>16.11</td>
 </tr>
 </table>
 
