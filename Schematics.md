@@ -583,6 +583,15 @@ Installed (for Raspberry Pi addon see [Google Home](Google-Home)):
 </tr>
 </table>
 
+Prices are VAT included, without delivery cost (delivery may easily double the price). They are based on not very optimized costs from online sellers, mostly [AliExpress](https://www.aliexpress.com).
+
+88 euros looks like a lot, but you might likely get it much cheaper:
+
+* if this is not your first DIY project, it is very likely that half of the parts you would already have;
+* if you chase the prices (I was not), you can easily get 30–40% off the listed price. Also, buying from the same shop and grouping deliveries can help saving on delivery;
+* you might already have a Raspberry Pi running around (−56 €); it can also be replaced by any existing computer running during mail service hours (or dropped altogether if you do not need Google Home notifications);
+* your setup might be quite different; e.g., no need for a 6 m coax cable (−4 €), less expensive cases (−5 €), etc.
+
 ## Programming
 
 There are many ways of programming ESP-01 and HC-12 controllers, and, I am sure, this section will not teach you much. If you have got your own programming adapter for ESP01, it will surely do. I historically use Arduino Uno for such tasks, so the schematics are made for Arduino. Schematic for programming ESP-01 and ESP-01S is the same.
