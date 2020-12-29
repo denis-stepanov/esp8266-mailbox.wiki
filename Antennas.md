@@ -6,7 +6,7 @@ The main difficulties with the antenna setup were:
 
 1. quite considerable distance (150 m) with some light obstacles;
 2. the mailbox is uphill; because of hill curb there is no direct light of sight for receiver antenna if placed on a ground floor;
-3. I wanted a dissimulated mailbox antenna, which puts some limits on its size.
+3. I wanted a dissimulated and cheap mailbox antenna (in the case it gets stolen), which puts some limits on its size and appearance.
 
 I spent a few months tinkering with antennas trying to get decent reception downhill close to the ground (1–2 m). The best I have got was about 50% transmission loss. Elevating the antenna to the house roof level (5–6 m) solved the issue. So, while some obstacles might not be as problematic, having an earth hump in the middle is a communication killer.
 
@@ -36,13 +36,13 @@ If you get the wire length right (approx. ¼ of the wavelength, see below), this
 
 ### Industrial Folding Whip Antenna
 
-One can buy a ready 433 MHz antenna, and there are many varieties available, usually fit with SMA connector. To connect them, you will need to equip the module with a short internal coaxial cable SMA-to-IPX (both are easy to buy). IPX small round connector is then connected to the `ANT1` socket of HC-12.
+One can buy a ready 433 MHz antenna, and there are many varieties available, usually fit with RP-SMA male connector. To connect them, you will need to equip the module with a short internal coaxial cable RP-SMA-female-to-IPX-female. IPX small round connector is then connected to the `ANT1` socket of HC-12.
 
 I made tests with a foldable whip antenna (on this photo attached to the receiver):
 
 ![Folding Whip Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip-folding.jpg)
 
-I believe, this antenna internally combines a whip section and a helical section (hence the thick diameter). This antenna works a bit better than the wire whip antenna, but, unfortunately, is not at all discrete, and it was difficult to find a good place for it in mailbox either. But it could be a good option for the receiver.
+I believe, this antenna internally combines a whip section and a helical section (hence the thick diameter). This antenna works a bit better than the wire whip antenna, but, unfortunately, is not at all discrete nor cheap, and it was difficult to find a good place for it in mailbox either. But it could be a good option for the receiver.
 
 Note that industrial antennas are designed for 433 MHz. They will work for 435.8 MHz too, but a bit less effectively.
 
@@ -57,9 +57,9 @@ It solves the problem of the original simple whip antenna by allowing vertical a
 1. 155 mm isolated copper install wire 2.5 mm² (this is the antenna itself)
 2. 411 mm RG316 coaxial cable (feeder)
 3. shrink tube to join antenna to the feeder
-4. SMA female connector
+4. RP-SMA male connector
 
-A thick install wire is used to make a rigid antenna. This wire is soldered to the coax cable center wire (you would need a strong soldering iron to heat up the install wire tip); the shield wire of the coax cable is trimmed and left unconnected on the antenna side. A shrink tube protects the connection (put two layers if the connection is not rigid enough). SMA connector is mounted as usual (there are many guides on the Internet) and is protected with another shrink tube. Be sure to check the result for shorts and disconnections — even though it looks like an easy assembly, I got it right from a third try only.
+A thick install wire is used to make a rigid antenna. This wire is soldered to the coax cable center wire (you would need a strong soldering iron to heat up the install wire tip); the shield wire of the coax cable is trimmed and left unconnected on the antenna side. A shrink tube protects the connection (put two layers if the connection is not rigid enough). RP-SMA connector is mounted as usual (there are many guides on the Internet) and is protected with another shrink tube. Be sure to check the result for shorts and disconnections — even though it looks like an easy assembly, I got it right from a third try only.
 
 ### Dipole Antenna
 
