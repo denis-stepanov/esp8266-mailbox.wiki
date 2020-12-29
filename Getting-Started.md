@@ -1,16 +1,26 @@
 Follow this sequence:
 
-1. [Install dependencies](#1-install-dependencies)
-2. [Prepare setup to program ESP-01 and HC-12](#2-prepare-setup-to-program-esp-01-and-hc-12)
+0. [Assemble transmitter and receiver modules](#0-assemble-transmitter-and-receiver-modules)
+1. [Prepare setup to program ESP-01 and HC-12](#1-prepare-setup-to-program-esp-01-and-hc-12)
+2. [Install dependencies](#2-install-dependencies)
 3. [Program two HC-12 modules with "rfconf" sketch](#3-program-two-hc-12-modules-with-rfconf-sketch)
 4. [Program ESP-01S (remote module) with "nowifi" sketch](#4-program-esp-01s-remote-module-with-nowifi-sketch)
 5. [Program ESP-01S (remote module) with "mailbox" sketch](#5-program-esp-01s-remote-module-with-mailbox-sketch)
 6. [Upload icon file to ESP-01 (local module)](#6-upload-icon-file-to-esp-01-local-module)
 7. [Program ESP-01 (local module) with "mailbox" sketch](#7-program-esp-01-local-module-with-mailbox-sketch)
-8. [Power up and register the mailbox](#8-power-up-and-register-the-mailbox)
-9. [Setup Google Assistant relay](#9-setup-google-assistant-relay)
+8. [Setup Telegram bot (optional)](#8-setup-telegram-bot-optional)
+9. [Setup Google Assistant relay (optional)](#9-setup-google-assistant-relay-optional)
+10. [Power up and register the mailbox](#10-power-up-and-register-the-mailbox)
 
-## 1. Install Dependencies
+## 0. Assemble Transmitter and Receiver Modules
+
+Programs expect the corresponding hardware to run; so be sure to assemble local and remote module circuits, either on a breadboard, or on PCB. See [[Schematics|Schematics]] for details.
+
+## 1. Prepare Setup to Program ESP-01 and HC-12
+
+ESP-01 and HC-12 need dedicated circuits for programming, different from the circuits where the program will execute. Again, see [Schematics](Schematics#programming) for sample connections using Arduino Uno.
+
+## 2. Install Dependencies
 
 The [mailbox](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/mailbox) sketch is a pretty complex program, so several dependencies are needed:
 
@@ -81,10 +91,6 @@ The [mailbox](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/mailbo
 <td>This is not Arduino software but NodeJS package to be installed on Linux or Windows host next to the Google Assistant</td>
 </tr>
 </table>
-
-## 2. Prepare Setup to Program ESP-01 and HC-12
-
-See [Schematics](Schematics#programming) for sample connections using Arduino Uno.
 
 ## 3. Program Two HC-12 Modules with "rfconf" Sketch
 
@@ -233,7 +239,15 @@ Once this is done, set the following settings in Arduino IDE, then compile and f
 </tr>
 </table>
 
-## 8. Power Up and Register the Mailbox
+## 8. Setup Telegram Bot (optional)
+
+See [dedicated section](Telegram).
+
+## 9. Setup Google Assistant Relay (optional)
+
+See [dedicated section](Google-Home).
+
+## 10. Power Up and Register the Mailbox
 
 The first thing to do is to power up the freshly baked local module and connect it to your Wi-Fi network. The module is equipped with Wi-Fi manager, which can be activated with a button long press (at least 5 seconds). This will bring online a new Wi-Fi network with SSID `Mailbox` and password `42Mailbo` (if you changed the host name in the previous step, the SSID and password will change too). Connect to this network, got to the captive portal (or any site if the portal does not pop up automatically). Follow the portal instructions to connect to your network. Once this is done, reconnect yourself to your network and go to the local module web interface `http://mailbox.local`.
 
@@ -242,7 +256,3 @@ _Note:_ mDNS does not work on Android, so if you are connecting from Android, yo
 Mailbox registration happens automatically as soon as the remote module (transmitter) sends any message. Power up the remote module. It should send a message about its boot; you should be able to see the new mailbox after refreshing the web page. If, for some reason, this did not happen, try to open and close mailbox door; this will send more messages.
 
 Mailbox label is not hardcoded in the program; you can set it via web interface by clicking on mailbox ID in the list.
-
-## 9. Setup Google Assistant Relay
-
-See a [dedicated section](Google-Home).
