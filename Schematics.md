@@ -124,6 +124,198 @@ Installed (for Raspberry Pi addon see [Google Home](Google-Home)):
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-installed.png)
 
+## Bill of Materials
+
+<table>
+<tr>
+<th>Schematic Ref</th>
+<th>Description</th>
+<th>Quantity</th>
+<th>Price (€)</th>
+</tr>
+<tr>
+<td colspan="4"><b>Remote Module</b></td>
+</tr>
+<tr>
+<td>R:U1</td>
+<td>HC-12 SI4463 MCU</td>
+<td>1</td>
+<td>2.13</td>
+</tr>
+<tr>
+<td>R:J4</td>
+<td>HC-12 Socket (2.5 mm Header Male-Female)</td>
+<td>5 pins</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>R:U2</td>
+<td>ESP-01S MCU</td>
+<td>1</td>
+<td>1.30</td>
+</tr>
+<tr>
+<td>R:J5+J7</td>
+<td>ESP-01 Socket 2x4p</td>
+<td>1</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>R:BT1</td>
+<td>Saft LS14250 3.6 V Battery</td>
+<td>1</td>
+<td>1.50</td>
+</tr>
+<tr>
+<td>R:J10+J13</td>
+<td>14250 Battery Holder</td>
+<td>1</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td>R:SW1</td>
+<td>HWP BS-31B Reed Switch</td>
+<td>1</td>
+<td>1.78</td>
+</tr>
+<tr>
+<td></td>
+<td>Ribbon Cable 2p</td>
+<td>40 cm</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td></td>
+<td>Ferrule 0.5 mm² AWG22</td>
+<td>2</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>R:AE1</td>
+<td>435.8 MHz Monopole Antenna: Copper Install Wire 2.5 mm²</td>
+<td>155 mm</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>R:AE1</td>
+<td>435.8 MHz Monopole Antenna: RG316 Coaxial Cable</td>
+<td>411 mm</td>
+<td>0.29</td>
+</tr>
+<tr>
+<td>R:AE1</td>
+<td>435.8 MHz Monopole Antenna: RP-SMA Male Connector</td>
+<td>1</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>R:AE1</td>
+<td>435.8 MHz Monopole Antenna: 5 mm Heat Shrink Tube</td>
+<td>8 cm</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td></td>
+<td>U.FL IPX Female to RP-SMA Female Cable 215 mm</td>
+<td>1</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>R:R1,R3</td>
+<td>Resistor 10k Ohms</td>
+<td>2</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>R:R2</td>
+<td>Resistor 330 Ohms</td>
+<td>1</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>R:C1</td>
+<td>Electrolytic Capacitor 0.22 µF</td>
+<td>1</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>R:C2</td>
+<td>Electrolytic Capacitor 10 µF</td>
+<td>1</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>R:C3</td>
+<td>Electrolytic Capacitor 220 µF</td>
+<td>1</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>R:J1</td>
+<td>JST-XH Male Connector 2p</td>
+<td>1</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>R:J2</td>
+<td>JST-XH Female Connector 2p</td>
+<td>1</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>R:J9</td>
+<td>Diagnostic Port Connector (2.5 mm Header Male-Male)</td>
+<td>2 pins</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td></td>
+<td>4x6 cm Prototype PCB</td>
+<td>1</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td></td>
+<td>Nylon Hex Spacer M2.5</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td></td>
+<td>Nylon Nut M2.5</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td></td>
+<td>24AWG Wire</td>
+<td>30 cm</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td></td>
+<td>Tictac Case</td>
+<td>1</td>
+<td>2.40</td>
+</tr>
+<tr>
+<td></td>
+<td>Foam Rubber</td>
+<td>6 cm</td>
+<td>~0</td>
+</tr>
+<tr>
+<td></td>
+<td>Solder & Flux</td>
+<td></td>
+<td>~0</td>
+</tr>
+<tr>
+<td colspan="3">Subtotal Remote Module</td>
+<td>11.91</td>
+</tr>
+</table>
+
 ## Programming
 
 There are many ways of programming ESP-01 and HC-12 controllers, and, I am sure, this section will not teach you much. If you have got your own programming adapter for ESP01, it will surely do. I historically use Arduino Uno for such tasks, so the schematics are made for Arduino. Schematic for programming ESP-01 and ESP-01S is the same.
