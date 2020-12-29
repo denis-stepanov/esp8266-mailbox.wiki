@@ -6,7 +6,7 @@
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-remote.png)
 
-The main components of the schema are ESP-01S controller `U2` and HC-12 controller `U1`. Both controllers are mounted on sockets `J4`, `J5`, `J7`, which allows their removal for reprogramming. ESP-01S TX is connected to HC-12 RX for data transmission. ESP's RX is not used for serial communications, and is reconfigured to serve as digital input to read the door sensor status. Similarly, since HC-12 is used only to transmit data, its TX output line is not connected.
+The main components of the schema are [[ESP-01S|ESP-01]] controller `U2` and [[HC-12|HC-12]] controller `U1`. Both controllers are mounted on sockets `J4`, `J5`, `J7`, which allows their removal for reprogramming. ESP-01S TX is connected to HC-12 RX for data transmission. ESP's RX is not used for serial communications, and is reconfigured to serve as digital input to read the door sensor status. Similarly, since HC-12 is used only to transmit data, its TX output line is not connected.
 
 Door sensor is implemented with a reed switch. Switch `SW1` is connected via a ~40 cm two-wire cable ending with JST-XH on-board connector `J1`, `J2`. A switch needs to be "normally closed" (NC), so it stays open when mailbox door is closed (this is the state shown on the schematic: two switch halves side by side, switch magnetized). I have got an NC, type "B" reed switch, with both "normally open" (NO) and NC contacts. Quite counter-intuitively, the wire has to be connected to the NO contact in order to make it work as intended; you might need to experiment a bit. To allow proper reading, the switch is pulled up by resistor `R1`; consequently, it reads LOW when mailbox door is opened (switch is closed). The switch may (and does) bounce, but it is not essential for the application, so no specific protection from this was made.
 
@@ -28,7 +28,7 @@ The following time diagram explains how the circuit works, taking as example a d
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-remote-time-diagram.png)
 
-When mailbox door opens, the reed switch goes to LOW level. `C2` capacitor converts this step into an ESP8266 reset pulse, which wakes ESP from deep sleep. ESP-01S power consumption goes from nearly zero to ≈ 15 mA. It takes about 200 ms for the main program to take control. The program then forms a short pulse on HC-12 SET line, which wakes HC-12 from its own deep sleep. HC-12 idling consumption in FU4 mode is also about 15 mA. 400 ms are provided to HC-12 to become reliably operational. After that, ESP sends the first 8 bytes message to HC-12 with a speed of 1200 bod, which takes about 50 ms to arrive. HC-12 retransmits the same 8 bytes message on the air with a lower speed of 500 bod, spending about 130 ms. Its power consumption during transmission grows to ≈ 50 mA. Summing up the times, we can say that the message leaves transmitter within 0.7 s from the door opening moment. Then the circuit enters wait loop for the door closure, or 30 s timeout, whichever comes first. In this example, the door is closed after 3 seconds. The reed switch bounces, but is it not important, because the programs stops switch processing on the first HIGH level received. As soon as the door is closed, the program forms and sends the second, door closure message. Then the transmitter HC-12 is put into sleep mode. This is quite a lengthy process (≈ 500 ms), consisting of switching the serial channel from transmission into HC-12 command mode and sending it a command `AT+SLEEP`. Once HC-12 falls asleep, ESP puts itself in the deep sleep. At this point, the module is ready to receive the next door opening event.
+When mailbox door opens, the reed switch goes to LOW level. `C2` capacitor converts this step into an ESP8266 reset pulse, which wakes ESP from deep sleep. ESP-01S power consumption goes from nearly zero to ≈ 15 mA. It takes about 200 ms for the [[main program|Mailbox-Sketch]] to take control. The program then forms a short pulse on HC-12 SET line, which wakes HC-12 from its own deep sleep. HC-12 idling consumption in FU4 mode is also about 15 mA. 400 ms are provided to HC-12 to become reliably operational. After that, ESP sends the first 8 bytes message to HC-12 with a speed of 1200 bod, which takes about 50 ms to arrive. HC-12 retransmits the same 8 bytes message on the air with a lower speed of 500 bod, spending about 130 ms. Its power consumption during transmission grows to ≈ 50 mA. Summing up the times, we can say that the message leaves transmitter within 0.7 s from the door opening moment. Then the circuit enters wait loop for the door closure, or 30 s timeout, whichever comes first. In this example, the door is closed after 3 seconds. The reed switch bounces, but is it not important, because the programs stops switch processing on the first HIGH level received. As soon as the door is closed, the program forms and sends the second, door closure message. Then the transmitter HC-12 is put into sleep mode. This is quite a lengthy process (≈ 500 ms), consisting of switching the serial channel from transmission into HC-12 command mode and sending it a command `AT+SLEEP`. Once HC-12 falls asleep, ESP puts itself in the deep sleep. At this point, the module is ready to receive the next door opening event.
 
 It is important to note that no latching for ESP8266 RST line was implemented. It takes about 0.7 s from door closure for the module to go to sleep. If the door gets opened again in less than a second from closure, the controller will likely execute a cold restart instead of waking up from sleep. The opening event would be still delivered to a user, but along with a "reboot" message. This situation has been rarely observed in practice, so it is considered a minor issue.
 
@@ -70,7 +70,7 @@ Installed:
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-installed.png)
 
-I have got a collective mailbox with double walls. This allows fitting most of the parts below the floor, or behind the walls; the only visible part is a reed switch.
+I have got a collective mailbox with double walls. This allows fitting most of the parts behind the walls; the only visible part is a reed switch.
 
 ### Local Module (Receiver, House)
 
@@ -82,7 +82,7 @@ The receiver schema is extremely simple. Like for the remote module, the main co
 
 Similarly to the remote module, ESP's GPIO2 is used for a diagnostic serial line `J10`. In ESP-01 case, however, no specific boot problems have been observed, so no pull-up resistor was added.
 
-ESP's GPIO0 is connected to a push button `SW1`. An internal pull-up is used (`INPUT_PULLUP`), so no external resistor was needed. Button short press is used to acknowledge a mailbox event, and long press is used to enter Wi-Fi configuration mode. Since GPIO0 has a special role in ESP8266, the button shall not be pressed during power up, otherwise the controller will not boot.
+ESP's GPIO0 is connected to a push button `SW1`. An internal pull-up is used (`INPUT_PULLUP`), so no external resistor was needed. Button short press is used to acknowledge a mailbox event, and long press is used to enter [[Wi-Fi configuration mode|Getting-Started#10-power-up-and-register-the-mailbox]]. Since GPIO0 has a special role in ESP8266, the button shall not be pressed during power up, otherwise the controller will not boot.
 
 Since local module is constantly powered, sleep mode is not used; consequently, ESP's RST and HC-12's SET pins are not connected.
 
@@ -595,7 +595,7 @@ Prices are VAT included, without delivery cost (delivery may easily double the p
 
 ## Programming
 
-There are many ways of programming ESP-01 and HC-12 controllers, and, I am sure, this section will not teach you much. If you have got your own programming adapter for ESP01, it will surely do. I historically use Arduino Uno for such tasks, so the schematics are made for Arduino. Schematic for programming ESP-01 and ESP-01S is the same.
+There are many ways of programming ESP-01 and HC-12 controllers, and, I am sure, this section will not teach you much. If you have got your own programming adapter for ESP-01, it will surely do. I historically use Arduino Uno for such tasks, so the schematics are made for Arduino. Schematic for programming ESP-01 and ESP-01S is the same.
 
 ### ESP-01 / ESP-01S
 
@@ -619,7 +619,7 @@ This schematic is designed solely for programming, you cannot run a program in p
 
 HC-12 supports wide range of voltages, in mailbox schemas above it works with 3.3V; in programming schematic here it is connected to 5V, which is Arduino Uno's native voltage.
 
-Unlike with ESP-01 programming, here Uno has to be preloaded with a HC-12 configuration sketch (see "rfconf" sketch in this project). Grounding HC-12's `SET` is needed to ensure communication speed of 9600 bod; otherwise HC-12 will respond with speed which was previously configured. Uno pins `D8`, `D9` are arbitrarily selected; you can use other pins and update the "rfconf" sketch. Since the configuration sketch does its job in `setup()` function, order of powering up matters. Make sure HC-12 is connected and powered by the time you load the sketch into Uno; if not, power up HC-12 and reset Uno to run the program again. If you are connecting HC-12 pins one by one, make sure VCC is connected the last.
+Unlike with ESP-01 programming, here Uno has to be preloaded with a [[HC-12 configuration sketch|Getting-Started#3-program-two-hc-12-modules-with-rfconf-sketch]]. Grounding HC-12's `SET` is needed to ensure communication speed of 9600 bod; otherwise HC-12 will respond with speed which was previously configured. Uno pins `D8`, `D9` are arbitrarily selected; you can use other pins and update the "rfconf" sketch. Since the configuration sketch does its job in `setup()` function, order of powering up matters. Make sure HC-12 is connected and powered by the time you load the sketch into Uno; if not, power up HC-12 and reset Uno to run the program again. If you are connecting HC-12 pins one by one, make sure VCC is connected the last.
 
 Development setup with breadboards:
 
@@ -627,4 +627,4 @@ Development setup with breadboards:
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/modules-breadboard.jpg)
 
-Here the third board (connected to the laptop) is Arduino Uno R3 with an ESP8266 programming shield on top. Remote module breadboard is fit with a 18650 rechargeable battery (different from what is used in final setup). Breadboard wiring also includes some auxiliary circuitry allowing reprogramming the controllers without taking them out from their sockets.
+Here the third board (connected to the laptop) is an Arduino Uno R3 with an ESP8266 programming shield on top. Remote module breadboard is fit with a 18650 rechargeable battery (different from what is used in final setup). Breadboard wiring also includes some auxiliary circuitry allowing reprogramming the controllers without taking them out from their sockets.
