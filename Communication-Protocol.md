@@ -4,7 +4,7 @@ Originally, we just needed to transmit the door open / closed status; that is, o
 
 Each communication node (transmitter or receiver) is assigned an address `Communication Channel`.`Receiver ID`.`Transmitter ID`:
 
-* `Communication Channel` (1–127) corresponds to `AT+Cnnn` setting of HC-12 (see its user manual);
+* `Communication Channel` (1–127) corresponds to `AT+Cnnn` setting of [[HC-12|HC-12]] (see its user manual);
 * `Receiver ID` (1–15) identifies receiver working on a given channel. `0` means message addressed to any receiver listening;
 * `Transmitter ID` (1–15) identifies transmitter reporting to a given receiver. `0` is reserved for the receiver itself.
 
@@ -21,7 +21,7 @@ All nodes who wish to communicate must use the same communication channel. Even 
 
 Receiver must accept all messages carrying its ID, as well as messages with receiver ID `0`; other messages must be discarded (but may be logged). Transmitter (mailbox) must identify itself with a non-zero ID. Both receiver and transmitter IDs are, typically, constants for the whole duration of node operation. In the simplest case they are compiled-in constants; more sophisticated programs might include settings interface to change them at run-time.
 
-Each message carries a version of a protocol and a checksum. Checksum validity must be checked before any other check is to be made. Messages with mismatch in checksum or protocol version must be discarded (but may be logged).
+Each message carries a version of a protocol and a checksum. Checksum validity must be checked before any other check is to be made. Messages with mismatch in checksum or protocol version must be discarded (but may be logged). In practice, the radio link proved to be very stable — a message either arrives in its entirety, or gets completely lost. I saw very few cases where checksum mismatch was manifested.
 
 ### Message Format
 
@@ -110,7 +110,7 @@ ESP8266 Core allows for pretty detailed diagnostics of boot reasons. Of these, o
 
 Door status is reported as measured. In a normal operation flow the first message out of two corresponds to a "door open" status, and the second to "door closed". This is, however, not true for abnormal situations. E.g., if the door is not closed before closure timeout kicks in, it will be reported as "open" upon going to sleep. Another example is unexpected reboot; in this case the first message might report the door as "closed".
 
-Through message number is counted by transmitter starting from `1` from its cold boot. For this to work correctly, transmitter must save the counter into some persistent memory (RTC or flash) during deep sleep cycles. Receiver, if it wishes so, may count received messages on its own. If the two counters do not match, this means a message loss has happened. Note that message number `0` is reserved to indicate an "unknown" message number in software, and, as such, should never be transmitted. Also, to keep the odd/even symmetry, upon message counter overflow (65535 + 1) the next message number assigned is `2`, not `0` or `1`.
+Through message number is counted by transmitter starting from `1` from its cold boot. For this to work correctly, transmitter must save the counter into some persistent memory (RTC or flash) during deep sleep cycles. Receiver, if it wishes so, may count received messages on its own. If the two counters do not match, this means a message loss has happened. Note that message number `0` is reserved to indicate an "unknown" message number in software, and, as such, should never be transmitted. Also, to keep the odd/even symmetry, upon message counter overflow (65535 + 1) the next message number assigned is `2`, not `0` or `1`. In practice, in mailbox application with its few messages per day the overflow is never reached — cold reboots or battery shortage cause the counter to restart well before the limit.
 
 Timestamp is typically measured with the help of `millis()` function. Two bytes are allocated in the message; this provides for ≈ 65 seconds of online time before overflow happens. Because sleeping circuits tend to stay online for the shortest time possible, this should be sufficient for the most applications. Also, on such small time scales drift of `millis()` is not an issue. Timestamping is particularly useful when communication channel gets unreliable. For instance, one is typically able to tell from the door closing message for how long the mailbox door stayed open, even if the door opening message has never arrived.
 
