@@ -136,7 +136,7 @@ The front page shows the summary alarm state with a large icon, and provides a b
 </tr>
 <tr>
 <td>Last Contact</td>
-<td>Time the mailbox was last seen (i.e.,sent a message)</td>
+<td>Time the mailbox was last seen (i.e., sent a message)</td>
 <td>Yes</td>
 </tr>
 </table>
