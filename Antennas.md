@@ -12,7 +12,7 @@ I spent a few months tinkering with antennas trying to get decent reception down
 
 ## Communication Frequency
 
-HC-12 allows for quite wide range of frequencies, circa 433–484 MHz, with a step of 0.4 MHz. I wanted to step a bit away from the default (channel #1, 433.4 MHz), so I opted for the channel #7, 435.8 MHz.
+[[HC-12|HC-12]] allows for quite wide range of frequencies, circa 433–484 MHz, with a step of 0.4 MHz. I wanted to step a bit away from the default (channel #1, 433.4 MHz), so I opted for the channel #7, 435.8 MHz.
 
 More information on HC-12 configuration can be found on a [dedicated page](HC-12).
 
