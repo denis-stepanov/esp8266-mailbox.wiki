@@ -18,11 +18,11 @@ Programs expect the corresponding hardware to run; so be sure to assemble local 
 
 ## 1. Prepare Setup to Program ESP-01 and HC-12
 
-ESP-01 and HC-12 need dedicated circuits for programming, different from the circuits where the program will execute. Again, see [Schematics](Schematics#programming) for sample connections using Arduino Uno.
+[[ESP-01|ESP-01]] and [[HC-12|HC-12]] need dedicated circuits for programming, different from the circuits where the program will execute. Again, see [Schematics](Schematics#programming) for sample connections using Arduino Uno.
 
 ## 2. Install Dependencies
 
-The [mailbox](https://github.com/denis-stepanov/esp8266-mailbox/tree/main/mailbox) sketch is a pretty complex program, so several dependencies are needed:
+The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several dependencies are needed:
 
 <table>
 <tr>
@@ -161,7 +161,7 @@ The reason this one-liner is made as a separate sketch is to avoid linking into 
 
 ## 5. Program ESP-01S (Remote Module) with "mailbox" Sketch
 
-To activate compilation of remote module code, go to `MySystem.h` and uncomment the `DS_MAILBOX_REMOTE` macro. Normally, no other changes are needed. If you want to change the mailbox ID from the default #1, go to `remote.ino.h` and update the `MAILBOX_ID` macro. If you want the remote module to report to the receiver other than default #1, go to `Transceiver.h` and update the `RECEIVER_ID` macro. 
+To activate compilation of remote module code, go to [MySystem.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/MySystem.h) and uncomment the `DS_MAILBOX_REMOTE` macro. Normally, no other changes are needed. If you want to change the mailbox ID from the default #1, go to [remote.ino.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/remote.ino.h) and update the `MAILBOX_ID` macro. If you want the remote module to report to the receiver other than default #1, go to [Transceiver.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/Transceiver.h) and update the `RECEIVER_ID` macro. 
 
 Once this is done, set the following settings in Arduino IDE, then compile and flash the program:
 
@@ -194,15 +194,15 @@ To upload the icon to ESP, see the instructions on [LittleFS Uploader page](http
 
 ## 7. Program ESP-01 (Local Module) with "mailbox" Sketch
 
-To activate compilation of local module code, go to `MySystem.h` and comment out the `DS_MAILBOX_REMOTE` macro. If you would like to run emulator of remote module instead of real communication, uncomment `DS_DEVBOARD` macro. Telegram and Google Assistant interfaces are turned off by default; to enable them, set macros `DS_SUPPORT_TELEGRAM` and `DS_SUPPORT_GOOGLE_ASSISTANT`. You might also want to update the time zone from default UTC to your time zone by setting `DS_TIMEZONE` macro. Refer to the list of available zones in the file [TZ.h](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h) in ESP8266 Arduino Core.
+To activate compilation of local module code, go to [MySystem.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/MySystem.h) and comment out the `DS_MAILBOX_REMOTE` macro. If you would like to run emulator of remote module instead of real communication, uncomment `DS_DEVBOARD` macro. Telegram and Google Assistant interfaces are turned off by default; to enable them, set macros `DS_SUPPORT_TELEGRAM` and `DS_SUPPORT_GOOGLE_ASSISTANT`. You might also want to update the time zone from default UTC to your time zone by setting `DS_TIMEZONE` macro. Refer to the list of available zones in the file [TZ.h](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h) in ESP8266 Arduino Core.
 
-If you want the local module to identify itself as the receiver other than default #1, go to `Transceiver.h` and change the `RECEIVER_ID` macro.
+If you want the local module to identify itself as the receiver other than default #1, go to [Transceiver.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/Transceiver.h) and change the `RECEIVER_ID` macro.
 
-Local module will present itself in the network via mDNS as `Mailbox.local`. If you would like a different host name, set it in `local.ino.h`.
+Local module will present itself in the network via mDNS as `Mailbox.local`. If you would like a different host name, set it in [local.ino.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/local.ino.h).
 
-If you activated Telegram support, go to `Telegram.cpp` and provide bot token and chat ID. When working with emulator, it is recommended to open private chat with the bot in order to spare the main chat from test traffic. If you plan to use emulator, you can provide this private chat ID too.
+If you activated Telegram support, go to [Telegram.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/Telegram.cpp) and provide bot token and chat ID. When working with emulator, it is recommended to open private chat with the bot in order to spare the main chat from test traffic. If you plan to use emulator, you can provide this private chat ID too.
 
-If you activated Google Assistant support, go to `GoogleAssistant.cpp` and provide URL of where Assistant Relay is deployed. If you use default settings of the Relay, only the IP address needs to be changed.
+If you activated Google Assistant support, go to [GoogleAssistant.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/GoogleAssistant.cpp) and provide URL of where Assistant Relay is deployed. If you use default settings of the Relay, only the IP address needs to be changed.
 
 Once this is done, set the following settings in Arduino IDE, then compile and flash the program:
 
