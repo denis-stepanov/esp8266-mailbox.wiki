@@ -39,7 +39,7 @@ To counter the measurement instability, software averaging is used. Each newly m
 
 ### Power Consumption
 
-[Remote module](Schematics#remote-module-transmitter-mailbox) power consumption is, essentially, a sum of ESP-01S and HC-12 consumptions. ESP-01S consumes significantly less when its RF module is turned off. HC-12 does not consume much except for the periods when it transmits. These various consumptions were measured and found to be as follows:
+[Remote module](Schematics#remote-module-transmitter-mailbox) power consumption is, essentially, a sum of ESP-01S and [[HC-12|HC-12]] consumptions. ESP-01S consumes significantly less when its RF module is turned off. HC-12 does not consume much except for the periods when it transmits. These various consumptions were measured and found to be as follows:
 
 <table>
 <tr>
@@ -72,7 +72,7 @@ Higher consumption at cold start is expected, since on cold start ESP8266 boots 
 
 Assuming an average scenario of two events per day (one delivery from postman and one check from owner), and taking into account that:
 - there are two transmissions per event,
-- a single transmission in [slow FU4 mode](Getting-Started#3-program-two-hc-12-modules-with-rfconf-sketch) takes ~1 s,
+- a single transmission in [[slow FU4 mode|HC-12]] takes ~1 s,
 - average event duration, from experience, could be generously taken as 10 s, of which 2 s will be transmission,
 
 we can estimate that daily consumption would be:
