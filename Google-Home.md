@@ -10,13 +10,13 @@ Assistant Relay is a NodeJS package, meaning it has to run on some "real" comput
 
 (receiver module talks to Pi over Wi-Fi, so they are not required to be next to each other)
 
-Follow the "Getting Started" manual on Assistant Relay website to set it up (this is quite a process by itself, I must say). Once you have it answering your "Sandbox" messages, you are all set to hook it up to Mailbox. Edit `GoogleAssistant.cpp` to point it to your installation of Assistant Relay:
+Follow the [Getting Started](https://greghesp.github.io/assistant-relay/docs/getting-started/configuration) manual on Assistant Relay website to set it up (this is quite a process by itself, I must say). Once you have it answering your "Sandbox" messages, you are all set to hook it up to Mailbox. Edit [GoogleAssistant.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/GoogleAssistant.cpp) to point it to your installation of Assistant Relay:
 
 ```
 const char *GoogleAssistant::url PROGMEM = "http://192.168.1.2:3000/assistant";
 ```
 
-One thing I did not find in the Assistant Relay package is an autostart feature, which is absolutely crucial to for this kind of application. So I made my own startup file `assistant-relay.service`:
+One thing I did not find in the Assistant Relay package is an autostart feature, which is absolutely crucial to for this kind of application. So I made my own startup file [assistant-relay.service](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/assistant-relay/assistant-relay.service):
 
 <pre><code>[Unit]
 Description=Google Assistant Relay Server
