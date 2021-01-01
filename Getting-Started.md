@@ -255,4 +255,4 @@ _Note:_ mDNS does not work on Android, so if you are connecting from Android, yo
 
 Mailbox registration happens automatically as soon as the remote module (transmitter) sends any message. Power up the remote module. It should send a message about its boot; you should be able to see the new mailbox after refreshing the web page. If, for some reason, this did not happen, try to open and close mailbox door; this will send more messages.
 
-Mailbox label is not hardcoded in the program; you can set it via web interface by clicking on mailbox ID in the list.
+Mailbox label is not hardcoded in the program; you can set it via [[web interface|Operation#mailbox-page]] by clicking on mailbox ID in the list.
