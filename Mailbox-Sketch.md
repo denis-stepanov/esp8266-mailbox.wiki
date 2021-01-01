@@ -44,5 +44,5 @@ Most of the files are present in pairs `.h` / `.cpp`, where `.h` contains class 
 * `MailBoxManager` — support for multiple mailboxes on receiver side;
 * `web` — [[web site interface|Operation#web-interface]]. This is not a class per se, but a collection of functions to support web server;
 * `Telegram` — [[Telegram interface|Telegram]];
-* `GoogleAssistant` — [[Google Home interface||Google-Home]];
+* `GoogleAssistant` — [[Google Home interface|Google-Home]];
 * `local.ino` — main loop.
