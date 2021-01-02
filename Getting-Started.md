@@ -52,7 +52,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/tzapu/WiFiManager">WiFiManager</a></td>
-<td>0.15.0</td>
+<td>0.16.0</td>
 <td>Install via Arduino Library Manager</td>
 </tr>
 <tr>
