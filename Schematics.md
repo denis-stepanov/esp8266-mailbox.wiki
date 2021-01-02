@@ -621,10 +621,26 @@ HC-12 supports wide range of voltages, in mailbox schemas above it works with 3.
 
 Unlike with ESP-01 programming, here Uno has to be preloaded with a [[HC-12 configuration sketch|Getting-Started#3-program-two-hc-12-modules-with-rfconf-sketch]]. Grounding HC-12's `SET` is needed to ensure communication speed of 9600 bod; otherwise HC-12 will respond with speed which was previously configured. Uno pins `D8`, `D9` are arbitrarily selected; you can use other pins and update the "rfconf" sketch. Since the configuration sketch does its job in `setup()` function, order of powering up matters. Make sure HC-12 is connected and powered by the time you load the sketch into Uno; if not, power up HC-12 and reset Uno to run the program again. If you are connecting HC-12 pins one by one, make sure VCC is connected the last.
 
+## Diagnostic Port
+
+Diagnostic port is indispensable during programming or debugging. Using it, applications can log important actions or status information. This information is often more detailed than what can be found in [[application log|Operation#event-log-page]], and it does not need network to operate. To access the log, one has to connect to the diagnostic port with any serial-to-USB converter. Using Arduino Uno, it will look as follows:
+
+![Diagnostic Port Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-diagnostic-port.png)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-diagnostic-port.png)
+
+Note that diagnostic port cannot be used to program ESP-01 in place. Again, like in the case of [[ESP-01 programming|Schematics#esp-01--esp-01s]], Uno has to be programmed with "BareMinimum" (empty) sketch. Arduino IDE's serial monitor can then be used to access the log. Note that the difference with programming is that ESP and Uno will be powered using their own power supplies; the port connector serves just to transmit information.
+
+Port configuration is 115200/8-N-1 (115200 bod, 8 bits, no parity, 1 stop bit).
+
+In most ESP8266 applications, default TX (TX0, GPIO1) would used for these purposes. In this application TX is taken for other functions, like communicating with HC-12; consequently, a secondary TX (TX1, GPIO2) is configured for the log. This confiuration is done programmatically on startup; consequently, ESP bootloader trace will not be visible this way.
+
+## Development Environment
+
 Development setup with breadboards:
 
 ![Development Setup](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/modules-breadboard.jpg)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/modules-breadboard.jpg)
 
-Here the third board (connected to the laptop) is an Arduino Uno R3 with an ESP8266 programming shield on top. Remote module breadboard is fit with a 18650 rechargeable battery (different from what is used in final setup). Breadboard wiring also includes some auxiliary circuitry allowing reprogramming the controllers without taking them out from their sockets.
+Here the third board (connected to the laptop) is an Arduino Uno R3 with an ESP8266 programming shield. Remote module breadboard is fit with a 18650 rechargeable battery (different from what is used in final setup). Breadboard wiring also includes some auxiliary circuitry allowing reprogramming the controllers without taking them out from their sockets.
