@@ -36,7 +36,9 @@ If you get the wire length right (approx. ¼ of the wavelength, see below), this
 
 ### Industrial Folding Whip Antenna
 
-One can buy a ready 433 MHz antenna, and there are many varieties available, usually fit with RP-SMA male connector. To connect them, you will need to equip the module with a short internal coaxial cable RP-SMA-female-to-IPX-female. IPX small round connector is then connected to the `ANT1` socket of HC-12.
+One can buy a ready 433 MHz antenna, and there are many varieties available, usually fit with RP-SMA male connector. To connect them, you will need to equip the module with a short internal coaxial cable RP-SMA-female-to-IPX-female (as on the photo below). IPX small round connector is then connected to the `ANT1` socket of HC-12.
+
+![RP-SMA-to-IPX cable](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-with-components.jpg)
 
 I made tests with a foldable whip antenna (on this photo attached to the receiver):
 
