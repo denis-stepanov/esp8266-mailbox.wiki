@@ -88,7 +88,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 <tr>
 <td><a href="https://greghesp.github.io/assistant-relay/">Assistant Relay</a></td>
 <td>3.2.0</td>
-<td>This is not Arduino software but NodeJS package to be installed on Linux or Windows host next to the Google Assistant</td>
+<td>Only if you need Google Home interface. This is not Arduino software but a NodeJS package to be installed on Linux or Windows host next to the Google Home</td>
 </tr>
 </table>
 
