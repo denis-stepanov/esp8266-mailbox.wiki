@@ -5,7 +5,7 @@
 The main difficulties with the antenna setup were:
 
 1. quite considerable distance (150 m) with some light obstacles;
-2. the mailbox is uphill; because of hill curb there is no direct light of sight for receiver antenna if placed on a ground floor;
+2. the mailbox is uphill; because of hill curb there is no direct line of sight for receiver antenna if placed on a ground floor;
 3. I wanted a dissimulated and cheap mailbox antenna (in the case it gets stolen), which puts some limits on its size and appearance.
 
 I spent a few months tinkering with antennas trying to get decent reception downhill close to the ground (1–2 m). The best I have got was about 50% transmission loss. Elevating the antenna to the house roof level (5–6 m) solved the issue. So, while some obstacles might not be as problematic, having an earth hump in the middle is a communication killer.
