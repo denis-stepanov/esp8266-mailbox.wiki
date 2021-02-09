@@ -163,7 +163,9 @@ This page also lets you "forget" (unregister) mailbox. This is useful if you kno
 
 ![Event Log](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web-log.jpg)
 
-This page will let you browsing an event log recording all events, messages received and acknowledgements issued. The log is stored on ESP-01 flash, so it survives reboots. There is a log rotation mechanism in place which trims the log as needed.
+This page will let you browsing an event log recording all events, messages received and acknowledgements issued. The number in brackets is the [message number](Communication-Protocol#message-format) assigned by transmitter. In a regular situation this number grows monotonically, but it may have gaps if the radio link is weak, or even restart if transmitter experiences a cold boot.
+
+The log is stored on ESP-01 flash, so it survives reboots. There is a log rotation mechanism in place which trims the log as needed.
 
 This page is courtesy of an external library [ESP-DS-System](https://github.com/denis-stepanov/esp-ds-system); mailbox application just sends records to the log. See the library documentation if you want to adjust log parameters.
 
