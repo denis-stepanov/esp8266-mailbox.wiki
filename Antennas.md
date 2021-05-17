@@ -65,11 +65,13 @@ A thick install wire is used to make a rigid antenna. This wire is soldered to t
 
 ### Dipole Antenna
 
-All the antennas described so far were monopole antennas. On the receiver side space is not a problem, so we can opt for a dipole antenna, which is known to give better results than monopole. This was the final variant adopted for the receiver.
+All the antennas described so far were monopole antennas. On the receiver side space is not a problem, so we can opt for a dipole antenna, which is known to give better results than monopole. This was the final variant adopted for the receiver. The cable in this case can be made arbitrarily long. I needed about 6–7 m to reach the roof; I used a longer 9 m cable piece that I had.
+
+![Dipole Antenna Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole-installed.png)
+
+Dipole antenna uses the same parts as for monopole, but you have two aligned 155 mm antenna wires (dipole legs) instead of one. The coax cable center is soldered to the dipole half pointing up; the cable shield is soldered to the dipole half pointing down. The gap between the two legs should be made as small as possible, but without sacrificing convenience of soldering.
 
 ![Dipole Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole.png)
-
-Dipole antenna uses the same parts as for monopole, but you have two aligned 155 mm antenna wires (dipole legs) instead of one. The coax cable center is soldered to the dipole half pointing up; the cable shield is soldered to the dipole half pointing down. The gap between the two legs should be made as small as possible, but without sacrificing convenience of soldering. The cable in this case can be made arbitrarily long. I needed about 5–6 m to reach the roof; I used a longer 9 m cable piece that I had.
 
 Antenna casing is made from PVC cable trunking. Cable exit provides some cable strain reliefs made from a plastic bottle cap.
 
