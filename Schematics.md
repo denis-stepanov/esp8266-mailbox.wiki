@@ -124,11 +124,13 @@ Fully assembled (with a test antenna):
 
 Because inserting a micro-USB cable exerts quite a strong force on the board, the latter is fixed to the enclosure with four nylon bolts.
 
-Installed (for Raspberry Pi addon see [Google Home](Google-Home)):
+Installed (for optional Raspberry Pi addon see [Google Home](Google-Home)):
 
 ![Local Module Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-installed.png)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-installed.png)
+
+Here we take advantage of Pi presence to power the receiver module from it and spare one power supply. If you do not have Pi next to the module, you need to add a small 5 V 500 mA power supply + micro-USB cable (2 EUR total).
 
 ## Bill of Materials
 
