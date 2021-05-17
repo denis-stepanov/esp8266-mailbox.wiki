@@ -8,7 +8,7 @@ Assistant Relay is a NodeJS package, meaning it has to run on some "real" comput
 
 ![Local module and a Pi](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-installed.png)
 
-(receiver module talks to Pi over Wi-Fi, so they are not required to be next to each other)
+(receiver module talks to Pi over Wi-Fi, so they are not required to be next to each other. Here, we take advantage of Pi presence to power the receiver module from it and spare one power supply)
 
 Follow the [Getting Started](https://greghesp.github.io/assistant-relay/docs/getting-started/configuration) manual on Assistant Relay website to set it up (this is quite a process by itself, I must say). Once you have it answering your "Sandbox" messages, you are all set to hook it up to Mailbox. Edit [GoogleAssistant.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/GoogleAssistant.cpp) to point it to your installation of Assistant Relay:
 
