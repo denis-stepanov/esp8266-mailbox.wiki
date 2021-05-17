@@ -4,9 +4,9 @@
 
 The main difficulties with the antenna setup were:
 
-1. quite considerable distance (150 m) with some light obstacles;
-2. the mailbox is uphill; because of hill curb there is no direct line of sight for receiver antenna if placed on a ground floor;
-3. I wanted a dissimulated and cheap mailbox antenna (in the case it gets stolen), which puts some limits on its size and appearance.
+1. quite considerable distance (150 m) with some light obstacles (trees and rooftops);
+2. the mailbox is uphill; because of hill curb there is no direct line of sight for the receiver antenna if placed on a ground floor;
+3. I wanted a dissimulated and cheap transmitter antenna (in the case it gets vandalized or stolen), which puts some limits on its size and appearance.
 
 I spent a few months tinkering with antennas trying to get decent reception downhill close to the ground (1–2 m). The best I have got was about 50% transmission loss. Elevating the antenna to the house roof level (5–6 m) solved the issue. So, while some obstacles might not be as problematic, having an earth hump in the middle is a communication killer.
 
@@ -65,11 +65,11 @@ A thick install wire is used to make a rigid antenna. This wire is soldered to t
 
 ### Dipole Antenna
 
-All the antennas described so far were monopole antennas. On the receiver side space is not a problem, so we can opt for a dipole antenna, which is known to give better results than monopole. This was the final variant adopted for the receiver. The cable in this case can be made arbitrarily long. I needed about 6–7 m to reach the roof; I used a longer 9 m cable piece that I had.
+All the antennas described so far were monopole antennas. On the receiver side space is not a problem, so we can opt for a dipole antenna, which is known ([[4]](#References)) to give better results than monopole. This was the final variant adopted for the receiver. The cable in this case can be made arbitrarily long. I needed about 6–7 m to reach the roof; I used a longer 9 m cable piece that I had.
 
 ![Dipole Antenna Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole-installed.png)
 
-Dipole antenna uses the same parts as for monopole, but you have two aligned 155 mm antenna wires (dipole legs) instead of one. The coax cable center is soldered to the dipole half pointing up; the cable shield is soldered to the dipole half pointing down. The gap between the two legs should be made as small as possible, but without sacrificing convenience of soldering.
+Dipole antenna uses same parts as for monopole, but you have two aligned 155 mm antenna wires (dipole legs) instead of one. The coax cable center is soldered to the dipole half pointing up; the cable shield is soldered to the dipole half pointing down. The gap between the two legs should be made as small as possible, but without sacrificing convenience of soldering.
 
 ![Dipole Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole.png)
 
