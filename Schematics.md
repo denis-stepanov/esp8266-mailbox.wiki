@@ -130,7 +130,13 @@ Installed (for optional Raspberry Pi addon see [Google Home](Google-Home)):
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-installed.png)
 
-Here we take advantage of Pi presence to power the receiver module from it and spare one power supply. If you do not have Pi next to the module, you need to add a small 5 V 500 mA power supply (1€).
+Here we take advantage of Pi presence to power the receiver module from it and spare one power supply. If you do not have Pi next to the module, you need to add a small 5 V 500 mA power supply (1 €).
+
+Antenna part:
+
+![Local Module Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole-installed.png)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/antenna-dipole-installed.png)
 
 ## Bill of Materials
 
@@ -611,7 +617,7 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 
 Prices are VAT included, without delivery cost (delivery may easily double the price). They are based on not very optimized costs from online sellers, mostly [AliExpress](https://www.aliexpress.com).
 
-98 euros looks like a lot, but the largest part of it goes to optional Raspberry Pi component. You might likely get your project much cheaper:
+98 euros looks like a lot, but the largest part of it goes to the optional Raspberry Pi component. You might likely get your project much cheaper:
 
 * if this is not your first DIY project, it is very likely that half of the parts you would already have;
 * if you chase the prices (I was not), you can easily get 30–40% off the listed price. Also, buying from the same shop and grouping deliveries can help saving on delivery;
