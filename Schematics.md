@@ -130,7 +130,7 @@ Installed (for optional Raspberry Pi addon see [Google Home](Google-Home)):
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-installed.png)
 
-Here we take advantage of Pi presence to power the receiver module from it and spare one power supply. If you do not have Pi next to the module, you need to add a small 5 V 500 mA power supply (1 €).
+Here we take advantage of Pi presence to power the receiver module from it and spare one power supply. A small caveat with this scheme is that if Pi reboots for whatever reason, it will power off its USB ports for a moment, which will result in receiver module restart. If you do not want that, or if you do not have Pi next to the module, you need to add a small 5 V 500 mA power supply (1 €).
 
 Antenna part:
 
