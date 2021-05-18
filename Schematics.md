@@ -130,7 +130,7 @@ Installed (for optional Raspberry Pi addon see [Google Home](Google-Home)):
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-installed.png)
 
-Here we take advantage of Pi presence to power the receiver module from it and spare one power supply. If you do not have Pi next to the module, you need to add a small 5 V 500 mA power supply + micro-USB cable (2 EUR total).
+Here we take advantage of Pi presence to power the receiver module from it and spare one power supply. If you do not have Pi next to the module, you need to add a small 5 V 500 mA power supply (1€).
 
 ## Bill of Materials
 
@@ -139,7 +139,7 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 <th>Schematic Ref</th>
 <th>Description</th>
 <th>Quantity</th>
-<th>Price (€)</th>
+<th>Price (2020 €)</th>
 </tr>
 <tr>
 <td colspan="4"><b>Remote Module</b></td>
@@ -218,7 +218,7 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 </tr>
 <tr>
 <td>R:AE1</td>
-<td>435.8 MHz Monopole Antenna: 5 mm Heat Shrink Tube</td>
+<td>435.8 MHz Monopole Antenna: Heat Shrink Tube ⌀5 mm</td>
 <td>8 cm</td>
 <td>0.15</td>
 </tr>
@@ -411,8 +411,8 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 <tr>
 <td>L:AE1</td>
 <td>435.8 MHz Dipole Antenna: RG316 Coaxial Cable</td>
-<td>6 m</td>
-<td>4.37</td>
+<td>9 m</td>
+<td>6.56</td>
 </tr>
 <tr>
 <td>L:AE1</td>
@@ -422,7 +422,7 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 </tr>
 <tr>
 <td>L:AE1</td>
-<td>435.8 MHz Dipole Antenna: 5 mm Heat Shrink Tube</td>
+<td>435.8 MHz Dipole Antenna: Heat Shrink Tube ⌀5 mm</td>
 <td>2 cm</td>
 <td>0.04</td>
 </tr>
@@ -437,6 +437,18 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 <td>435.8 MHz Dipole Antenna: Cable Trunking Cap</td>
 <td>1</td>
 <td>0.75</td>
+</tr>
+<tr>
+<td>L:AE1</td>
+<td>435.8 MHz Dipole Antenna: Hot Glue</td>
+<td>⅒ stick</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>L:AE1</td>
+<td>435.8 MHz Dipole Antenna: Plastic Bottle Cap</td>
+<td>1</td>
+<td>~0</td>
 </tr>
 <tr>
 <td></td>
@@ -506,42 +518,42 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 </tr>
 <tr>
 <td></td>
-<td>230 V USB A Power Supply 0.5 A</td>
-<td>1</td>
-<td>1.00</td>
-</tr>
-<tr>
-<td></td>
 <td>Solder & Flux</td>
 <td></td>
 <td>~0</td>
 </tr>
 <tr>
 <td colspan="3">Subtotal Local Module</td>
-<td>15.87</td>
+<td>17.07</td>
 </tr>
 <tr>
 <td colspan="4"><b>Local Installation</b></td>
 </tr>
 <tr>
 <td></td>
-<td>Screw</td>
-<td>2</td>
-<td>0.06</td>
+<td>Tubing Wire Conduit ⌀16 mm</td>
+<td>7 m</td>
+<td>4.47</td>
 </tr>
 <tr>
 <td></td>
-<td>Cable Tie</td>
-<td>6</td>
-<td>0.18</td>
+<td>Round Cable Clips ⌀16 mm with Steel Nails</td>
+<td>10</td>
+<td>1.20</td>
+</tr>
+<tr>
+<td></td>
+<td>Screw</td>
+<td>4</td>
+<td>0.12</td>
 </tr>
 <tr>
 <td colspan="3">Subtotal Local Installation</td>
-<td>0.24</td>
+<td>5.79</td>
 </tr>
 <tr>
 <td colspan="3"><u>Subtotal Local</u></td>
-<td>16.11</td>
+<td>22.86</td>
 </tr>
 <tr>
 <td colspan="4"><b>Google Home Support</b></td>
@@ -551,6 +563,12 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 <td>Raspberry Pi 4B 4 MB</td>
 <td>1</td>
 <td>56.06</td>
+</tr>
+<tr>
+<td></td>
+<td>Raspberry Pi Case with Fan and Heat Sinks</td>
+<td>1</td>
+<td>3.33</td>
 </tr>
 <tr>
 <td></td>
@@ -566,7 +584,7 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 </tr>
 <tr>
 <td colspan="3">Subtotal Google Home Support</td>
-<td>60.38</td>
+<td>63.71</td>
 </tr>
 <tr>
 <td colspan="4"><b>Google Home Support Installation</b></td>
@@ -583,23 +601,22 @@ Here we take advantage of Pi presence to power the receiver module from it and s
 </tr>
 <tr>
 <td colspan="3"><u>Subtotal Google</u></td>
-<td>60.44</td>
+<td>63.77</td>
 </tr>
 <tr>
 <td colspan="3"><b>TOTAL</b></td>
-<td>88.68</td>
+<td><b>98.76</b></td>
 </tr>
 </table>
 
 Prices are VAT included, without delivery cost (delivery may easily double the price). They are based on not very optimized costs from online sellers, mostly [AliExpress](https://www.aliexpress.com).
 
-88 euros looks like a lot, but you might likely get it much cheaper:
+98 euros looks like a lot, but the largest part of it goes to optional Raspberry Pi component. You might likely get your project much cheaper:
 
 * if this is not your first DIY project, it is very likely that half of the parts you would already have;
 * if you chase the prices (I was not), you can easily get 30–40% off the listed price. Also, buying from the same shop and grouping deliveries can help saving on delivery;
-* you might already have a Raspberry Pi running around (−60 €); it can also be replaced by any existing computer running during mail service hours (or dropped altogether if you do not need Google Home notifications);
-* if Raspberry Pi sits next to the receiver module (like in my case), one could probably power the receiver module from Pi and save one power supply;
-* your setup might be quite different; e.g., no need for a 6 m coax cable (−4 €), less expensive cases (−5 €), etc.
+* you might already have a Raspberry Pi running around (−64 €); it can also be replaced by any existing computer running during mail service hours (or dropped altogether if you do not need Google Home notifications);
+* your setup might be quite different; e.g., no need for a 9 m conduited coax cable (−12 €), less expensive cases (−5 €), etc.
 
 ## Programming
 
