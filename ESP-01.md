@@ -7,7 +7,7 @@ Among all ESP8266 flavors, I decided to use ESP-01 for this project, because it 
 
 ![ESP-01 Flavors](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/esp01.jpg)
 
-Further, there are two flavors of ESP-01: ESP-01 (left on the photo) and ESP-01S (right on the photo). Even though they are highly compatible, there is a number of differences. I usually tend to use ESP-01 (without "S") because is has a nice red power indicator. This very feature, however, is a killer for "deep sleep" projects, because the power LED stays active and consumes battery rather quickly. In this case, ESP-01S is better, because it does not have the power LED. Other differences important for this project are summarized below:
+Further, there are two flavors of ESP-01: ESP-01 (left on the photo) and ESP-01S (right on the photo). Even though they are highly compatible, there is a number of differences. I usually tend to use ESP-01 (without "S") because is has a nice red power indicator. This very feature, however, is a killer for "deep sleep" projects, because the power LED stays active and consumes battery rather quickly. In this case, ESP-01S is better. Other differences important for this project are summarized below:
 
 <table>
 <tr>
@@ -26,16 +26,13 @@ Further, there are two flavors of ESP-01: ESP-01 (left on the photo) and ESP-01S
 <td>GPIO2</td>
 </tr>
 <tr>
-<td>Flash mode</td>
-<td>DOUT (QIO would NOT work)</td>
-<td>QIO (DOUT works too)</td>
-</tr>
-<tr>
 <td>GPIO2 pull up</td>
 <td>Not required</td>
 <td>Required</td>
 </tr>
 </table>
+
+Pay attention to flash mode (DOUT, DIO, QOUT, QIO) when programming. These can differ even within one family. I have ESP-01 boards for some of which QIO works and for other does not. "Does not work" means controller will program successfully but will not boot into your program. A nice guideline is given in the [esptool documentation](https://github.com/espressif/esptool/wiki/SPI-Flash-Modes).
 
 For uniformity, perhaps, ESP-01S could also have been used for receiver module. This would require modification of schematic and of the program.
 
