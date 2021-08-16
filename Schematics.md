@@ -44,25 +44,33 @@ Soldered backplane:
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-backplane.jpg)
 
-Front view is shown below. The photo is taken from an earlier version, which does not include the resistor `R3`.
+Front view, corresponding to PCB layout view, is shown below.
 
 ![Remote Module Front](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-without-components.jpg)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-without-components.jpg)
 
-Same with controllers and peripherals inserted:
+Same with controllers and peripherals inserted (with test antenna connected):
 
 ![Remote Module Front with Components](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-with-components.jpg)
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-with-components.jpg)
 
-Fully assembled (with a simple piece of foam rubber used to hold the board in place):
+It is recommended to connect some antenna (test or final one) before inserting the battery, as the module will send messages right away on boot, and emitting without antenna might damage HC-12 circuits.
 
-![Remote Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-assembled.jpg)
+Fully assembled:
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-assembled.jpg)
+![Remote Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-assembled.png)
 
-In the latest version of enclosure a soldered whip antenna is replaced with an RP-SMA connector and an external antenna. See [Antennas](Antennas) for more details.
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-assembled.png)
+
+A simple piece of foam rubber is used to hold the board in place. Green bottle caps serve as legs to raise the module above mailbox bottom level where flakes of water might form.
+
+Remote module accessories — antenna and reed switch — are shown below.
+
+![Remote Module Accessories](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-accessories.png)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-accessories.png)
 
 Installed:
 
@@ -102,7 +110,7 @@ Soldered backplane:
 
 [(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-backplane.jpg)
 
-Front view:
+Front view, matching the PCB layout view:
 
 ![Local Module Front](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-without-components.jpg)
 
