@@ -66,6 +66,8 @@ Fully assembled:
 
 A simple piece of foam rubber is used to hold the board in place. Green bottle caps serve as legs to raise the module above mailbox bottom level where flakes of water might form.
 
+One can test powered module by shorting sensor contacts with tweezers for 2-3 seconds (this will emulate door opening). The ESP blue LED shoud blink at the beginning and at the end of shorting, signalling two messages sent. If you have local module running at that time, it should record messages received. Remember to keep antenna connected during the test.
+
 Remote module accessories — antenna and reed switch — are shown below.
 
 ![Remote Module Accessories](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-accessories.png)
@@ -203,8 +205,8 @@ Antenna part:
 <tr>
 <td></td>
 <td>Ribbon Cable 2p</td>
-<td>40 cm</td>
-<td>0.05</td>
+<td>50 cm</td>
+<td>0.06</td>
 </tr>
 <tr>
 <td></td>
@@ -256,7 +258,7 @@ Antenna part:
 </tr>
 <tr>
 <td>R:C1</td>
-<td>Electrolytic Capacitor 0.22 µF</td>
+<td>Electrolytic Capacitor 0.47 µF</td>
 <td>1</td>
 <td>0.01</td>
 </tr>
@@ -268,21 +270,21 @@ Antenna part:
 </tr>
 <tr>
 <td>R:C3</td>
-<td>Electrolytic Capacitor 220 µF</td>
+<td>Electrolytic Capacitor 470 µF</td>
 <td>1</td>
 <td>0.01</td>
 </tr>
 <tr>
-<td>R:J1</td>
+<td>R:J1,J14</td>
 <td>JST-XH Male Connector 2p</td>
-<td>1</td>
-<td>0.02</td>
+<td>2</td>
+<td>0.04</td>
 </tr>
 <tr>
-<td>R:J2</td>
+<td>R:J2,J15</td>
 <td>JST-XH Female Connector 2p</td>
-<td>1</td>
-<td>0.02</td>
+<td>2</td>
+<td>0.04</td>
 </tr>
 <tr>
 <td>R:J9</td>
@@ -327,6 +329,19 @@ Antenna part:
 <td>~0</td>
 </tr>
 <tr>
+<tr>
+<td></td>
+<td>Bottle cap (thin)</td>
+<td>2</td>
+<td>~0</td>
+</tr>
+<tr>
+<td></td>
+<td>Superglue</td>
+<td></td>
+<td>~0</td>
+</tr>
+<tr>
 <td></td>
 <td>Solder & Flux</td>
 <td></td>
@@ -334,7 +349,7 @@ Antenna part:
 </tr>
 <tr>
 <td colspan="3">Subtotal Remote Module</td>
-<td>11.91</td>
+<td>11.96</td>
 </tr>
 <tr>
 <td colspan="4"><b>Remote Installation</b></td>
@@ -375,7 +390,7 @@ Antenna part:
 </tr>
 <tr>
 <td colspan="3"><u>Subtotal Remote</u></td>
-<td>12.13</td>
+<td>12.18</td>
 </tr>
 <tr>
 <td colspan="4"><b>Local Module</b></td>
@@ -619,7 +634,7 @@ Antenna part:
 </tr>
 <tr>
 <td colspan="3"><b>TOTAL</b></td>
-<td><b>98.76</b></td>
+<td><b>98.81</b></td>
 </tr>
 </table>
 
