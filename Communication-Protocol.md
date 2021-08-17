@@ -114,7 +114,7 @@ Through message number is counted by transmitter starting from `1` from its cold
 
 Timestamp is typically measured with the help of `millis()` function. Two bytes are allocated in the message; this provides for ≈ 65 seconds of online time before overflow happens. Because sleeping circuits tend to stay online for the shortest time possible, this should be sufficient for most applications. Also, on such small time scales drift of `millis()` is not an issue. Timestamping is particularly useful when communication channel gets unreliable. For instance, one is typically able to tell from the door closing message for how long the mailbox door stayed open, even if the door opening message has never arrived.
 
-Battery status is reported as percentage from full charge. The protocol file provides some handy constants for important levels "full" (100%), "dead" (0%), "low" (5%). Value `127` is reserved to signal unknown battery status.
+Battery status is reported as percentage from full charge. The protocol file provides some handy constants for important levels "full" (100%), "dead" (0%), "low" (20%). Value `127` is reserved to signal unknown battery status.
 
 Checksum is counted by making XOR (bitwise exclusive OR) of the first seven bytes of the message, using `0` as a seed.
 
