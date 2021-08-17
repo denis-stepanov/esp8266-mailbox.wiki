@@ -58,7 +58,7 @@ Same with controllers and peripherals inserted (with test antenna connected):
 
 It is recommended to connect some antenna (test or final one) before inserting the battery, as the module will send messages right away on boot, and emitting without antenna might damage HC-12 circuits.
 
-Fully assembled:
+Fully assembled in [Tictac](https://www.tictac.com) case:
 
 ![Remote Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-assembled.png)
 
