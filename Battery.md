@@ -8,7 +8,7 @@ Since [ESP-01S is used](ESP-01), the only way to report battery voltage is to us
 
 ![ADC Calibration](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/adc-calibration.png)
 
-In this test the power was provided by a lab DC regulated power supply (i.e., good steady power source without battery specifics). The result shows that the returned values are quite distant from datasheet values. Nevertheless, the curve is confirmed to be linear, which allows using just two coefficients for voltage calculation in program. Conversion to voltage could then be done as follows:
+In this test the power was provided by a lab DC regulated power supply (i.e., good steady power source without battery peculiarities). The result shows that the returned values are quite distant from datasheet values. Nevertheless, the curve is confirmed to be linear, which allows using just two coefficients for voltage calculation in program. Conversion to voltage could then be done as follows:
 
 ```
 Vadc = A * ADC + B     (1)
@@ -20,6 +20,7 @@ where:
 A = (V[3.7] - V[2.9]) / (ADC[3.7] - ADC[2.9]) =  (3.7 - 2.9) / (4120 - 3280) ≈ 0.000952     (2)
 B = V[2.9] - A * ADC[2.9] = 2.9 - 0.000952 * 3280 ≈ -0.223                                  (3)
 ```
+
 In practice, in this application it is not required to go to voltage calculation and operate with floating point numbers. The only important takeaway from this exercise is linearity. It is then enough to say that one ADC integer reading (higher) corresponds to battery 100% and another ADC reading (lower) corresponds to battery 0%. What these readings are depends on the actual power source selected, and has to be determined experimentally.
 
 ### ADC Instability
@@ -84,11 +85,12 @@ daily consumption =
     + 35 µA sleep consumption * 24 hours
     ≈ 1 mAh
 ```
+
 which, for a high-capacity 18560 battery with 3400 mAh would amount to ≈ 9 years of service. In practice, it is unlikely to last for that long, because of off-normal events eating up battery, self-discharge currents and impossibility to extract the whole battery capacity with relatively high peak currents.
 
 ### Battery Selection
 
-The first candidate was a 18560 element, potentially coupled with a solar panel if daily consumption would have turned out to be significant (it did not materialize). 18560 has an inconvenience of being quite large (especially when a battery holder is used) and having a full charge voltage of 4.2 V, which is too high for ESP8266 without a voltage converter. I wanted to avoid voltage converters because they complicate schematic quite a lot. Taking into account very optimistic battery life estimations from the previous section, I decided to look for smaller and less powerful solutions. This is how a 14250 battery came into design. It offers small size (1/2 AA) and nominal voltage of 3.6V, which can power ESP8266 directly.
+The first candidate was a 18560 element, potentially coupled with a solar panel if daily consumption would have turned out to be significant (it did not materialize). 18560 has an inconvenience of being quite large (especially when a battery holder is used) and having a full charge voltage of 4.2 V, which is too high for ESP8266 without a voltage converter. I wanted to avoid voltage converters because they complicate schematic. Taking into account very optimistic battery life estimations from the previous section, I decided to look for smaller and less powerful solutions. This is how a 14250 battery came into design. It offers small size (1/2 AA) and nominal voltage of 3.6 V, which can power ESP8266 directly.
 
 Currently, the remote module is powered with one Saft LS14250 battery:
 
@@ -118,16 +120,16 @@ These constants were recorded in [PhysicalMailBox.cpp](https://github.com/denis-
 
 ### Battery Test
 
-This setup was deployed in the field, where the battery lasted for three months, behaving as follows:
+This setup was deployed in the field, where the battery lasted for three and a half months, behaving as follows:
 
 ![Battery discharge in the field](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/battery-discharge.png)
 
 Remarks on the graph:
-* apparently, the 3.0V — 3.6V range is too wide for battery reporting, and more narrow range should be selected;
+* apparently, the 3.0 — 3.6 V range is too wide for battery reporting, and more narrow range should be selected;
 * cold restart was not linked to battery performance;
 * sleep failure occurred earlier than expected.
 
-One particularity to consider here is that the reported period was August — November, and in November in my region the ambient (and, hence, mailbox module) temperatures drop to around 0 ℃. This could lead to decreased battery capacity. To analyze the last point further, we can take a look at Saft's LS14250 datasheet. The datasheet says that consumption peaks of up to 100 mA are tolerated, but seems to suggest that peaks are expected to be in the order of 0.1 s. In our case we have 33 mA steady consumption for a few seconds, plus a couple more seconds with consumption approaching 70 mA. It means that we should rather look for quasi steady-state consumption; let's stick to 35 mA as a reference. If we look at the current-voltage graph of LS14250, we can observe that in these conditions battery voltage could drop well below 3 V, which could lead to instability:
+One particularity to consider here is that the reported period was August — November, and in November in my region the ambient (and, hence, mailbox module) temperatures drop to around 0 ℃. It is known that low temperatures could lead to decreased battery capacity. To analyze this point further, we can take a look at Saft's LS14250 datasheet. The datasheet says that consumption peaks of up to 100 mA are tolerated, but seems to suggest that peaks are expected to be in the order of 0.1 s. In our case we have 33 mA steady consumption for a few seconds, plus a couple more seconds with consumption approaching 70 mA. It means that we should rather look for quasi steady-state consumption; let's stick to 35 mA as a reference. If we look at the current-voltage graph of LS14250, we can observe that in these conditions battery voltage could drop well below 3 V, which could lead to instability:
 
 ![LS14250 current-voltage characteristic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/ls14250-voltage-vs-current.png)
 
@@ -135,7 +137,11 @@ If we turn to the battery capacity, here again, at warm temperatures with high c
 
 ![LS14250 current-capacity characteristic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/ls14250-capacity-vs-current.png)
 
-The conclusion here is that LS14250 at summer temperatures already works close to the limit, and temperature decrease seems to knock it down. If your mailbox stays at room temperature, this element works fine, but in colder climate, perhaps, other type of battery should be used.
+To test dependency on temperature I undertook another run with a fresh battery taking temperature readouts every day at noon (typical time when a postman passes). To combat premature sleep failures I doubled value of the capacitor backing up the battery and also of the capacitor on the HC-12 wakeup line (`C3` and `C1` on [schematic](Schematics#remote-module-transmitter-mailbox)). Inspite of particularly cold winter, the modified module ran for eight months, as follows:
+
+![Battery #2 discharge in the field](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/battery2-discharge.png)
+
+Green dots indicate module cold restarts due to external factors (not linked to a battery). From this graph we can observe that there is some correlation with the ambient temperature indeed, but not as strong as I was expecting. Summer season starting from day 150 clearly has positive effect on battery readings. Overall, we can conclude that, in spite of pessimistic data sheet graphs, LS14250 battery is usable in mild winters as well. 
 
 ### Schematic Behavior on Power Failure
 
