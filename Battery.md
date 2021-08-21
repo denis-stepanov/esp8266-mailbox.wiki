@@ -141,8 +141,30 @@ To test dependency on temperature I undertook another run with a fresh battery t
 
 ![Battery #2 discharge in the field](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/battery2-discharge.png)
 
-Green dots indicate module cold restarts due to external factors (not linked to a battery). From this graph we can observe that there is some correlation with the ambient temperature indeed, but not as strong as I was expecting. Summer season starting from day 150 clearly has positive effect on battery readings. Overall, we can conclude that, in spite of pessimistic data sheet graphs, LS14250 battery is usable in mild winters as well. 
+Green dots indicate module cold restarts due to external factors (not linked to a battery). From this graph we can observe that there is some correlation with the ambient temperature indeed, but not as strong as I was expecting. Summer season starting from day 150 clearly has positive effect on battery readings. Overall, we can conclude that, in spite of pessimistic data sheet graphs, LS14250 battery is usable in mild winters as well.
+
+In order to fix the problem with the reported range, the range in subsequent versions of software was shrank as follows:
+
+
+<table>
+<tr>
+<th>Old ADC Reading</th>
+<th>Old %</th>
+<th>New %</th>
+<th>New ADC Reading</th>
+</tr>
+<tr><td>4015</td><td>100</td><td>—</td><td>—</td></tr>
+<tr><td>3927</td><td>86 (highest observed)</td><td>100</td><td>3925</td></tr>
+<tr><td>3687</td><td>48 (beginning of instability)</td><td>20 (low battery threshold)</td><td>3685</td></tr>
+<tr><td>3624</td><td>38 (lowest observed)</td><td>0</td><td>3625</td></tr>
+<tr><td>3417</td><td>5 (low battery threshold)</td><td>—</td><td>—</td></tr>
+<tr><td>3385</td><td>0</td><td>—</td><td>—</td></tr>
+</table>
+
+Following observations, the "low battery" threshold was raised from 5% to 20%.
 
 ### Schematic Behavior on Power Failure
 
 [Remote module schematic](Schematics#remote-module-transmitter-mailbox) is inherently battery-unstable. What it means is that the circuit sleeps and consumes low power only if power itself is correctly provided. As soon as a power glitch happens, ESP-01S or HC-12 would not go to sleep correctly, hence, consume more power, and, ultimately, drain battery until the whole circuit fails. ESP has some protection from this, as it sends itself into sleep after 30 s, but there is nothing comparable done for HC-12. The only option here would be to use a transistor to power off HC-12 when ESP-12 goes to sleep — an option I consider somewhat barbaric.
+
+To note that before this failure happens, apparently, there is a period where both ESP-01S and HC-12 sleep correctly but the RF power emitted is reduced to the point where transmission is no longer detected. This, of course, depends on how far your transmitter is and, normally, is only noticeable with significant distance. The reason the "low battery" threshold is set to somewhat high 20% is mostly to cover this period as well. 
