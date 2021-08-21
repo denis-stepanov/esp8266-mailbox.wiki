@@ -119,31 +119,31 @@ Program output should resemble to this:
 ++ Entering configuration mode...
 ++ Pinging...
 AT
-OK
+<b>OK</b>
 ++ Requesting module ID...
 AT+V
-www.hc01.com  HC-12_V2.4
+<b>www.hc01.com  HC-12_V2.4</b>
 ++ Resetting to factory settings...
 AT+DEFAULT
-OK+DEFAULT
+<b>OK+DEFAULT</b>
 ++ Factory settings:
 AT+RX
-OK+B9600
+<b>OK+B9600
 OK+RC001
 OK+RP:+20dBm
-OK+FU3
+OK+FU3</b>
 ++ Setting transmission mode...
-<b>AT+FU4</b>
-OK+FU4,B1200
+AT+FU4
+<b>OK+FU4,B1200</b>
 ++ Setting communication channel...
-<b>AT+C007</b>
-OK+C007
+AT+C007
+<b>OK+C007</b>
 ++ Finished. Configured settings:
 AT+RX
-OK+B1200
+<b>OK+B1200
 OK+RC007
 OK+RP:+20dBm
-OK+FU4
+OK+FU4</b>
 </pre>
 
 If you do not see the commands sent, check your serial console settings. If you see the commands sent but not the `OK+...` replies, check your wiring and power on sequence, as specified in [Schematics](Schematics#hc-12).
