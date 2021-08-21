@@ -37,7 +37,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/esp8266/Arduino">ESP8266 Core for Arduino</a></td>
-<td>2.7.4</td>
+<td>3.0.2</td>
 <td>Install via Arduino Boards Manager</td>
 </tr>
 <tr>
@@ -47,7 +47,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/denis-stepanov/esp-ds-system">ESP-DS-System</a></td>
-<td>1.0.0</td>
+<td>1.1.3</td>
 <td>Included with the sketch; no need to install separately</td>
 </tr>
 <tr>
@@ -57,17 +57,12 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/jandelgado/jled">JLED</a></td>
-<td>4.5.2</td>
+<td>4.7.0</td>
 <td>Install via Arduino Library Manager</td>
 </tr>
 <tr>
 <td><a href="https://github.com/bxparks/AceButton">AceButton</a></td>
-<td>1.8.0</td>
-<td>Install via Arduino Library Manager</td>
-</tr>
-<tr>
-<td><a href="https://github.com/ivanseidel/LinkedList">LinkedList</a></td>
-<td>1.2.3</td>
+<td>1.9.1</td>
 <td>Install via Arduino Library Manager</td>
 </tr>
 <tr>
@@ -77,7 +72,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/bblanchon/ArduinoJson">ArduinoJson</a></td>
-<td>6.17.2</td>
+<td>6.18.3</td>
 <td>Only if you need Telegram interface. Install via Arduino Library Manager</td>
 </tr>
 <tr>
@@ -180,7 +175,7 @@ Once this is done, set the following settings in Arduino IDE, then compile and f
 </tr>
 <tr>
 <td>Flash Mode</td>
-<td>QIO (fast)</td>
+<td>QIO (fast) (if your board supports it; otherwise stick to DOUT)</td>
 </tr>
 </table>
 
