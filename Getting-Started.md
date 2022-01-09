@@ -32,7 +32,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://www.arduino.cc/en/software">Arduino IDE</a></td>
-<td>1.8.13</td>
+<td>1.8.16</td>
 <td></td>
 </tr>
 <tr>
