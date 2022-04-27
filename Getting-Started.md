@@ -32,7 +32,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://www.arduino.cc/en/software">Arduino IDE</a></td>
-<td>1.8.16</td>
+<td>1.8.19</td>
 <td></td>
 </tr>
 <tr>
@@ -57,12 +57,12 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/jandelgado/jled">JLED</a></td>
-<td>4.7.0</td>
+<td>4.11.0</td>
 <td>Install via Arduino Library Manager</td>
 </tr>
 <tr>
 <td><a href="https://github.com/bxparks/AceButton">AceButton</a></td>
-<td>1.9.1</td>
+<td>1.9.2</td>
 <td>Install via Arduino Library Manager</td>
 </tr>
 <tr>
@@ -72,7 +72,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/bblanchon/ArduinoJson">ArduinoJson</a></td>
-<td>6.18.3</td>
+<td>6.19.4</td>
 <td>Only if you need Telegram interface. Install via Arduino Library Manager</td>
 </tr>
 <tr>
