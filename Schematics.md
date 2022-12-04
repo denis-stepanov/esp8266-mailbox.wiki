@@ -300,15 +300,15 @@ Antenna part:
 </tr>
 <tr>
 <td></td>
-<td>Nylon Hex Spacer M2.5</td>
+<td>Nylon Hex Spacer M2</td>
 <td>2</td>
 <td>0.06</td>
 </tr>
 <tr>
 <td></td>
-<td>Nylon Nut M2.5</td>
-<td>2</td>
-<td>0.06</td>
+<td>Nylon Nut M2</td>
+<td>4</td>
+<td>0.12</td>
 </tr>
 <tr>
 <td></td>
@@ -349,7 +349,7 @@ Antenna part:
 </tr>
 <tr>
 <td colspan="3">Subtotal Remote Module</td>
-<td>11.96</td>
+<td>12.02</td>
 </tr>
 <tr>
 <td colspan="4"><b>Remote Installation</b></td>
@@ -390,7 +390,7 @@ Antenna part:
 </tr>
 <tr>
 <td colspan="3"><u>Subtotal Remote</u></td>
-<td>12.18</td>
+<td>12.24</td>
 </tr>
 <tr>
 <td colspan="4"><b>Local Module</b></td>
@@ -427,7 +427,7 @@ Antenna part:
 </tr>
 <tr>
 <td>L:J2</td>
-<td>Converter Socket (2.5mm Header Male-Female Long Needle)</td>
+<td>Converter Socket (2.5 mm Header Male-Female Long Needle)</td>
 <td>3 pins</td>
 <td>0.03</td>
 </tr>
@@ -511,19 +511,19 @@ Antenna part:
 </tr>
 <tr>
 <td></td>
-<td>Nylon Hex Spacer M2.5</td>
+<td>Nylon Hex Spacer M2</td>
 <td>3</td>
 <td>0.09</td>
 </tr>
 <tr>
 <td></td>
-<td>Nylon Bolt M2.5</td>
+<td>Nylon Bolt M2</td>
 <td>4</td>
 <td>0.12</td>
 </tr>
 <tr>
 <td></td>
-<td>Nylon Nut M2.5</td>
+<td>Nylon Nut M2</td>
 <td>7</td>
 <td>0.21</td>
 </tr>
@@ -634,7 +634,7 @@ Antenna part:
 </tr>
 <tr>
 <td colspan="3"><b>TOTAL</b></td>
-<td><b>98.81</b></td>
+<td><b>98.87</b></td>
 </tr>
 </table>
 
