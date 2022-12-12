@@ -82,6 +82,12 @@ Installed:
 
 I have got a collective mailbox with double walls. This allows fitting most of the parts behind the walls; the only visible part is a reed switch.
 
+Here's an example of another mailbox equipped. This model is single-wall painted steel, so the setup is mounted along the inner walls, except for the antenna which has to be outside of a metal cage. Wires, sensor and antenna are hot-glued, and the transmitter unit is fixed to the ceiling with a pair of magnets.
+
+![Remote Module 2 Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote2-installed.png)
+
+[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote2-installed.png)
+
 ### Local Module (Receiver, House)
 
 ![Local Module Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-local.png)
