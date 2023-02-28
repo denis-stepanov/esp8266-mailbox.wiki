@@ -5,7 +5,7 @@ Among all ESP8266 flavors, I decided to use ESP-01 for this project, because it 
 * battery level had to be measured using internal `ADC_VCC` mechanism, which proved to be very imprecise (see more in the [Battery](Battery) section);
 * because of missing circuitry, ESP-01 cannot wake itself up, meaning that functionality like "report presence once a day" would not be possible.
 
-![ESP-01 Flavors](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/esp01.jpg)
+![ESP-01 Flavors](images/esp01.jpg)
 
 Further, there are two flavors of ESP-01: ESP-01 (left on the photo) and ESP-01S (right on the photo). Even though they are highly compatible, there is a number of differences. I usually tend to use ESP-01 (without "S") because is has a nice red power indicator. This very feature, however, is a killer for "deep sleep" projects, because the power LED stays active and consumes battery rather quickly. In this case, ESP-01S is better. Other differences important for this project are summarized below:
 
