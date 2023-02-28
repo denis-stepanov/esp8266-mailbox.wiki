@@ -2,9 +2,9 @@
 
 ### Remote Module (Transmitter, Mailbox)
 
-![Remote Module Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-remote.png)
+![Remote Module Schematic](images/schematic-remote.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-remote.png)
+[(click to enlarge)](images/schematic-remote.png)
 
 The main components of the schema are [[ESP-01S|ESP-01]] controller `U2` and [[HC-12|HC-12]] controller `U1`. Both controllers are mounted on sockets `J4`, `J5`, `J7`, allowing their removal for reprogramming. ESP-01S TX is connected to HC-12 RX for data transmission. ESP's RX is not used for serial communications, and is reconfigured to serve as digital input to read the door sensor status. Similarly, since HC-12 is used only to transmit data, its TX output line is not connected.
 
@@ -24,9 +24,9 @@ The whole circuit is powered with one LS12450 battery `BT1`, inserted in a batte
 
 The following time diagram explains how the circuit works, taking as example a door opening for 3 seconds. Note that it is not a true oscillogramme, but rather my view of the process. Short events might not be drawn to scale.
 
-![Remote Module Time Diagram](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-remote-time-diagram.png)
+![Remote Module Time Diagram](images/schematic-remote-time-diagram.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-remote-time-diagram.png)
+[(click to enlarge)](images/schematic-remote-time-diagram.png)
 
 When mailbox door opens, the reed switch goes to LOW level. `C2` capacitor converts this step into an ESP8266 reset pulse, which wakes ESP from deep sleep. ESP-01S power consumption goes from nearly zero to ≈ 15 mA. It takes about 200 ms for the [[main program|Mailbox-Sketch]] to take control. The program then forms a short pulse on HC-12 SET line, which wakes HC-12 from its own deep sleep. HC-12 idling consumption in FU4 mode is also about 15 mA. 400 ms are provided to HC-12 to become reliably operational. After that, ESP sends the first 8 bytes message to HC-12 with a speed of 1200 bod, which takes about 50 ms to arrive. HC-12 retransmits the same 8 bytes message on the air with a lower speed of 500 bod, spending about 130 ms. Its power consumption during transmission grows to ≈ 50 mA. Summing up the times, we can say that the message leaves transmitter within 0.7 s from the door opening moment. Then the circuit enters wait loop for the door closure, or 30 s timeout, whichever comes first. In this example, the door is closed after 3 seconds. The reed switch bounces, but is it not important, because the programs stops switch processing on the first HIGH level received. As soon as the door is closed, the program forms and sends the second, door closure message. Then the transmitter HC-12 is put into sleep mode. This is quite a lengthy process (≈ 500 ms), consisting of switching the serial channel from transmission into HC-12 command mode and sending it a command `AT+SLEEP`. Once HC-12 falls asleep, ESP puts itself in the deep sleep. At this point, the module is ready to receive the next door opening event.
 
@@ -34,35 +34,35 @@ It is important to note that no latching for ESP8266 RST line was implemented. I
 
 PCB layout using 4x6 cm perfboard (facing parts; blue — backplane connections; orange — jumper wires; solid black — soldered parts; dashed black — removable parts' footprints; hexagons — nylon supports for elevated parts):
 
-![Remote Module PCB](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/pcb-remote.png)
+![Remote Module PCB](images/pcb-remote.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/pcb-remote.png)
+[(click to enlarge)](images/pcb-remote.png)
 
 Soldered backplane:
 
-![Remote Module Backplane](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-backplane.jpg)
+![Remote Module Backplane](images/module-remote-backplane.jpg)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-backplane.jpg)
+[(click to enlarge)](images/module-remote-backplane.jpg)
 
 Front view, corresponding to PCB layout view, is shown below.
 
-![Remote Module Front](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-without-components.jpg)
+![Remote Module Front](images/module-remote-without-components.jpg)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-without-components.jpg)
+[(click to enlarge)](images/module-remote-without-components.jpg)
 
 Same with controllers and peripherals inserted (with test antenna connected):
 
-![Remote Module Front with Components](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-with-components.jpg)
+![Remote Module Front with Components](images/module-remote-with-components.jpg)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-with-components.jpg)
+[(click to enlarge)](images/module-remote-with-components.jpg)
 
 It is recommended to connect some antenna (test or final one) before inserting the battery, as the module will send messages right away on boot, and emitting without antenna might damage HC-12 circuits.
 
 Fully assembled in [Tictac](https://www.tictac.com) case:
 
-![Remote Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-assembled.png)
+![Remote Module Assembled](images/module-remote-assembled.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-assembled.png)
+[(click to enlarge)](images/module-remote-assembled.png)
 
 A simple piece of foam rubber is used to hold the board in place. Green bottle caps serve as legs to raise the module above mailbox bottom level where flakes of water might form.
 
@@ -70,29 +70,29 @@ One can test powered module by shorting sensor contacts with tweezers for 2-3 se
 
 Remote module accessories — antenna and reed switch — are shown below.
 
-![Remote Module Accessories](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-accessories.png)
+![Remote Module Accessories](images/module-remote-accessories.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-accessories.png)
+[(click to enlarge)](images/module-remote-accessories.png)
 
 Installed:
 
-![Remote Module Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote-installed.png)
+![Remote Module Installed](images/module-remote-installed.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote-installed.png)
+[(click to enlarge)](images/module-remote-installed.png)
 
 I have got a collective mailbox with double walls. This allows fitting most of the parts behind the walls; the only visible part is a reed switch.
 
 Here's an example of another mailbox equipped. This model is single-wall painted steel, so the setup is mounted along the inner walls, except for the antenna which has to be outside of a metal cage. Wires, sensor and antenna are hot-glued, and the transmitter unit is fixed to the ceiling with a pair of magnets.
 
-![Remote Module 2 Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-remote2-installed.png)
+![Remote Module 2 Installed](images/module-remote2-installed.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-remote2-installed.png)
+[(click to enlarge)](images/module-remote2-installed.png)
 
 ### Local Module (Receiver, House)
 
-![Local Module Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-local.png)
+![Local Module Schematic](images/schematic-local.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-local.png)
+[(click to enlarge)](images/schematic-local.png)
 
 The receiver schema is extremely simple. Like for the remote module, the main components of the local module are ESP-01 controller `U3` and HC-12 controller `U1`, mounted on sockets `J4`, `J7`, `J9`. Here, HC-12 is used only to receive data, so its TX pin is connected to ESP's RX. Conversely, HC-12's RX and ESP's TX (GPIO1) are not connected. In ESP-01, TX controls a built-in blue LED; this is used for LED-based notifications.
 
@@ -108,51 +108,51 @@ The circuit is powered from a micro-USB connector `J1` using an AMS1117-based 5V
 
 PCB layout using 3x7 cm perfboard (facing parts; blue — backplane connections; orange — jumper wires; solid black — soldered parts; dashed black — removable parts' footprints; hexagons — nylon supports for elevated parts):
 
-![Local Module PCB](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/pcb-local.png)
+![Local Module PCB](images/pcb-local.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/pcb-local.png)
+[(click to enlarge)](images/pcb-local.png)
 
 Soldered backplane:
 
-![Local Module Backplane](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-backplane.jpg)
+![Local Module Backplane](images/module-local-backplane.jpg)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-backplane.jpg)
+[(click to enlarge)](images/module-local-backplane.jpg)
 
 Front view, matching the PCB layout view:
 
-![Local Module Front](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-without-components.jpg)
+![Local Module Front](images/module-local-without-components.jpg)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-without-components.jpg)
+[(click to enlarge)](images/module-local-without-components.jpg)
 
 Thin micro-USB connections are quite difficult to solder, so I opted for a pre-soldered adapter with connection holes compatible with a perfboard. To make the button stand out of the enclosure, a model with a tall lever is used, and the button itself is further elevated with the help of a nylon support. Voltage converter is inserted into a header with long legs, bent at 90 degrees.
 
 Same front view with controllers and peripherals inserted:
 
-![Local Module Front with Components](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-with-components.jpg)
+![Local Module Front with Components](images/module-local-with-components.jpg)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-with-components.jpg)
+[(click to enlarge)](images/module-local-with-components.jpg)
 
 Fully assembled (with a test antenna):
 
-![Local Module Assembled](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-assembled.jpg)
+![Local Module Assembled](images/module-local-assembled.jpg)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-assembled.jpg)
+[(click to enlarge)](images/module-local-assembled.jpg)
 
 Because inserting a micro-USB cable exerts quite a strong force on the board, the latter is fixed to the enclosure with four nylon bolts.
 
 Installed (for optional Raspberry Pi addon see [Google Home](Google-Home)):
 
-![Local Module Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-installed.png)
+![Local Module Installed](images/module-local-installed.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/module-local-installed.png)
+[(click to enlarge)](images/module-local-installed.png)
 
 Here we take advantage of Pi presence to power the receiver module from it and spare one power supply. A small caveat with this scheme is that if Pi reboots for whatever reason, it will power off its USB ports for a moment, which will result in receiver module restart. If you do not want that, or if you do not have Pi next to the module, you need to add a small 5 V 500 mA power supply (1 €).
 
 Antenna part:
 
-![Local Module Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole-installed.png)
+![Local Module Installed](images/antenna-dipole-installed.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/antenna-dipole-installed.png)
+[(click to enlarge)](images/antenna-dipole-installed.png)
 
 ## Bill of Materials
 
@@ -659,9 +659,9 @@ There are many ways of programming ESP-01 and HC-12 controllers, and, I am sure,
 
 ### ESP-01 / ESP-01S
 
-![ESP-01 Programming Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-esp01-prog.png)
+![ESP-01 Programming Schematic](images/schematic-esp01-prog.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-esp01-prog.png)
+[(click to enlarge)](images/schematic-esp01-prog.png)
 
 In this schematic, Uno serves just as a transparent USB-to-serial converter, so it is important that its own program does not intervene. To achieve this, first program Uno with a "BareMinimum" sketch (part of Arduino IDE distribution), then switch the board support to ESP8266 and program the ESP sketch. You can repeat ESP programming many times as long as you do not modify the Uno program.
 
@@ -673,9 +673,9 @@ This schematic is designed solely for programming, you cannot run a program in p
 
 ### HC-12
 
-![HC-12 Programming Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-hc12-prog.png)
+![HC-12 Programming Schematic](images/schematic-hc12-prog.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-hc12-prog.png)
+[(click to enlarge)](images/schematic-hc12-prog.png)
 
 HC-12 supports wide range of voltages, in mailbox schemas above it works with 3.3V; in programming schematic here it is connected to 5V, which is Arduino Uno's native voltage.
 
@@ -685,9 +685,9 @@ Unlike with ESP-01 programming, here Uno has to be preloaded with a [[HC-12 conf
 
 Diagnostic port is indispensable during programming or debugging. Using it, applications can log important actions or status information. This information is often more detailed than what can be found in [[application log|Operation#event-log-page]], and it does not need network to operate. To access the log, one has to connect to the diagnostic port with any serial-to-USB converter. Using Arduino Uno, it will look as follows:
 
-![Diagnostic Port Schematic](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/schematic-diagnostic-port.png)
+![Diagnostic Port Schematic](images/schematic-diagnostic-port.png)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/schematic-diagnostic-port.png)
+[(click to enlarge)](images/schematic-diagnostic-port.png)
 
 Note that diagnostic port cannot be used to program ESP-01 in place. Again, like in the case of [[ESP-01 programming|Schematics#esp-01--esp-01s]], Uno has to be programmed with "BareMinimum" (empty) sketch. Arduino IDE's serial monitor can then be used to access the log. Note that the difference with programming is that ESP and Uno will be powered using their own power supplies; the port connector serves just to transmit information.
 
@@ -699,8 +699,8 @@ In most ESP8266 applications, default TX (TX0, GPIO1) would used for these purpo
 
 Development setup with breadboards:
 
-![Development Setup](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/modules-breadboard.jpg)
+![Development Setup](images/modules-breadboard.jpg)
 
-[(click to enlarge)](https://raw.githubusercontent.com/denis-stepanov/esp8266-mailbox/main/doc/images/modules-breadboard.jpg)
+[(click to enlarge)](images/modules-breadboard.jpg)
 
 Here the third board (connected to the laptop) is an Arduino Uno R3 with an ESP8266 programming shield. Remote module breadboard is fit with a 18650 rechargeable battery (different from what is used in final setup). Breadboard wiring also includes some auxiliary circuitry allowing reprogramming the controllers without taking them out from their sockets.

@@ -1,6 +1,6 @@
 ## Problematic
 
-![Surroundings](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/town.png)
+![Surroundings](images/town.png)
 
 The main difficulties with the antenna setup were:
 
@@ -22,7 +22,7 @@ More information on HC-12 configuration can be found on a [dedicated page](HC-12
 
 I have tested several antenna types. The simplest one is a helical ("spring") antenna, which is sold with HC-12 (you need to solder it to the `ANT2` hole).
 
-![Helical Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-helical.jpg)
+![Helical Antenna](images/antenna-helical.jpg)
 
 This antenna is ideal for prototyping, but you will not get long range with it.
 
@@ -30,7 +30,7 @@ This antenna is ideal for prototyping, but you will not get long range with it.
 
 More advanced is "whip" antenna, which is just a piece of straight wire soldered to HC-12 (same `ANT2` hole).
 
-![Whip Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip.jpg)
+![Whip Antenna](images/antenna-whip.jpg)
 
 If you get the wire length right (approx. ¼ of the wavelength, see below), this antenna works very well. It can also be bent to some extent, and costs almost nothing. The problem in my case was that I was mounting the module in the false floor of the mailbox, which forced the module, and hence, the antenna, in horizontal position. The distance to the mailbox wall did not allow for any useful vertical tip, and the antenna in horizontal position is not effective.
 
@@ -38,11 +38,11 @@ If you get the wire length right (approx. ¼ of the wavelength, see below), this
 
 One can buy a ready 433 MHz antenna, and there are many varieties available, usually fit with RP-SMA male connector. To connect them, you will need to equip the module with a short internal coaxial cable RP-SMA-female-to-IPX-female (as on the photo below). IPX small round connector is then connected to the `ANT1` socket of HC-12.
 
-![RP-SMA-to-IPX cable](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/module-local-with-components.jpg)
+![RP-SMA-to-IPX cable](images/module-local-with-components.jpg)
 
 I made tests with a foldable whip antenna (on this photo attached to the receiver):
 
-![Folding Whip Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip-folding.jpg)
+![Folding Whip Antenna](images/antenna-whip-folding.jpg)
 
 I believe, this antenna internally combines a whip section and a helical section (hence the thick diameter). This antenna works a bit better than the wire whip antenna, but, unfortunately, is not at all discrete nor cheap, and it was difficult to find a good place for it in mailbox either. But it could be a good option for the receiver.
 
@@ -52,7 +52,7 @@ Note that industrial antennas are designed for 433 MHz. They will work for 435.8
 
 This is a custom-built whip antenna providing a short flexible coax feeder: 
 
-![Whip Antenna with a Feeder](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-whip-feeder.jpg)
+![Whip Antenna with a Feeder](images/antenna-whip-feeder.jpg)
 
 It solves the problem of the original simple whip antenna by allowing vertical antenna positioning along the mailbox wall while connecting to the horizontally-placed module. This was the final variant adopted for transmitter. The parts are:
 
@@ -67,17 +67,17 @@ A thick install wire is used to make a rigid antenna. This wire is soldered to t
 
 All the antennas described so far were monopole antennas. On the receiver side space is not a problem, so we can opt for a dipole antenna, which is known ([[4]](#References)) to give better results than monopole. This was the final variant adopted for the receiver. The cable in this case can be made arbitrarily long. I needed about 6–7 m to reach the roof; I used a longer 9 m cable piece that I had.
 
-![Dipole Antenna Installed](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole-installed.png)
+![Dipole Antenna Installed](images/antenna-dipole-installed.png)
 
 Dipole antenna uses same parts as for monopole, but you have two aligned 155 mm antenna wires (dipole legs) instead of one. The coax cable center is soldered to the dipole half pointing up; the cable shield is soldered to the dipole half pointing down. The gap between the two legs should be made as small as possible, but without sacrificing convenience of soldering.
 
-![Dipole Antenna](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antenna-dipole.png)
+![Dipole Antenna](images/antenna-dipole.png)
 
 Antenna casing is made from PVC cable trunking. Cable exit provides some cable strain reliefs made from a plastic bottle cap.
 
 ## Antenna Calculation
 
-![Antennas](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/antennas.png)
+![Antennas](images/antennas.png)
 
 As per [[1]](#References), monopole antenna length is ¼λ, where wave length λ is:
 

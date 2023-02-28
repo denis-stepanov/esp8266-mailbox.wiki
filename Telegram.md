@@ -1,6 +1,6 @@
 # Telegram Interface
 
-![Telegram Interface](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/cloud.png)
+![Telegram Interface](images/cloud.png)
 
 To send notifications on Telegram, you need to create a Telegram bot and invite him in a group chat where announcements will be made. See [Telegram docs](https://core.telegram.org/bots#creating-a-new-bot) for information on bot setup. The bot is controlled by dedicated commands, meaning it can stay in "privacy mode" and do not have access to other chat messages (this is default in Telegram). You can also register three commands that the bot will support: `/help`, `/ack` and `/status` (see below). This is not strictly required, but Telegram clients make use of this information to facilitate communication with a bot.
 
@@ -18,7 +18,7 @@ Sending notification, on the contrary, is a direct action, so delays are mostly 
 
 Bot supports three commands: `/help` — show help, `/ack` — acknowledge mailbox alarm, and `/status` — show mailbox status. `/ack` also supports `+status` parameter, which will [[reset alarm|Operation#mailbox-states]] and display status in one single message. The most frequently used commands are conveniently presented in the keyboard, so they can be entered with one tap.
 
-![Telegram Screenshot](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/telegram.jpg)
+![Telegram Screenshot](images/telegram.jpg)
 
 `/status` command will show for each mailbox its alarm status, battery level (%), radio link quality (%) and the last moment the mailbox was active. This is the same information that can be found from [[internal website|Operation#front-page]].
 

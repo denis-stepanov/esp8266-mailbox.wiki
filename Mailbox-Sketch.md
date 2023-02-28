@@ -18,7 +18,7 @@ Having these files as copies in two sketches would be impractical for updates an
 
 ## File Inventory
 
-![Class Diagram](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/class-diagram.png)
+![Class Diagram](images/class-diagram.png)
 
 Most of the files are present in pairs `.h` / `.cpp`, where `.h` contains class declaration, and `.cpp` contains implementation. Sometimes there is only `.h` or only `.cpp`.
 

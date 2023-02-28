@@ -6,7 +6,7 @@ To avoid draining battery if the door stays open for a long time, the module goe
 
 Local module maintains a state machine for each mailbox. A mailbox in any given moment can be in one of the following states:
 
-![Google Home Interface](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/state-chart.png)
+![Google Home Interface](images/state-chart.png)
 
 Any state other than `No Event` is considered as an "alarm" and signaled to a user. In absence of specific off-normal events mailbox follows the path `No Event` → `Door Open` → `Door Flipped` → `No Event`. If the door has not been closed in reasonable time, mailbox will stay in `Door Left Open` state instead of `Door Flipped`.
 
@@ -20,7 +20,7 @@ Alarm priority also plays a role when calculating a synthetic alarm state across
 
 ## Notifications
 
-![Notifications](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/cloud.png)
+![Notifications](images/cloud.png)
 
 There are several levels of notifications about a mailbox event:
 
@@ -32,7 +32,7 @@ There are several levels of notifications about a mailbox event:
 ### LED Notification
 LED notification on the local module side is the most reliable one, as it does not require any network to function. A built-in ESP-01 blue LED is used for a purpose: it is very bright and well visible, but requires a transparent module case, and that the module itself is placed in sight. This is not always possible due to receiver [antenna](Antennas) configuration.
 
-![LED Notification](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/led.jpg)
+![LED Notification](images/led.jpg)
 
 Signalling is done according to alarm severity, as follows:
 
@@ -77,7 +77,7 @@ See [web interface](#web-interface) section below for more details on web site u
 
 ### Telegram Notification
 
-![Telegram notification](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/telegram.jpg)
+![Telegram notification](images/telegram.jpg)
 
 For each event two Telegram messages are sent into designated chat, indicating opening and closure events. Off-normal events, like lost messages, or reboots, are equally signaled. Telegram notifications, naturally, require that Wi-Fi access in the house functions, and provides working Internet access.
 
@@ -99,7 +99,7 @@ The web site provides several pages, explained below.
 
 ### Front Page
 
-![Front page](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web.jpg)
+![Front page](images/web.jpg)
 
 The front page shows the summary alarm state with a large icon, and provides a button to acknowledge (reset) it. It also shows a table of all mailboxes connected. For each mailbox the following information is displayed:
 
@@ -153,7 +153,7 @@ Properties marked as persistent are saved on ESP-01 flash, so they survive resta
 
 ### Mailbox Page
 
-![Mailbox Configuration](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web-mailbox.jpg)
+![Mailbox Configuration](images/web-mailbox.jpg)
 
 This page only becomes available once mailbox have sent at least one message, and is known to local module. To open it, click on mailbox ID in the front page table. There are not many things to configure online — you can just set a mailbox label.
 
@@ -161,7 +161,7 @@ This page also lets you "forget" (unregister) mailbox. This is useful if you kno
 
 ### Event Log Page
 
-![Event Log](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web-log.jpg)
+![Event Log](images/web-log.jpg)
 
 This page will let you browsing an event log recording all events, messages received and acknowledgements issued. The number in brackets is the [message number](Communication-Protocol#message-format) assigned by transmitter. In a regular situation this number grows monotonically, but it may have gaps if the radio link is weak, or even restart if transmitter experiences a cold boot.
 
@@ -171,7 +171,7 @@ This page is courtesy of an external library [ESP-DS-System](https://github.com/
 
 ### About Page
 
-![About](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/doc/images/web-about.jpg)
+![About](images/web-about.jpg)
 
 This page will show you various system-level parameters. It is not mailbox application-specific.
 
