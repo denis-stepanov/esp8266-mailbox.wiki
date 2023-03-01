@@ -6,11 +6,10 @@ Follow this sequence:
 3. [Program two HC-12 modules with "rfconf" sketch](#3-program-two-hc-12-modules-with-rfconf-sketch)
 4. [Program ESP-01S (remote module) with "nowifi" sketch](#4-program-esp-01s-remote-module-with-nowifi-sketch)
 5. [Program ESP-01S (remote module) with "mailbox" sketch](#5-program-esp-01s-remote-module-with-mailbox-sketch)
-6. [Upload icon file to ESP-01 (local module)](#6-upload-icon-file-to-esp-01-local-module)
-7. [Program ESP-01 (local module) with "mailbox" sketch](#7-program-esp-01-local-module-with-mailbox-sketch)
+6. [Program ESP-01 (local module) with "mailbox" sketch](#6-program-esp-01-local-module-with-mailbox-sketch)
+7. [Power up and register the mailbox](#7-power-up-and-register-the-mailbox)
 8. [Setup Telegram bot (optional)](#8-setup-telegram-bot-optional)
 9. [Setup Google Assistant relay (optional)](#9-setup-google-assistant-relay-optional)
-10. [Power up and register the mailbox](#10-power-up-and-register-the-mailbox)
 
 ## 0. Assemble Transmitter and Receiver Modules
 
@@ -41,11 +40,6 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 <td>Install via Arduino Boards Manager</td>
 </tr>
 <tr>
-<td><a href="https://github.com/earlephilhower/arduino-esp8266littlefs-plugin">ESP8266 LittleFS plugin</a></td>
-<td>2.6.0</td>
-<td>Only if you need a web site icon</td>
-</tr>
-<tr>
 <td><a href="https://github.com/denis-stepanov/esp-ds-system">ESP-DS-System</a></td>
 <td>1.1.3</td>
 <td>Included with the sketch; no need to install separately</td>
@@ -71,6 +65,11 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 <td>Install via Arduino Library Manager</td>
 </tr>
 <tr>
+<td><a href="https://greghesp.github.io/assistant-relay/">Assistant Relay</a></td>
+<td>3.2.0</td>
+<td>Only if you need Google Home interface. This is not Arduino software but a NodeJS package to be installed on Linux or Windows host next to the Google Home</td>
+</tr>
+<tr>
 <td><a href="https://github.com/bblanchon/ArduinoJson">ArduinoJson</a></td>
 <td>6.19.4</td>
 <td>Only if you need Telegram interface. Install via Arduino Library Manager</td>
@@ -80,11 +79,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 <td>1.3.0</td>
 <td>Only if you need Telegram interface. Install via Arduino Library Manager</td>
 </tr>
-<tr>
-<td><a href="https://greghesp.github.io/assistant-relay/">Assistant Relay</a></td>
-<td>3.2.0</td>
-<td>Only if you need Google Home interface. This is not Arduino software but a NodeJS package to be installed on Linux or Windows host next to the Google Home</td>
-</tr>
+
 </table>
 
 ## 3. Program Two HC-12 Modules with "rfconf" Sketch
@@ -179,27 +174,15 @@ Once this is done, set the following settings in Arduino IDE, then compile and f
 </tr>
 </table>
 
-## 6. Upload Icon File to ESP-01 (Local Module)
+## 6. Program ESP-01 (Local Module) with "mailbox" Sketch
 
-This is only needed if you plan to use web interface and would like to have a "favicon" for the web site. Favicons make navigation nicer when switching tabs, making bookmarks, etc. Not loading any icon will not affect any other functionality of the program.
-
-"mailbox" sketch contains a [data](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/data) folder with a default favicon in it. You can change the icon, but it must be called `favicon.png` and contain a PNG image of 192x192 px (multi-resolution icons are OK).
-
-To upload the icon to ESP, see the instructions on [LittleFS Uploader page](https://github.com/earlephilhower/arduino-esp8266littlefs-plugin#usage). Note that this operation actually assembles the file system image from scratch, so any data stored on the existing file system will be lost.
-
-## 7. Program ESP-01 (Local Module) with "mailbox" Sketch
-
-To activate compilation of local module code, go to [MySystem.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/MySystem.h) and comment out the `DS_MAILBOX_REMOTE` macro. If you would like to run emulator of remote module instead of real communication, uncomment `DS_DEVBOARD` macro. Telegram and Google Assistant interfaces are turned off by default; to enable them, set macros `DS_SUPPORT_TELEGRAM` and `DS_SUPPORT_GOOGLE_ASSISTANT`. You might also want to update the time zone from default UTC to your time zone by setting `DS_TIMEZONE` macro. Refer to the list of available zones in the file [TZ.h](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h) in ESP8266 Arduino Core.
+To activate compilation of local module code, go to [MySystem.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/MySystem.h) and comment out the `DS_MAILBOX_REMOTE` macro. If you would like to run emulator of remote module instead of real communication, uncomment `DS_DEVBOARD` macro. Telegram support is not included in compilation by default, as it doubles the size of the binary program; to enable it, set macro `DS_SUPPORT_TELEGRAM`. You might also want to update the time zone from default UTC to your time zone by setting `DS_TIMEZONE` macro. Refer to the list of available zones in the file [TZ.h](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h) in ESP8266 Arduino Core.
 
 If you want the local module to identify itself as the receiver other than default #1, go to [Transceiver.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/Transceiver.h) and change the `RECEIVER_ID` macro.
 
 Local module will present itself in the network via mDNS as `Mailbox.local`. If you would like a different host name, set it in [local.ino.h](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/local.ino.h).
 
-If you activated Telegram support, go to [Telegram.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/Telegram.cpp) and provide bot token and chat ID. When working with emulator, it is recommended to open private chat with the bot in order to spare the main chat from test traffic. If you plan to use emulator, you can provide this private chat ID too.
-
-If you activated Google Assistant support, go to [GoogleAssistant.cpp](https://github.com/denis-stepanov/esp8266-mailbox/blob/main/mailbox/GoogleAssistant.cpp) and provide URL of where Assistant Relay is deployed. If you use default settings of the Relay, only the IP address needs to be changed.
-
-Once this is done, set the following settings in Arduino IDE, then compile and flash the program:
+Once all the above is done, set the following settings in Arduino IDE, then compile and flash the program:
 
 <table>
 <tr>
@@ -234,20 +217,18 @@ Once this is done, set the following settings in Arduino IDE, then compile and f
 </tr>
 </table>
 
-## 8. Setup Telegram Bot (optional)
+## 7. Power Up and Register the Mailbox
 
-See [dedicated section](Telegram).
-
-## 9. Setup Google Assistant Relay (optional)
-
-See [dedicated section](Google-Home).
-
-## 10. Power Up and Register the Mailbox
-
-The first thing to do is to power up the freshly baked local module and connect it to your Wi-Fi network. The module is equipped with Wi-Fi manager, which can be activated with a button long press (at least 5 seconds). This will bring online a new Wi-Fi network with SSID `Mailbox` and password `42Mailbo` (if you changed the host name in the previous step, the SSID and password will change too). Connect to this network, go to the captive portal (or any site if the portal does not pop up automatically). Follow the portal instructions to connect to your network. Once this is done, reconnect yourself to your network and go to the local module web interface `http://mailbox.local`.
-
-_Note:_ mDNS does not work on Android, so if you are connecting from Android, you need to use the IP address of the module instead of its symbolic name. The easiest way to learn the IP address is to follow-up the module boot via its diagnostic serial line. You can also check for new devices popped in your Wi-Fi access point interface, if you have access to it.
+The first thing to do is to power up the freshly baked local module and connect it to your Wi-Fi network. The module is equipped with Wi-Fi manager, which can be activated with a button long press (at least 5 seconds). This will bring online a new Wi-Fi network with SSID `Mailbox` and password `42Mailbo` (if you changed the host name in the previous step, the SSID and password will change too). Connect to this network, go to the captive portal (or any site if the portal does not pop up automatically). Follow the portal instructions to connect to your network. Once this is done, reconnect yourself to your network and go to the local module web interface `http://mailbox.local` (or `http://mailbox-dev.local` when using a development board). If you get a warning about "insecure connection", you can accept them (the program does not make use of HTTPS in local network).
 
 Mailbox registration happens automatically as soon as the remote module (transmitter) sends any message. Power up the remote module. It should send a message about its boot; you should be able to see the new mailbox after refreshing the web page. If, for some reason, this did not happen, try to open and close mailbox door; this will send more messages.
 
 Mailbox label is not hardcoded in the program; you can set it via [[web interface|Operation#mailbox-page]] by clicking on mailbox ID in the list.
+
+## 8. Setup Google Assistant Relay (optional)
+
+See [dedicated section](Google-Home).
+
+## 9. Setup Telegram Bot (optional)
+
+See [dedicated section](Telegram).
