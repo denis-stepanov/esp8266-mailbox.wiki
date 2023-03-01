@@ -8,8 +8,8 @@ Follow this sequence:
 5. [Program ESP-01S (remote module) with "mailbox" sketch](#5-program-esp-01s-remote-module-with-mailbox-sketch)
 6. [Program ESP-01 (local module) with "mailbox" sketch](#6-program-esp-01-local-module-with-mailbox-sketch)
 7. [Power up and register the mailbox](#7-power-up-and-register-the-mailbox)
-8. [Setup Telegram bot (optional)](#8-setup-telegram-bot-optional)
-9. [Setup Google Assistant relay (optional)](#9-setup-google-assistant-relay-optional)
+8. [Setup Google Assistant relay (optional)](#8-setup-google-assistant-relay-optional)
+9. [Setup Telegram bot (optional)](#9-setup-telegram-bot-optional)
 
 ## 0. Assemble Transmitter and Receiver Modules
 
