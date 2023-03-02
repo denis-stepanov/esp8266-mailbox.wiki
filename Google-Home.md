@@ -42,6 +42,6 @@ $ sudo systemctl enable assistant-relay
 
 To test the setup you can access link `http://IP:3000`, where `IP` is the IP-address of your Raspberry Pi running the service. In there, you can run some test messages from `Sandbox` interface. Once you have it answering your messages, you are all set to hook it up to Mailbox. Open the mailbox website `http://mailbox.local` and go to the `Conf` section:
 
-![Mailbox Global Configuration](images/conf.png)
+![Mailbox Global Configuration](images/conf.jpg)
 
 Enter the full path to the Google Assistant service in the form of `http://IP:3000/assistant`. You can click the `Test` button to send a test message from Mailbox. Make sure that you checked on the service and click `Save`. 
