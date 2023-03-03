@@ -98,7 +98,7 @@ The receiver schema is extremely simple. Like for the remote module, the main co
 
 Similarly to the remote module, ESP's GPIO2 is used for a diagnostic serial line `J10`. In ESP-01 case, however, no specific boot problems have been observed, so no pull-up resistor was added.
 
-ESP's GPIO0 is connected to a push button `SW1`. An internal pull-up is used (`INPUT_PULLUP`), so no external resistor was needed. Button short press is used to acknowledge a mailbox event, and long press is used to enter [[Wi-Fi configuration mode|Getting-Started#10-power-up-and-register-the-mailbox]]. Since GPIO0 has a special role in ESP8266, the button shall not be pressed during power up, otherwise the controller will not boot.
+ESP's GPIO0 is connected to a push button `SW1`. An internal pull-up is used (`INPUT_PULLUP`), so no external resistor was needed. Button short press is used to acknowledge a mailbox event, and long press is used to enter [[Wi-Fi configuration mode|Getting-Started#7-power-up-and-register-the-mailbox]]. Since GPIO0 has a special role in ESP8266, the button shall not be pressed during power up, otherwise the controller will not boot.
 
 Since local module is constantly powered, sleep mode is not used; consequently, ESP's RST and HC-12's SET pins are not connected.
 
