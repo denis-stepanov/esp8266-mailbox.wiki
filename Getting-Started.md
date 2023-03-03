@@ -36,7 +36,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/esp8266/Arduino">ESP8266 Core for Arduino</a></td>
-<td>3.0.2</td>
+<td>3.1.1</td>
 <td>Install via Arduino Boards Manager</td>
 </tr>
 <tr>
@@ -51,7 +51,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/jandelgado/jled">JLED</a></td>
-<td>4.11.0</td>
+<td>4.12.1</td>
 <td>Install via Arduino Library Manager</td>
 </tr>
 <tr>
@@ -71,7 +71,7 @@ The [[mailbox sketch|Mailbox-Sketch]] is a pretty complex program, so several de
 </tr>
 <tr>
 <td><a href="https://github.com/bblanchon/ArduinoJson">ArduinoJson</a></td>
-<td>6.19.4</td>
+<td>6.20.1</td>
 <td>Only if you need Telegram interface. Install via Arduino Library Manager</td>
 </tr>
 <tr>
@@ -219,7 +219,7 @@ Once all the above is done, set the following settings in Arduino IDE, then comp
 
 ## 7. Power Up and Register the Mailbox
 
-The first thing to do is to power up the freshly baked local module and connect it to your Wi-Fi network. The module is equipped with Wi-Fi manager, which can be activated with a button long press (at least 5 seconds). This will bring online a new Wi-Fi network with SSID `Mailbox` and password `42Mailbo` (if you changed the host name in the previous step, the SSID and password will change too). Connect to this network, go to the captive portal (or any site if the portal does not pop up automatically). Follow the portal instructions to connect to your network. Once this is done, reconnect yourself to your network and go to the local module web interface `http://mailbox.local` (or `http://mailbox-dev.local` when using a development board). If you get a warning about "insecure connection", you can accept them (the program does not make use of HTTPS in local network).
+The first thing to do is to power up the freshly baked local module and connect it to your Wi-Fi network. The module is equipped with Wi-Fi manager, which can be activated with a button long press (at least 5 seconds). This will bring online a new Wi-Fi network with SSID `Mailbox` and password `42Mailbo` (if you changed the host name in the previous step, the SSID and password will change too). Connect to this network, go to the captive portal (or any site if the portal does not pop up automatically). Follow the portal instructions to connect to your network. Once this is done, reconnect yourself to your network and go to the local module web interface `http://mailbox.local` (or `http://mailbox-dev.local` when using a development board). If you get a warning about "insecure connection", you can accept it (the program does not make use of HTTPS in local network).
 
 Mailbox registration happens automatically as soon as the remote module (transmitter) sends any message. Power up the remote module. It should send a message about its boot; you should be able to see the new mailbox after refreshing the web page. If, for some reason, this did not happen, try to open and close mailbox door; this will send more messages.
 
