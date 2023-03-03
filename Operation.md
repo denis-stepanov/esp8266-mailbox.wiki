@@ -91,9 +91,7 @@ See dedicated [Google Home page](Google-Home) page for more information on Googl
 
 ## Web Interface
 
-Local module provides a web interface which allows quickly checking what's up, and to do some service tasks. It is available via mDNS link `http://mailbox.local`. The site is only available in the internal Wi-Fi network. If you want to make it visible from anywhere, this is outside of scope of this project; there are many tutorials in the Internet explaining how to do this.
-
-_Note:_ mDNS does not work on Android, so if you are connecting from Android, you need to use the IP address of the module instead of its symbolic name. The easiest way to learn the IP address is to follow-up the module boot via its diagnostic serial line. You can also check for new devices popped in your Wi-Fi access point interface, if you have access to it.
+Local module provides a web interface which allows quickly checking what's up, and to do some service tasks. It is available via address `http://mailbox.local`. The site is only available in the internal Wi-Fi network. If you want to make it visible from anywhere, this is outside of scope of this project; there are many tutorials in the Internet explaining how to do this.
 
 The web site provides several pages, explained below.
 
@@ -137,6 +135,11 @@ The front page shows the summary alarm state with a large icon, and provides a b
 <tr>
 <td>Last Contact</td>
 <td>Time the mailbox was last seen (i.e., sent a message)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Uptime</td>
+<td>Time since last boot</td>
 <td>Yes</td>
 </tr>
 </table>
