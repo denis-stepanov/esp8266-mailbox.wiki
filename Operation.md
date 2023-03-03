@@ -99,7 +99,7 @@ The web site provides several pages, explained below.
 
 ![Front page](images/web.jpg)
 
-The front page shows the summary alarm state with a large icon, and provides a button to acknowledge (reset) it. It also shows a table of all mailboxes connected. For each mailbox the following information is displayed:
+The front page shows the summary alarm state with a large icon, and provides a button to acknowledge (reset) it. It also shows a table of all mailboxes connected and allows for individual acknowledgement of events. For each mailbox the following information is displayed:
 
 <table>
 <tr>
