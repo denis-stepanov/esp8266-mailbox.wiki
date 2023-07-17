@@ -23,6 +23,8 @@ B = V[2.9] - A * ADC[2.9] = 2.9 - 0.000952 * 3280 ≈ -0.223                    
 
 In practice, in this application it is not required to go to voltage calculation and operate with floating point numbers. The only important takeaway from this exercise is linearity. It is then enough to say that one ADC integer reading (higher) corresponds to battery 100% and another ADC reading (lower) corresponds to battery 0%. What these readings are depends on the actual power source selected, and has to be determined experimentally.
 
+NB: it appears that different circuit boards where ESP sits, or even different ESP chips could exhibit different coefficients, hence per-unit calibration would be desirable (see issue [#47](https://github.com/denis-stepanov/esp8266-mailbox/issues/47)).
+
 ### ADC Instability
 
 Another observed issue was reading instability. The same measurement done several times would often yield very different values. To track this, a nearly two-month measurement was undertaken, taking an ADC reading (orange) every day and comparing it with the real voltage (blue) measured with a multimeter:
