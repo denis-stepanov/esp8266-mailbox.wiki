@@ -10,6 +10,8 @@ Apart from group chat, the application also supports communication in private, s
 
 One important thing to notice is that communication with Telegram cloud must be made via HTTPS, which means that encryption support will be added into the sketch. This would easily double its size (e.g., from 250 kB to 500 kB). This is why Telegram support is not included by default and needs to be activated during program compilation (see [[Getting Started|Getting-Started#6-program-esp-01-local-module-with-mailbox-sketch]] for more info).
 
+Another catch with connection encryption is that it requires significant amount of RAM — peaking to 28 kB as per [ESP8266 BearSSL documentation](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/bearssl-client-secure-class.html#memory-requirements). An empty sketch would normally have about 40 kB of RAM available, and with a feature-rich application like Mailbox one, the remaining memory would be almost all consumed. This means that the application with Telegram enabled may occasionally hit "out of memory" condition, which would cause failures in Telegram reporting at best and reboot at worst. It also makes application prone to stability problems when upgrading the libraries or ESP8266 Arduino Core itself (this was actually observed).
+
 To configure Telegram connection, open the mailbox website `http://mailbox.local` and go to the `conf` section:
 
 ![Mailbox Global Configuration](images/conf.jpg)
@@ -38,4 +40,4 @@ Like any alarm actions, acknowledgements made via Telegram are logged in the app
 
 System (diagnostic) log will report all commands received by the bot, either in public or in private. Reconfiguration events will be equally reported (without credentials).
 
-On a final note, while direct communication with Telegram from ESP8266 is possible, it can be clearly seen that it is not the best choice. It blows up the sketch size and puts a lot of load on ESP (especially when Internet or Telegram become unresponsive). Probably, a better option would be to send a message to an MQTT server in a local network, and have some application on top to talk to Telegram. This might be done in future versions of the program.
+On a final note, while direct communication with Telegram from ESP8266 is possible, it can be clearly seen that it is not the best choice. It blows up the sketch size, puts a lot of stress on ESP CPU and RAM and may render the application unstable, especially when Internet or Telegram become unresponsive. Probably, a better option would be to send a message to an MQTT server in a local network, and have some application on top to talk to Telegram. This might be done in future versions of the program.
