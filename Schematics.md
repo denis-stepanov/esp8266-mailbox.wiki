@@ -20,7 +20,7 @@ A small capacitor `C1` is used to protect HC-12 SET line from parasite noise. It
 
 Antenna `AE1` is a 435.8 MHz monopole with a short coaxial feed connected via RP-SMA connector to the case and, inside the case, with a RP-SMA-to-IPX coaxial cable to the HC-12 antenna socket. See [Antennas](Antennas) for more details.
 
-The whole circuit is powered with one LS12450 battery `BT1`, inserted in a battery holder `J10`, `J13`. A large capacitor `C3` is used to stabilize battery voltage during consumption peaks (on boot and during HC-12 data transmission). See [Battery](Battery) section for more details.
+The whole circuit is powered with one LS14250 battery `BT1`, inserted in a battery holder `J10`, `J13`. A large capacitor `C3` is used to stabilize battery voltage during consumption peaks (on boot and during HC-12 data transmission). See [Battery](Battery) section for more details.
 
 The following time diagram explains how the circuit works, taking as example a door opening for 3 seconds. Note that it is not a true oscillogramme, but rather my view of the process. Short events might not be drawn to scale.
 
