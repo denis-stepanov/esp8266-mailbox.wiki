@@ -88,6 +88,12 @@ Here's an example of another mailbox equipped. This model is single-wall painted
 
 [(click to enlarge)](images/module-remote2-installed.png)
 
+Antenna glued to a metal box turned out to be less reliable — probably, due to reflections. Here is an upgrade with the antenna mounted on supports.
+
+![Remote Module 2 Antenna](images/module-remote2-antenna.png)
+
+[(click to enlarge)](images/module-remote2-antenna.png)
+
 ### Local Module (Receiver, House)
 
 ![Local Module Schematic](images/schematic-local.png)
