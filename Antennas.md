@@ -59,7 +59,7 @@ It solves the problem of the original simple whip antenna by allowing vertical a
 1. 155 mm isolated copper install wire 2.5 mm² (this is the antenna itself)
 2. 411 mm RG316 coaxial cable (feeder)
 3. shrink tube to join antenna to the feeder
-4. RP-SMA male connector
+4. RP-SMA female connector
 
 A thick install wire is used to make a rigid antenna. This wire is soldered to the coax cable center wire (you would need a strong soldering iron to heat up the install wire tip); the shield wire of the coax cable is trimmed and left unconnected on the antenna side. A shrink tube protects the connection (put two layers if the connection is not rigid enough). RP-SMA connector is mounted as usual (there are many guides on the Internet) and is protected with another shrink tube. Be sure to check the result for shorts and disconnections — even though it looks like an easy assembly, I got it right from a third try only.
 
